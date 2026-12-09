@@ -1,0 +1,143 @@
+.footer {
+    background: var(--color-navy-dark);
+    padding: var(--space-16) 0 var(--space-8);
+    border-top: 1px solid rgba(224, 116, 40, 0.1);
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: var(--space-12);
+    margin-bottom: var(--space-12);
+}
+
+@media (max-width: 768px) {
+    .footer__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+    }
+}
+
+/* Brand */
+.footer__brand {}
+
+.footer__logo {
+    display: inline-block;
+    margin-bottom: var(--space-4);
+}
+
+.footer__logo-img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.footer__tagline {
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    font-style: italic;
+    color: var(--color-cream);
+    opacity: 0.8;
+    margin-bottom: var(--space-4);
+}
+
+.footer__social a {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-orange);
+}
+
+.footer__social a:hover {
+    color: var(--color-orange-light);
+}
+
+/* Links */
+.footer__links h4,
+.footer__contact h4 {
+    font-family: var(--font-accent);
+    font-size: var(--text-xs);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-orange);
+    margin-bottom: var(--space-5);
+}
+
+.footer__links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer__links li {
+    margin-bottom: var(--space-2);
+}
+
+.footer__links a {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-cream);
+    opacity: 0.8;
+    transition: all var(--transition-base);
+}
+
+.footer__links a:hover {
+    color: var(--color-orange);
+    opacity: 1;
+}
+
+/* Contact */
+.footer__contact address {
+    font-style: normal;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.8;
+    color: var(--color-cream);
+    opacity: 0.8;
+    margin-bottom: var(--space-4);
+}
+
+.footer__contact address p {
+    margin: 0;
+}
+
+.footer__contact a {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-cream);
+    opacity: 0.8;
+}
+
+.footer__contact a:hover {
+    color: var(--color-orange);
+    opacity: 1;
+}
+
+/* Bottom */
+.footer__bottom {
+    padding-top: var(--space-8);
+    border-top: 1px solid rgba(224, 116, 40, 0.1);
+    text-align: center;
+}
+
+.footer__bottom p {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: var(--color-cream);
+    opacity: 0.6;
+}
+
+.footer__credit {
+    margin-top: var(--space-2);
+    font-size: var(--text-xs) !important;
+    opacity: 1 !important;
+}
+
+.footer__credit a {
+    color: var(--color-orange);
+    opacity: 0.8;
+    transition: opacity var(--transition-base);
+}
+
+.footer__credit a:hover {
+    opacity: 1;
+}

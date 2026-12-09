@@ -1,0 +1,89 @@
+/* ===================================
+   Conference Details Hero
+   =================================== */
+.conference-hero {
+    padding: var(--space-32) 0 var(--space-16);
+    text-align: center;
+    background: linear-gradient(180deg, var(--color-navy-medium) 0%, var(--color-navy-deep) 100%);
+    position: relative;
+}
+
+.conference-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-orange), transparent);
+    opacity: 0.5;
+}
+
+.conference-hero__title {
+    font-size: var(--text-5xl);
+    color: var(--color-cream);
+    margin-bottom: var(--space-4);
+}
+
+.conference-hero__subtitle {
+    font-family: var(--font-accent);
+    font-size: var(--text-lg);
+    letter-spacing: 0.2em;
+    color: var(--color-orange);
+}
+
+/* ===================================
+   Action Cards (Accommodation & Registration)
+   =================================== */
+.conference-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .conference-actions {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.action-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(248, 245, 240, 0.08);
+    border-radius: var(--radius-md);
+    padding: var(--space-10);
+    text-align: center;
+    transition: all var(--transition-base);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+}
+
+.action-card:hover {
+    border-color: rgba(224, 116, 40, 0.5);
+    transform: translateY(-5px);
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.3);
+}
+
+.action-card h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    color: var(--color-orange);
+    margin-bottom: var(--space-4);
+}
+
+.action-card p {
+    color: rgba(248, 245, 240, 0.82);
+    margin-bottom: var(--space-8);
+    font-size: var(--text-lg);
+    line-height: 1.6;
+}
+
+.action-card .btn {
+    min-width: 200px;
+}

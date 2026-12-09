@@ -1,0 +1,195 @@
+/* ===================================
+   Letter Hero
+   =================================== */
+.letter-hero {
+    padding: var(--space-32) 0 var(--space-12);
+    text-align: center;
+    background: linear-gradient(180deg, var(--color-navy-medium) 0%, var(--color-navy-deep) 100%);
+    position: relative;
+}
+
+.letter-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-orange), transparent);
+}
+
+.letter-hero .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: var(--color-cream);
+    opacity: 0.6;
+    text-decoration: none;
+    margin-bottom: var(--space-6);
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.letter-hero .back-link:hover {
+    opacity: 1;
+    color: var(--color-orange);
+}
+
+.letter-hero .back-arrow {
+    font-size: var(--text-lg);
+}
+
+.letter-hero__title {
+    font-size: var(--text-4xl);
+    color: var(--color-cream);
+    margin-bottom: var(--space-4);
+}
+
+.letter-hero__subtitle {
+    font-family: var(--font-accent);
+    font-size: var(--text-lg);
+    letter-spacing: 0.2em;
+    color: var(--color-orange);
+}
+
+/* ===================================
+   Letter Content
+   =================================== */
+.letter-content {
+    padding: var(--space-16) 0;
+}
+
+.letter-content__box {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--space-12) var(--space-8);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(248, 245, 240, 0.08);
+    border-radius: var(--radius-md);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    text-align: left;
+}
+
+.letter-content__text {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: rgba(248, 245, 240, 0.82);
+    line-height: 1.8;
+    margin-bottom: var(--space-4);
+}
+
+.letter-content__text:first-child {
+    font-style: italic;
+    font-size: var(--text-lg);
+    color: var(--color-orange);
+    opacity: 1;
+    border-left: 3px solid var(--color-orange);
+    padding-left: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.letter-content__text:last-child {
+    margin-bottom: 0;
+}
+
+.letter-content__spacer {
+    height: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+/* ===================================
+   Multiple Letters Container
+   =================================== */
+.letter-content__multiple {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.letter-content__multiple .letter-content__box {
+    position: relative;
+}
+
+.letter-content__multiple .letter-content__box:not(:last-child) {
+    margin-bottom: var(--space-12);
+    padding-bottom: var(--space-12);
+}
+
+/* Classy divider line between letter boxes */
+.letter-content__multiple .letter-content__box:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-orange), transparent);
+}
+
+/* Author name heading in each box */
+.letter-content__author-name {
+    font-family: var(--font-accent);
+    font-size: var(--text-xl);
+    color: var(--color-cream);
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid rgba(224, 116, 40, 0.4);
+}
+
+/* Back button */
+.letter-back-btn {
+    display: inline-block;
+    margin-top: var(--space-8);
+    padding: var(--space-3) var(--space-6);
+    background: var(--color-orange);
+    color: var(--color-navy-deep);
+    font-family: var(--font-accent);
+    font-size: var(--text-sm);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+}
+
+.letter-back-btn:hover {
+    background: var(--color-navy-deep);
+    color: var(--color-cream);
+    transform: translateY(-2px);
+}
+
+/* ===================================
+   Responsive
+   =================================== */
+@media (max-width: 768px) {
+    .letter-hero__title {
+        font-size: var(--text-3xl);
+    }
+    
+    .letter-content__box {
+        padding: var(--space-8) var(--space-6);
+    }
+    
+    .letter-content__text {
+        font-size: var(--text-sm);
+    }
+    
+    .letter-content__text:first-child {
+        font-size: var(--text-base);
+    }
+    
+    .letter-content__author-name {
+        font-size: var(--text-lg);
+    }
+    
+    .letter-content__multiple .letter-content__box:not(:last-child) {
+        margin-bottom: var(--space-8);
+        padding-bottom: var(--space-8);
+    }
+    
+    .letter-content__multiple .letter-content__box:not(:last-child)::after {
+        width: 120px;
+    }
+}

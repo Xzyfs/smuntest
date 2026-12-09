@@ -1,0 +1,154 @@
+/* ===================================
+   About Page Hero
+   =================================== */
+.about-page-hero {
+    padding: var(--space-32) 0 var(--space-16);
+    text-align: center;
+    background: linear-gradient(180deg, var(--color-navy-medium) 0%, var(--color-navy-deep) 100%);
+    position: relative;
+}
+
+.about-page-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-orange), transparent);
+}
+
+.about-page-hero__eyebrow {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-orange);
+    margin-bottom: var(--space-4);
+}
+
+.about-page-hero__title {
+    font-size: var(--text-5xl);
+    color: var(--color-cream);
+    margin-bottom: var(--space-4);
+}
+
+.about-page-hero__subtitle {
+    font-family: var(--font-accent);
+    font-size: var(--text-lg);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-orange);
+}
+
+/* ===================================
+   Motto
+   =================================== */
+.about-page-motto {
+    text-align: center;
+}
+
+.about-page-motto__eyebrow {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-orange);
+    margin-bottom: var(--space-4);
+}
+
+.about-page-motto__title {
+    font-size: var(--text-4xl);
+    font-style: italic;
+    color: var(--color-cream);
+    margin-bottom: var(--space-6);
+}
+
+.about-page-motto__ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+}
+
+.about-page-motto__ornament-line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-orange));
+}
+
+.about-page-motto__ornament-line:last-child {
+    background: linear-gradient(90deg, var(--color-orange), transparent);
+}
+
+.about-page-motto__ornament-diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--color-orange);
+    transform: rotate(45deg);
+}
+
+/* ===================================
+   Content
+   =================================== */
+.about-page-content {
+    padding: 0 0 var(--space-32);
+}
+
+.about-page-prose {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-page-prose__heading {
+    font-family: var(--font-accent);
+    font-size: var(--text-xl);
+    letter-spacing: 0.08em;
+    color: var(--color-cream);
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid rgba(224, 116, 40, 0.25);
+}
+
+.about-page-prose__heading:not(:first-child) {
+    margin-top: var(--space-16);
+}
+
+.about-page-prose p {
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    line-height: 1.9;
+    color: rgba(248, 245, 240, 0.82);
+    margin-bottom: var(--space-6);
+}
+
+.about-page-prose p:last-child {
+    margin-bottom: 0;
+}
+
+.about-page-prose strong {
+    color: var(--color-orange);
+    font-weight: 500;
+}
+
+.about-page-prose__closing {
+    margin-top: var(--space-8);
+    font-style: italic;
+}
+
+/* ===================================
+   Responsive
+   =================================== */
+@media (max-width: 768px) {
+    .about-page-hero {
+        padding: var(--space-24) 0 var(--space-12);
+    }
+
+    .about-page-hero__title {
+        font-size: var(--text-4xl);
+    }
+
+    .about-page-prose p {
+        font-size: var(--text-base);
+    }
+
+    .about-page-content {
+        padding-bottom: var(--space-24);
+    }
+}
