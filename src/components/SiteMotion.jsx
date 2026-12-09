@@ -50,7 +50,7 @@ const SiteMotion = () => {
             groups.get(parent).push(el);
         });
         groups.forEach((list) => {
-            const step = Math.min(90, 640 / list.length);
+            const step = Math.min(120, 800 / list.length);
             list.forEach((el, index) => {
                 el.style.setProperty('--reveal-delay', `${Math.round(index * step)}ms`);
             });
@@ -69,6 +69,56 @@ const SiteMotion = () => {
         );
 
         elements.forEach((el) => observer.observe(el));
+
+        return () => observer.disconnect();
+    }, [pathname]);
+
+    // ---- Stat count-up -------------------------------------------------
+    useLayoutEffect(() => {
+        if (typeof window === 'undefined') return undefined;
+
+        const reduce =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || typeof IntersectionObserver === 'undefined') return undefined;
+
+        const counters = Array.from(document.querySelectorAll('.stats__number'));
+        if (!counters.length) return undefined;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    observer.unobserve(el);
+                    const target = Number(el.dataset.countTo);
+                    if (!Number.isFinite(target)) return;
+                    const suffix = el.dataset.countSuffix || '';
+                    const duration = 1600;
+                    const start = performance.now();
+                    const step = (now) => {
+                        const progress = Math.min(1, (now - start) / duration);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        el.textContent = `${Math.round(target * eased)}${suffix}`;
+                        if (progress < 1) requestAnimationFrame(step);
+                    };
+                    requestAnimationFrame(step);
+                });
+            },
+            { threshold: 0.4 }
+        );
+
+        counters.forEach((el) => {
+            const raw = el.textContent.trim();
+            const match = raw.match(/^([\d,]+)(.*)$/);
+            if (!match) return;
+            const target = Number(match[1].replace(/,/g, ''));
+            if (!Number.isFinite(target)) return;
+            el.dataset.countTo = String(target);
+            el.dataset.countSuffix = match[2];
+            el.textContent = `0${match[2]}`;
+            observer.observe(el);
+        });
 
         return () => observer.disconnect();
     }, [pathname]);
