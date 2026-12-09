@@ -17,6 +17,7 @@ const About = () => {
                 <div className="container">
                     <span className="about-page-motto__eyebrow font-accent">Our Motto</span>
                     <h2 className="about-page-motto__title">Knowledge is Liberation</h2>
+                    <p className="about-page-motto__hindi">ज्ञान ही मुक्ति है</p>
                     <div className="about-page-motto__ornament">
                         <div className="about-page-motto__ornament-line"></div>
                         <div className="about-page-motto__ornament-diamond"></div>

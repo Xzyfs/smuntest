@@ -5,32 +5,25 @@ const Resources = () => {
     // live on each committee's detail page (reached via the Committees page).
     const resources = [
         {
-            id: 'award-criteria',
-            title: 'Award Criteria',
-            description: 'The criteria used to evaluate delegates and determine awards.',
-            href: '/award_criteria.pdf',
-            action: 'View Award Criteria',
+            id: 'conference-handbook',
+            title: 'Conference Handbook',
+            description: 'The complete handbook for SMUN 2027, covering everything a delegate needs across the three days.',
+            href: null,
+            action: 'Coming Soon',
         },
         {
-            id: 'conference-schedule',
-            title: 'Conference Schedule',
-            description: 'The full itinerary and schedule of events for the conference.',
-            href: '/itinerary.pdf',
-            action: 'View Schedule',
+            id: 'delegate-handbook',
+            title: 'Delegate Handbook',
+            description: 'A concise guide to the essentials of delegate preparation and conference procedure.',
+            href: null,
+            action: 'Coming Soon',
         },
         {
-            id: 'indian-constitution',
-            title: 'The Constitution of India',
-            description: 'The official text of the Constitution of India, published by the Legislative Department.',
-            href: '/constitution.pdf',
-            action: 'Open Constitution',
-        },
-        {
-            id: 'un-charter',
-            title: 'Charter of the United Nations',
-            description: 'The founding Charter of the United Nations and the Statute of the International Court of Justice.',
-            href: 'https://treaties.un.org/doc/publication/ctc/uncharter.pdf',
-            action: 'Open Charter',
+            id: 'conference-policy',
+            title: 'Conference Policy',
+            description: 'The official guidelines and policies governing SMUN 2027.',
+            href: '/conf_policy.pdf',
+            action: 'View Policy',
         },
         {
             id: 'lok-sabha-procedure',
@@ -52,6 +45,20 @@ const Resources = () => {
             description: 'Rules of procedure for conventional committees. To be published.',
             href: null,
             action: 'Coming Soon',
+        },
+        {
+            id: 'un-charter',
+            title: 'Charter of the United Nations',
+            description: 'The founding Charter of the United Nations and the Statute of the International Court of Justice.',
+            href: 'https://treaties.un.org/doc/publication/ctc/uncharter.pdf',
+            action: 'Open Charter',
+        },
+        {
+            id: 'indian-constitution',
+            title: 'The Constitution of India',
+            description: 'The official text of the Constitution of India, published by the Legislative Department.',
+            href: '/constitution.pdf',
+            action: 'Open Constitution',
         },
     ];
 

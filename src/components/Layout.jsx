@@ -1,20 +1,23 @@
+import { useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import FisheyeLens from './FisheyeLens';
 import SiteMotion from './SiteMotion';
 import CustomCursor from './CustomCursor';
 import SmoothScroll from './SmoothScroll';
 import './Layout.css';
 
 const Layout = ({ children }) => {
+    const { pathname } = useLocation();
+
     return (
         <div className="layout">
             <Navbar />
             <main className="layout__main">
-                {children}
+                <div key={pathname} className="page-transition">
+                    {children}
+                </div>
             </main>
             <Footer />
-            <FisheyeLens />
             <SiteMotion />
             <CustomCursor />
             <SmoothScroll />

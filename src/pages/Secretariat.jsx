@@ -28,14 +28,10 @@ const Secretariat = () => {
     };
 
     // Map roles to letter routes for upper secretariat
+    // Only the Secretary General and Deputy Secretary General have letters.
     const letterRoutes = {
         'Secretary General': '/letter/sg',
         'Deputy Secretary General': '/letter/dsg',
-        'Director General - Committees': '/letter/dg-committees',
-        'Director General - Conference': '/letter/dg-conference',
-        'Director General - Outreach': '/letter/dg-outreach',
-        "Charge d'Affaires": '/letter/charge-affaires',
-        'Editor-in-Chief': '/letter/eic'
     };
 
     const secretariat = [

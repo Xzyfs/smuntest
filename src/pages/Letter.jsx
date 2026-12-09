@@ -20,43 +20,6 @@ const Letter = () => {
             author: 'Kanav Rakheja',
             content: placeholder(),
         },
-        'dg-committees': {
-            title: 'Directors General of Committees',
-            authors: ['Madhav Gopal Kamath', 'Aashi Chaure'],
-            multipleLetters: [
-                { author: 'Madhav Gopal Kamath', content: placeholder() },
-                { author: 'Aashi Chaure', content: placeholder() },
-            ],
-        },
-        'dg-conference': {
-            title: 'Directors General of Conference',
-            authors: ['Eira Jha', 'Aarav Mishra'],
-            multipleLetters: [
-                { author: 'Eira Jha', content: placeholder() },
-                { author: 'Aarav Mishra', content: placeholder() },
-            ],
-        },
-        'dg-outreach': {
-            title: 'Directors General of Outreach',
-            authors: ['Adidev Singh', 'Kartik Mishra'],
-            multipleLetters: [
-                { author: 'Adidev Singh', content: placeholder() },
-                { author: 'Kartik Mishra', content: placeholder() },
-            ],
-        },
-        'charge-affaires': {
-            title: "Charge d'Affaires",
-            authors: ['Niranjana Nair', 'Karthik Shankar'],
-            multipleLetters: [
-                { author: 'Niranjana Nair', content: placeholder() },
-                { author: 'Karthik Shankar', content: placeholder() },
-            ],
-        },
-        'eic': {
-            title: 'Editor-in-Chief',
-            author: 'Sharadha K.V.',
-            content: placeholder(),
-        },
     };
 
     const letter = letters[role];

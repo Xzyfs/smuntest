@@ -15,6 +15,20 @@ const ConferenceDetails = () => {
             <section className="accommodation-section section-lg">
                 <div className="container">
                     <div className="conference-actions">
+                        {/* Conference Schedule PDF Button */}
+                        <div className="action-card">
+                            <h2>Conference Schedule</h2>
+                            <p>View the full itinerary and schedule of events for SMUN 2027.</p>
+                            <a 
+                                href="/itinerary.pdf" 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="btn btn-primary"
+                            >
+                                View Schedule
+                            </a>
+                        </div>
+
                         {/* Accommodation PDF Button */}
                         <div className="action-card">
                             <h2>Accommodation</h2>

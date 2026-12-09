@@ -52,13 +52,9 @@ const Navbar = () => {
     Secretariat: [
       { name: 'Secretary General', path: '/letter/sg', type: 'route' },
       { name: 'Deputy Secretary General', path: '/letter/dsg', type: 'route' },
-      { name: 'Directors General of Committees', path: '/letter/dg-committees', type: 'route' },
-      { name: 'Directors General of Conference', path: '/letter/dg-conference', type: 'route' },
-      { name: 'Directors General of Outreach', path: '/letter/dg-outreach', type: 'route' },
-      { name: "Charge d'Affaires", path: '/letter/charge-affaires', type: 'route' },
-      { name: 'Editor-in-Chief', path: '/letter/eic', type: 'route' },
     ],
     'Conference Details': [
+      { name: 'Conference Schedule', path: '/itinerary.pdf', type: 'external' },
       { name: 'Conference Policy', path: '/conf_policy.pdf', type: 'external' },
       { name: 'Accommodation', path: '/Accomodation Details 2026.pdf', type: 'external' },
     ],
