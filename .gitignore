@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Student data - must never be committed
+linear-divisor/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
