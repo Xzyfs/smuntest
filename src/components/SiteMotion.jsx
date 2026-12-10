@@ -94,7 +94,7 @@ const SiteMotion = () => {
                     const target = Number(el.dataset.countTo);
                     if (!Number.isFinite(target)) return;
                     const suffix = el.dataset.countSuffix || '';
-                    const duration = 1600;
+                    const duration = 2800;
                     const start = performance.now();
                     const step = (now) => {
                         const progress = Math.min(1, (now - start) / duration);

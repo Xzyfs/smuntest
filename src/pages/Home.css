@@ -3,12 +3,13 @@
    =================================== */
 .hero {
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
     overflow: hidden;
-    padding: var(--space-20) var(--container-padding);
+    padding: var(--space-20) var(--container-padding) var(--space-6);
 }
 
 .hero__background {
@@ -17,20 +18,23 @@
     z-index: -1;
 }
 
-.hero__gradient {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center, var(--color-navy-medium) 0%, var(--color-navy-deep) 70%);
+.hero__background-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
 }
 
-.hero__pattern {
+.hero__overlay {
     position: absolute;
     inset: 0;
-    opacity: 0.03;
-    background-image:
-        linear-gradient(var(--color-cream) 1px, transparent 1px),
-        linear-gradient(90deg, var(--color-cream) 1px, transparent 1px);
-    background-size: 60px 60px;
+    background:
+        radial-gradient(ellipse 60% 55% at 50% 46%, rgba(0, 16, 46, 0.72) 0%, rgba(0, 16, 46, 0.4) 65%, rgba(0, 16, 46, 0) 100%),
+        linear-gradient(180deg,
+            rgba(0, 16, 46, 0.9) 0%,
+            rgba(0, 16, 46, 0.6) 30%,
+            rgba(0, 16, 46, 0.62) 70%,
+            rgba(0, 16, 46, 0.94) 100%);
 }
 
 .hero__content {
@@ -51,6 +55,7 @@
 .hero__content > *:nth-child(5) { animation-delay: 680ms; }
 .hero__content > *:nth-child(6) { animation-delay: 820ms; }
 .hero__content > *:nth-child(7) { animation-delay: 960ms; }
+.hero__content > *:nth-child(8) { animation-delay: 1040ms; }
 
 @keyframes heroRise {
     from {
@@ -78,11 +83,11 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    padding: var(--space-2) var(--space-4);
+    padding: var(--space-1) var(--space-4);
     background: rgba(224, 116, 40, 0.1);
     border: 1px solid rgba(224, 116, 40, 0.4);
     border-radius: 50px;
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-4);
 }
 
 .hero__badge-dot {
@@ -113,12 +118,12 @@
 }
 
 .hero__logo-wrapper {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-4);
 }
 
 .hero__logo {
-    width: 220px;
-    height: 220px;
+    width: 150px;
+    height: 150px;
     margin: 0 auto;
     object-fit: contain;
 }
@@ -129,7 +134,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-4);
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-4);
     flex-wrap: wrap;
 }
 
@@ -142,7 +147,7 @@
 
 .countdown__number {
     font-family: var(--font-display);
-    font-size: var(--text-4xl);
+    font-size: var(--text-3xl);
     font-weight: 600;
     color: var(--color-orange);
     line-height: 1;
@@ -185,13 +190,13 @@
 }
 
 .hero__title {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-4);
 }
 
 .hero__title-line {
     display: block;
     font-family: var(--font-display);
-    font-size: var(--text-6xl);
+    font-size: var(--text-5xl);
     font-weight: 600;
     line-height: 1.05;
     letter-spacing: 0.005em;
@@ -199,7 +204,7 @@
 }
 
 .hero__title-line--accent {
-    font-size: calc(var(--text-6xl) * 0.7);
+    font-size: calc(var(--text-5xl) * 0.62);
     color: var(--color-orange);
     font-style: italic;
 }
@@ -208,8 +213,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-6);
-    margin-bottom: var(--space-6);
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
 }
 
 .hero__date-line {
@@ -224,15 +229,24 @@
     opacity: 0.8;
 }
 
-.hero__subtitle {
-    font-family: var(--font-body);
+.hero__motto-hindi {
+    font-family: var(--font-display);
     font-size: var(--text-xl);
     font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--color-orange);
+    margin: 0 auto var(--space-1);
+}
+
+.hero__subtitle {
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    font-weight: 500;
     font-style: italic;
-    line-height: 1.7;
+    line-height: 1.6;
     color: rgba(248, 245, 240, 0.85);
     max-width: 600px;
-    margin: 0 auto var(--space-10);
+    margin: 0 auto var(--space-6);
 }
 
 .hero__actions {

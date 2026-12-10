@@ -49,21 +49,11 @@ const Navbar = () => {
   // Dropdown menus keyed by nav item name.
   // `route` items use react-router Link; `external` items open a new tab.
   const dropdowns = {
-    Secretariat: [
-      { name: 'Secretary General', path: '/letter/sg', type: 'route' },
-      { name: 'Deputy Secretary General', path: '/letter/dsg', type: 'route' },
-    ],
     'Conference Details': [
       { name: 'Conference Schedule', path: '/itinerary.pdf', type: 'external' },
       { name: 'Conference Policy', path: '/conf_policy.pdf', type: 'external' },
       { name: 'Accommodation', path: '/Accomodation Details 2026.pdf', type: 'external' },
     ],
-  };
-
-  // Treat the parent link as active when any of its dropdown routes are open (letters only).
-  const isSectionActive = (name) => {
-    if (name === 'Secretariat') return location.pathname.startsWith('/letter/');
-    return false;
   };
 
   const toggleDropdown = (name) => {
@@ -92,7 +82,7 @@ const Navbar = () => {
                 >
                   <Link
                     to={link.path}
-                    className={`navbar__link ${location.pathname === link.path || isSectionActive(link.name) ? 'navbar__link--active' : ''}`}
+                    className={`navbar__link ${location.pathname === link.path ? 'navbar__link--active' : ''}`}
                   >
                     {link.name}
                     {dropdown && (

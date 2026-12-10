@@ -124,16 +124,17 @@ const Secretariat = () => {
 
     // Divider label shown before each committee group
     const committeeDividerLabels = {
-        9: 'Indian Committee',
-        10: 'Specialised Committee',
-        11: 'Crisis Committee',
-        12: 'Semi-Crisis Committee',
-        13: 'Justice Committee',
-        14: 'UNCA Journalism',
-        15: 'UNCA Cartoonists',
-        16: 'UNCA Photography',
-        17: 'General Assembly',
-        18: 'Humanitarian Committee',
+        8: 'United Nations Security Council (Futuristic)',
+        9: "The President's Special Session of the Lok Sabha",
+        10: 'The Kremlin Concord',
+        11: 'Dawn of the Wilted',
+        12: 'The Order of the Azure Dragon',
+        13: 'The Taliban Tribunal: Terror on Trial',
+        14: 'Foreign Press Association in Berlin (VAP)',
+        15: 'Investigative Press Bureau on Covert Human Experimentation',
+        16: 'United Nations Correspondents Association - Photography',
+        17: 'DISEC-ECOFIN Joint Committee',
+        18: 'Intergovernmental Committee on Refugees (ICR)',
         19: 'Organising Committee',
         20: 'Directors of Technical Operations',
     };
@@ -154,9 +155,11 @@ const Secretariat = () => {
             {/* Secretariat Grid */}
             <section className="secretariat-grid section-lg">
                 <div className="container">
+                    <div className="secretariat-divider">
+                        <span className="secretariat-divider__text">Upper Secretariat</span>
+                    </div>
                     {rows.map((rowNum) => {
                         const rowMembers = secretariat.filter(m => m.row === rowNum);
-                        const isLastUpperSec = rowNum === UPPER_SECRETARIAT_LAST_ROW;
                         const isUpperSec = isUpperSecretariat(rowNum);
                         const dividerLabel = committeeDividerLabels[rowNum];
 
@@ -195,17 +198,14 @@ const Secretariat = () => {
                                                 </div>
                                                 <div className="member-card__content">
                                                     <h3 className="member-card__name">{member.name}</h3>
-                                                    <span className="member-card__role">{member.role}</span>
+                                                    {isUpperSec && (
+                                                        <span className="member-card__role">{member.role}</span>
+                                                    )}
                                                 </div>
                                             </CardWrapper>
                                         );
                                     })}
                                 </div>
-                                {isLastUpperSec && (
-                                    <div className="secretariat-divider">
-                                        <span className="secretariat-divider__text">Committee Directors</span>
-                                    </div>
-                                )}
                             </div>
                         );
                     })}

@@ -34,8 +34,8 @@ const CommitteeDetail = () => {
     // logoStyle: 'cover' = fill circle completely, 'scaled' = larger logo with less padding
     const committees = {
         'general-assembly': {
-            name: 'The Disarmament and International Security Committee',
-            shortName: 'DISEC',
+            name: 'DISEC-ECOFIN Joint Committee',
+            shortName: 'DISEC-ECOFIN',
             logo: '/committees/Logos/UNGA Logo.png',
             logoStyle: 'cover',
             directors: [
@@ -47,8 +47,8 @@ const CommitteeDetail = () => {
             email: 'unga2026.smun@gmail.com',
             bgGuide: '/background_guides/disec-bg.pdf',
             procGuide: '/procedural_guides/disec-proc.pdf',
-            agenda: 'To be announced',
-            freezeDate: 'To be announced',
+            agenda: 'Addressing the Proliferation of Lethal Autonomous Weapons Systems and the Restructuring of the Global Economic and Security Order.',
+            freezeDate: '22nd April, 2027',
 
             writeup: [
                 `"In a dark place we find ourselves, and a little more knowledge lights our way"`,
@@ -60,8 +60,8 @@ const CommitteeDetail = () => {
             ]
         },
         'humanitarian-committee': {
-            name: 'Advisory Commission of the United Nations Relief and Works Agency for Palestine Refugees in the Near East',
-            shortName: 'UNRWA',
+            name: 'Intergovernmental Committee on Refugees (ICR)',
+            shortName: 'ICR',
             logo: '/committees/Logos/UNRWA.png',
             logoStyle: 'scaled',
             directors: [
@@ -74,7 +74,8 @@ const CommitteeDetail = () => {
             email: 'unrwa2026.smun@gmail.com',
             bgGuide: '/background_guides/humanitarian-bg.pdf',
             procGuide: '/procedural_guides/humanitarian-proc.pdf',
-            agenda: 'To be announced',
+            agenda: 'Addressing the emergency measures for the rescue and protection of civilians and refugees fleeing persecution in Nazi-occupied Europe',
+            freezeDate: '1st May, 1943',
 
             writeup: [
                 `"No one puts their children in a boat unless the water is safer than the land" - Warsan Shire`,
@@ -86,8 +87,8 @@ const CommitteeDetail = () => {
             ]
         },
         'un-security-council': {
-            name: 'UNSC',
-            shortName: 'UN Futuristic Security Council',
+            name: 'United Nations Security Council (Futuristic)',
+            shortName: 'UNSC',
             logo: '/committees/Logos/UNSC LOGO.jpg',
             logoStyle: 'cover',
             directors: [
@@ -98,9 +99,9 @@ const CommitteeDetail = () => {
             email: 'unsc2026.smun@gmail.com',
             bgGuide: '/background_guides/unsc-bg.pdf',
             procGuide: '/procedural_guides/unsc-proc.pdf',
-            agenda: 'To be announced',
-            dateOfConvening: 'July 27, 2039',
-            freezeDate: 'To be announced',
+            agenda: 'The Question of Malacca',
+            dateOfConvening: '31 Jul 2031',
+            freezeDate: '27 Dec 2026',
             doubleDelegate: true,
 
             writeup: [
@@ -112,8 +113,8 @@ const CommitteeDetail = () => {
             ]
         },
         'indian-committee': {
-            name: 'Indian Committee',
-            shortName: 'The 13th Lok Sabha',
+            name: "The President's Special Session of the Lok Sabha",
+            shortName: 'Lok Sabha',
             logo: '/committees/Logos/LokSabha.jpeg',
             logoStyle: 'cover',
             directors: [
@@ -125,8 +126,8 @@ const CommitteeDetail = () => {
             email: 'ssloksabha2026.smun@gmail.com',
             bgGuide: '/background_guides/lok-sabha-bg.pdf',
             procGuide: '/procedural_guides/lok-sabha-proc.pdf',
-            agenda: 'To be announced',
-            freezeDate: 'To be announced',
+            agenda: 'Classified',
+            freezeDate: 'Classified',
 
             writeup: [
                 `"Terrorism has become a festering wound. It is an enemy of humanity." — Atal Bihari Vajpayee`,
@@ -138,8 +139,8 @@ const CommitteeDetail = () => {
             ]
         },
         'crisis-committee': {
-            name: 'Crisis Committee',
-            shortName: 'Ad-Hoc Crisis Committee',
+            name: 'Dawn of the Wilted',
+            shortName: 'Dawn of the Wilted',
             logo: '/committees/Logos/Adhoc.png',
             logoStyle: 'cover-large',
             directors: [
@@ -152,7 +153,8 @@ const CommitteeDetail = () => {
             email: 'adhoc2026.smun@gmail.com',
             bgGuide: '/background_guides/crisis-bg.pdf',
             procGuide: '/procedural_guides/crisis-proc.pdf',
-            agenda: 'Classified',
+            agenda: 'The War of the Roses',
+            freezeDate: '13th March, 1461',
             writeup: [
                 `The Ad-Hoc Committee of Sanskriti Model United Nations will provide the delegates with an immersive experience into a world of chaos and conflict. The committee will move at a fast pace, requiring the delegates to be creative and willing to take high stakes decisions.`,
                 `"All shall be revealed in due time"`,
@@ -172,8 +174,8 @@ const CommitteeDetail = () => {
 `
         },
         'semi-crisis-committee': {
-            name: 'Semi-Crisis Committee',
-            shortName: 'The Cognac Strategic Conclave',
+            name: 'The Order of the Azure Dragon',
+            shortName: 'The Order of the Azure Dragon',
             logo: '/committees/Logos/Semi Crisis Logo.png',
             logoStyle: 'cover',
             directors: [
@@ -184,8 +186,8 @@ const CommitteeDetail = () => {
             email: 'csc2026.smun@gmail.com',
             bgGuide: '/background_guides/csc-bg.pdf',
             procGuide: '/procedural_guides/csc-proc.pdf',
-            agenda: 'To be announced',
-            freezeDate: 'To be announced',
+            agenda: "The Qing Council's reckoning with the Taiping Heavenly Kingdom Rebellion",
+            freezeDate: '25th May, 1856',
             writeup: [
                 `Italy shudders as the winds of change blow strongly through, threatening to tip over as her fate balances precariously on a knife's edge. As the forces of the Holy Roman Emperor Charles V gather in the north, the land of Julius Caesar and Marcus Aurelius fears being overrun by the Empire bearing its name and the onus for its defence now lies with the Cognac Strategic Conclave; a shaky alliance formed on the foundation of necessity, not trust.`,
                 `The League convenes in the wake of the Holy Roman Empire's demolition of French might at Pavia, the Habsburgs now boasting control of both Milan and Naples. The French Army, which once threatened to invade all of Italy is now, its protector. With Italy's fate resting on so unlikely a shield, the Conclave is the last line of defense against the Habsburgs' domination of Europe.`,
@@ -195,8 +197,8 @@ const CommitteeDetail = () => {
             ]
         },
         'specialised-committee': {
-            name: 'Specialised Committee',
-            shortName: 'The 110th United States Senate',
+            name: 'The Kremlin Concord',
+            shortName: 'The Kremlin Concord',
             logo: '/committees/Logos/US Senate_Specialised.png',
             logoStyle: 'scaled',
             directors: [
@@ -208,8 +210,8 @@ const CommitteeDetail = () => {
             email: 'ussenate2026.smun@gmail.com',
             bgGuide: '/background_guides/senate-bg.pdf',
             procGuide: '/procedural_guides/final-proc.pdf',
-            agenda: 'To be announced',
-            freezeDate: 'To be announced',
+            agenda: 'The Chornobyl Tragedy (Formulating a Decisive Response to the Disaster while Upholding the Integrity of the Socialist Union and Soviet Hegemony in Eastern Europe alongside Resisting Pressure from the West)',
+            freezeDate: '28 April 1986',
 
             writeup: [
                 `"Desperate Times, Desperate Measures"`,
@@ -220,8 +222,8 @@ const CommitteeDetail = () => {
             ]
         },
         'justice-committee': {
-            name: 'Justice Committee',
-            shortName: 'The Tribunal of the Fallen Sun',
+            name: 'The Taliban Tribunal: Terror on Trial',
+            shortName: 'The Taliban Tribunal',
             logo: '/committees/Logos/The Jutice Committee LOGO.jpeg',
             logoStyle: 'scaled',
             directors: [
@@ -233,8 +235,8 @@ const CommitteeDetail = () => {
             email: 'tjc2026.smun@gmail.com',
             bgGuide: '/background_guides/justice-bg.pdf',
             procGuide: '/procedural_guides/justice-proc.pdf',
-            agenda: 'To be announced',
-            freezeDate: 'To be announced',
+            agenda: 'Checking legality of Operation Enduring Freedom following the September 11 attacks (Use of force by United States Of America against Afghanistan)',
+            freezeDate: '15th November, 2001 (Progressive Date)',
             writeup: [
                 `"End to war is not an end to justice."`,
                 `No longer does the mechanical hum of decimation echo across the Tokyo skies. A simple five days have passed since the emperor declared his defeat on the radio, bestowing upon his people the kindest mercy he has offered thus far. The bloodied and battered lands of East Asia, long exhausted from massacres, murders and mass brutality, now wait with bated breath. Emperor Hirohito and his high command face yet another war against the West; only this time, in the courtroom.`,
@@ -244,8 +246,8 @@ const CommitteeDetail = () => {
             ]
         },
         'unca-journalism': {
-            name: 'UNCA-J',
-            shortName: 'UNCA Journalism',
+            name: 'Foreign Press Association in Berlin (VAP)',
+            shortName: 'VAP',
             logo: '/committees/Logos/UNCA Logo.jpg',
             directors: [
                 { name: 'Sharadha K.V.' },
@@ -256,8 +258,11 @@ const CommitteeDetail = () => {
             email: 'uncajournalism2026.smun@gmail.com',
             bgGuide: '/background_guides/unca-journalism-bg.pdf',
             procGuide: '/procedural_guides/unca-journalism-proc.pdf',
-            agenda: 'To be announced',
-            freezeDate: 'To be announced',
+            agenda: [
+                'Examining the Weltbühne Trial, with a Special Emphasis on the Role of Investigative Journalism in Exposing State Secrecy and the Rise of Nazism in Germany',
+                'Reporting the Conference'
+            ],
+            freezeDate: '23 November, 1931',
 
             writeup: [
                 `"When the people will to live, Destiny must surely respond" - Abul-Qacem Echebbi, Tunisian poet`,
@@ -271,8 +276,8 @@ const CommitteeDetail = () => {
             ]
         },
         'unca-photography': {
-            name: 'UNCA-P',
-            shortName: 'UNCA Photography',
+            name: 'United Nations Correspondents Association - Photography',
+            shortName: 'UNCA-P',
             logo: '/committees/Logos/UNCA Logo.jpg',
             directors: [
                 { name: 'Sara Afzal' },
@@ -283,7 +288,7 @@ const CommitteeDetail = () => {
             email: 'uncap2026.smun@gmail.com',
             bgGuide: '/background_guides/unca-photography-bg.pdf',
             procGuide: '/procedural_guides/unca-photography-proc.pdf',
-            agenda: 'To be announced',
+            agenda: 'Lens of Legacy: Capturing Debate, Diplomacy and Decision',
 
             writeup: [
                 `The photographers are an essential part of SMUN. Being a part of this committee, a photographer must capture the pivotal moments and provide an artistic perspective through each image. From covering the mundane committee proceedings to dramatic crisis sessions, the UNCA photographers aim to shed light to the unnoticed. To be a successful delegate of this committee, one must capture the essence of SMUN.`,
@@ -296,8 +301,8 @@ const CommitteeDetail = () => {
             ]
         },
         'unca-cartoonists': {
-            name: 'UNCA-C',
-            shortName: 'UNCA Cartoonists',
+            name: 'Investigative Press Bureau on Covert Human Experimentation',
+            shortName: 'UNCA-C',
             logo: '/committees/Logos/UNCA Logo.jpg',
             directors: [
                 { name: 'Yehom Konwar Gogoi' }
@@ -306,8 +311,11 @@ const CommitteeDetail = () => {
             email: 'Uncac2026.smun@gmail.com',
             bgGuide: '/background_guides/unca-cartoonists-bg.pdf',
             procGuide: '/procedural_guides/unca-cartoonists-proc.pdf',
-            agenda: 'To be announced',
-            freezeDate: 'To be announced',
+            agenda: [
+                'Uncovering Project MKUltra: Exposing State Secrecy, Clandestine Psychological Testing, Institutional Misconduct, and Media Suppression',
+                'Covering the Conference via Political Cartooning'
+            ],
+            freezeDate: '11 June 1975',
 
             writeup: [
                 `In an age awash with information and yet governed by silence, an unnamed voice dared to speak through the hush of power. One mail, 11.5 million documents, 2.6 terabytes of enforced obscurity. On 3rd April 2016, what the world witnessed was not merely the biggest information leak of history; it was a collective outcry of truths long buried and voices long silenced. The Panama Papers exposed an intricate network of financial secrecy that entangled political leaders, multinational corporations, and elites across the globe. These revelations reverberated across the globe, faltering governments, intensifying public outrage, and dragging elites into the light of unforgiving scrutiny.`,

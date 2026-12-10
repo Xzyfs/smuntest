@@ -42,9 +42,16 @@
 }
 
 .footer__social a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     font-family: var(--font-body);
     font-size: var(--text-base);
     color: var(--color-orange);
+}
+
+.footer__social-icon {
+    flex-shrink: 0;
 }
 
 .footer__social a:hover {

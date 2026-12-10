@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import './Home.css';
 
 const Home = () => {
-    // Countdown to April 22, 2026
+    // Countdown to April 22, 2027
     const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
     useEffect(() => {
-        const targetDate = new Date('April 22, 2026 00:00:00').getTime();
+        const targetDate = new Date('April 22, 2027 00:00:00').getTime();
 
         const updateCountdown = () => {
             const now = new Date().getTime();
@@ -40,8 +40,13 @@ const Home = () => {
             {/* Hero Section */}
             <section className="hero">
                 <div className="hero__background">
-                    <div className="hero__gradient"></div>
-                    <div className="hero__pattern"></div>
+                    <img
+                        src="/school.jpg"
+                        alt=""
+                        aria-hidden="true"
+                        className="hero__background-img"
+                    />
+                    <div className="hero__overlay"></div>
                 </div>
 
                 <div className="hero__content">
@@ -63,7 +68,7 @@ const Home = () => {
 
                     <div className="hero__date">
                         <div className="hero__date-line"></div>
-                        <span className="hero__date-text font-accent">April 22–24, 2026</span>
+                        <span className="hero__date-text font-accent">April 22–24, 2027</span>
                         <div className="hero__date-line"></div>
                     </div>
 
@@ -89,6 +94,8 @@ const Home = () => {
                             <span className="countdown__label">Seconds</span>
                         </div>
                     </div>
+
+                    <p className="hero__motto-hindi">विद्यया च विमुच्यते</p>
 
                     <p className="hero__subtitle">
                         Knowledge is Liberation
@@ -121,8 +128,7 @@ const Home = () => {
             <section className="sg-letter section-lg">
                 <div className="container">
                     <div className="sg-letter__header">
-
-                        <h2 className="sg-letter__title">A Letter from the Secretary General</h2>
+                        <h2 className="sg-letter__title">Letter from the Secretary General</h2>
                         <div className="sg-letter__ornament">
                             <div className="sg-letter__ornament-line"></div>
                             <div className="sg-letter__ornament-diamond"></div>
@@ -135,6 +141,35 @@ const Home = () => {
                             <h3 className="sg-letter__name">Auraj Razdan</h3>
                             <span className="sg-letter__designation font-accent">
                                 Secretary General &middot; Sanskriti Model United Nations 2027
+                            </span>
+                        </div>
+
+                        <div className="sg-letter__body">
+                            <p className="sg-letter__placeholder">
+                                N.A YET
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Letter from the Deputy Secretary General */}
+            <section className="sg-letter section-lg">
+                <div className="container">
+                    <div className="sg-letter__header">
+                        <h2 className="sg-letter__title">Letter from the Deputy Secretary General</h2>
+                        <div className="sg-letter__ornament">
+                            <div className="sg-letter__ornament-line"></div>
+                            <div className="sg-letter__ornament-diamond"></div>
+                            <div className="sg-letter__ornament-line"></div>
+                        </div>
+                    </div>
+
+                    <div className="sg-letter__card">
+                        <div className="sg-letter__author">
+                            <h3 className="sg-letter__name">Kanav Rakheja</h3>
+                            <span className="sg-letter__designation font-accent">
+                                Deputy Secretary General &middot; Sanskriti Model United Nations 2027
                             </span>
                         </div>
 
