@@ -30,8 +30,8 @@ const Home = () => {
     }, []);
 
     const stats = [
-        { number: '14+', label: 'Years of Excellence' },
-        { number: '7000+', label: 'Delegates Hosted' },
+        { number: '15+', label: 'Years of Excellence' },
+        { number: '7500+', label: 'Delegates Hosted' },
         { number: '11', label: 'Committees' },
     ];
 
@@ -68,7 +68,7 @@ const Home = () => {
 
                     <div className="hero__date">
                         <div className="hero__date-line"></div>
-                        <span className="hero__date-text font-accent">April 22–24, 2027</span>
+                        <span className="hero__date-text font-accent">April 22-24, 2027</span>
                         <div className="hero__date-line"></div>
                     </div>
 

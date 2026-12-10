@@ -196,7 +196,7 @@ const FisheyeLens = ({
         feDisplacementMap.setAttribute('xChannelSelector', 'R');
         feDisplacementMap.setAttribute('yChannelSelector', 'G');
 
-        console.info('[FisheyeLens] active — radius', radius, 'magnification', magnification);
+        console.info('[FisheyeLens] active, radius', radius, 'magnification', magnification);
 
         if (!target.dataset.fisheyePrevFilter) {
             target.dataset.fisheyePrevFilter = target.style.filter || '';

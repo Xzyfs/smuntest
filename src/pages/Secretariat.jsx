@@ -48,14 +48,14 @@ const Secretariat = () => {
         { role: "Charge d'Affaires", name: 'Karthik Shankar', row: 6 },
         { role: 'Editor-in-Chief', name: 'Sharadha K.V.', row: 7 },
 
-        // UN Security Council Directors
-        { role: 'UN Security Council', name: 'Kanav Rakheja', row: 8 },
-        { role: 'UN Security Council', name: 'Ishaan Kapoor', row: 8 },
-
         // Indian Committee Directors
-        { role: 'Indian Committee', name: 'Adidev Singh', row: 9 },
-        { role: 'Indian Committee', name: 'Auraj Razdan', row: 9 },
-        { role: 'Indian Committee', name: 'Ruhaan Raj Gaggar', row: 9 },
+        { role: 'Indian Committee', name: 'Adidev Singh', row: 8 },
+        { role: 'Indian Committee', name: 'Auraj Razdan', row: 8 },
+        { role: 'Indian Committee', name: 'Ruhaan Raj Gaggar', row: 8 },
+
+        // UN Security Council Directors
+        { role: 'UN Security Council', name: 'Kanav Rakheja', row: 9 },
+        { role: 'UN Security Council', name: 'Ishaan Kapoor', row: 9 },
 
         // Specialised Committee Directors
         { role: 'Specialised Committee', name: 'Aarav Mishra', row: 10 },
@@ -124,8 +124,8 @@ const Secretariat = () => {
 
     // Divider label shown before each committee group
     const committeeDividerLabels = {
-        8: 'United Nations Security Council (Futuristic)',
-        9: "The President's Special Session of the Lok Sabha",
+        8: "The President's Special Session of the Lok Sabha",
+        9: 'United Nations Security Council (Futuristic)',
         10: 'The Kremlin Concord',
         11: 'Dawn of the Wilted',
         12: 'The Order of the Azure Dragon',
@@ -153,10 +153,10 @@ const Secretariat = () => {
             </section>
 
             {/* Secretariat Grid */}
-            <section className="secretariat-grid section-lg">
+            <section className="secretariat-grid">
                 <div className="container">
-                    <div className="secretariat-divider">
-                        <span className="secretariat-divider__text">Upper Secretariat</span>
+                    <div className="secretariat-divider secretariat-divider--major">
+                        <span className="secretariat-divider__text secretariat-divider__text--major">Upper Secretariat</span>
                     </div>
                     {rows.map((rowNum) => {
                         const rowMembers = secretariat.filter(m => m.row === rowNum);
@@ -165,6 +165,11 @@ const Secretariat = () => {
 
                         return (
                             <div key={rowNum}>
+                                {rowNum === UPPER_SECRETARIAT_LAST_ROW + 1 && (
+                                    <div className="secretariat-divider secretariat-divider--major">
+                                        <span className="secretariat-divider__text secretariat-divider__text--major">Committee Directors</span>
+                                    </div>
+                                )}
                                 {dividerLabel && (
                                     <div className="secretariat-divider">
                                         <span className="secretariat-divider__text">{dividerLabel}</span>

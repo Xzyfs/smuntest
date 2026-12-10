@@ -40,8 +40,9 @@
 }
 
 .committees-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-8);
 }
 
@@ -49,6 +50,7 @@
    Committee Card (fully clickable)
    =================================== */
 .committee-card {
+    flex: 0 1 260px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -163,11 +165,11 @@
     }
 
     .committees-list {
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
         gap: var(--space-6);
     }
 
     .committee-card {
+        flex-basis: 230px;
         padding: var(--space-6) var(--space-4);
     }
 
@@ -186,7 +188,7 @@
 }
 
 @media (max-width: 480px) {
-    .committees-list {
-        grid-template-columns: 1fr;
+    .committee-card {
+        flex-basis: 100%;
     }
 }

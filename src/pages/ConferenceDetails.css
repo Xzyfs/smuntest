@@ -36,20 +36,16 @@
    Action Cards (Accommodation & Registration)
    =================================== */
 .conference-actions {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-8);
     max-width: 900px;
     margin: 0 auto;
 }
 
-@media (min-width: 768px) {
-    .conference-actions {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
 .action-card {
+    flex: 0 1 400px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(248, 245, 240, 0.08);
     border-radius: var(--radius-md);

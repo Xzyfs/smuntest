@@ -40,13 +40,15 @@
 }
 
 .resources-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-8);
 }
 
 /* Resource Card */
 .resource-card {
+    flex: 0 1 380px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(248, 245, 240, 0.08);
     border-radius: var(--radius-md);
@@ -127,13 +129,137 @@
     color: var(--color-cream);
 }
 
+/* ===================================
+   Committee Specific Resources
+   =================================== */
+.resources-committee-section {
+    padding-top: 0;
+}
+
+.resources-section-heading {
+    font-family: var(--font-accent);
+    font-size: var(--text-3xl);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+    text-align: center;
+    margin-bottom: var(--space-12);
+}
+
+.resources-committee-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-8);
+}
+
+/* ===================================
+   Committee Resources Page
+   =================================== */
+.committee-resources-hero {
+    padding: var(--space-32) 0 var(--space-16);
+    text-align: center;
+    background: linear-gradient(180deg, var(--color-navy-medium) 0%, var(--color-navy-deep) 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.committee-resources-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-orange), transparent);
+}
+
+.committee-resources-hero .committee-card__logo {
+    margin: 0 auto var(--space-6);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: var(--color-cream);
+    opacity: 0.6;
+    text-decoration: none;
+    margin-bottom: var(--space-6);
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.back-link:hover {
+    opacity: 1;
+    color: var(--color-orange);
+}
+
+.back-arrow {
+    font-size: var(--text-lg);
+}
+
+.committee-resources-hero__title {
+    font-size: var(--text-4xl);
+    color: var(--color-cream);
+    margin-bottom: var(--space-4);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.committee-resources-hero__subtitle {
+    font-family: var(--font-accent);
+    font-size: var(--text-lg);
+    letter-spacing: 0.1em;
+    color: var(--color-orange);
+}
+
+.committee-resources-content {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
+}
+
+.committee-resources-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-8);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.committee-resources-actions .resource-btn {
+    flex: 0 1 320px;
+    width: auto;
+    padding: var(--space-5) var(--space-8);
+    font-size: var(--text-base);
+}
+
+.committee-resources-empty {
+    text-align: center;
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .resources-hero__title {
         font-size: var(--text-4xl);
     }
-    
-    .resources-grid {
-        grid-template-columns: 1fr;
+
+    .resource-card {
+        flex-basis: 100%;
+    }
+
+    .resources-section-heading {
+        font-size: var(--text-2xl);
+    }
+
+    .committee-resources-hero__title {
+        font-size: var(--text-3xl);
     }
 }

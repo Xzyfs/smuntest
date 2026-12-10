@@ -2,23 +2,17 @@ import './Contact.css';
 
 const Contact = () => {
     const secretariatContacts = [
-        { role: 'Secretary General', name: 'Auraj Razdan', phone: '+91 99110 57775' },
-        { role: 'Deputy Secretary General', name: 'Kanav Rakheja', phone: '+91 8800923327' },
-        { role: 'Director General - Conference', name: 'Eira Jha', phone: '+91 87009 04157' },
-        { role: 'Director General - Conference', name: 'Aarav Mishra', phone: '+91 9873744038' },
-        { role: 'Director General - Outreach', name: 'Adidev Singh', phone: '+91 98930 83119' },
-        { role: 'Director General - Outreach', name: 'Kartik Mishra', phone: '+91 74391 17006' },
+        { role: 'Secretary General', name: 'Auraj Razdan' },
+        { role: 'Deputy Secretary General', name: 'Kanav Rakheja' },
+        { role: 'Director General - Conference', name: 'Eira Jha' },
+        { role: 'Director General - Conference', name: 'Aarav Mishra' },
+        { role: 'Director General - Outreach', name: 'Adidev Singh' },
+        { role: 'Director General - Outreach', name: 'Kartik Mishra' },
     ];
 
     const munCoordinators = [
         {
-            name: 'Ms. Manisha Choudhury',
-            phone: '+91 98105 01965',
-            email: 'manishachoudhury@sanskritischool.edu.in'
-        },
-        {
             name: 'Ms. Swati Shukla',
-            phone: '+91 90133 11777',
             email: 'swatishukla@sanskritischool.edu.in'
         },
     ];
@@ -45,9 +39,6 @@ const Contact = () => {
                                     <div key={index} className="contact-card">
                                         <h3 className="contact-card__name">{contact.name}</h3>
                                         <span className="contact-card__role">{contact.role}</span>
-                                        <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="contact-card__phone">
-                                            {contact.phone}
-                                        </a>
                                     </div>
                                 ))}
                             </div>
@@ -60,9 +51,6 @@ const Contact = () => {
                                 {munCoordinators.map((coordinator, index) => (
                                     <div key={index} className="contact-card contact-card--coordinator">
                                         <h3 className="contact-card__name">{coordinator.name}</h3>
-                                        <a href={`tel:${coordinator.phone.replace(/\s/g, '')}`} className="contact-card__phone">
-                                            {coordinator.phone}
-                                        </a>
                                         <a href={`mailto:${coordinator.email}`} className="contact-card__email">
                                             {coordinator.email}
                                         </a>

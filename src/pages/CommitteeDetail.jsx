@@ -130,7 +130,7 @@ const CommitteeDetail = () => {
             freezeDate: 'Classified',
 
             writeup: [
-                `"Terrorism has become a festering wound. It is an enemy of humanity." — Atal Bihari Vajpayee`,
+                `Atal Bihari Vajpayee: "Terrorism has become a festering wound. It is an enemy of humanity."`,
                 `On December 13, that wound cut straight into the heart of the Indian Republic. Gunfire has stopped, but the reverberations haven't. Terror forced its way into the nation's most sacred democratic sanctum and opened fire on the very chamber where the mandate of a billion people becomes law. The Parliament of India was sieged, its sandstone walls torn by bullets and its members metres away from an unprecedented national rupture.`,
                 `The attack unfolded in an uncertain new world forged in the crucible of 9/11. Nine Indians became the victims of what should have been an unremarkable winter day inside the country's most secure institution. The nation was left reeling as it pondered: Was this Pakistan striking back after the humiliation of Kargil, or was there a darker hand within our own borders?`,
                 `With the Prevention of Terrorism Ordinance already in effect and the pressure building for its conversion into a permanent Prevention of Terrorism Act, India faced a recurring question, how much power can a democracy surrender in the name of defending itself? Supporters demand exceptional tools for exceptional threats, but India's own history warns otherwise. MISA normalised sweeping detentions; TADA empowered the State far beyond necessity. POTA risks becoming the next entry in this lineage.`,

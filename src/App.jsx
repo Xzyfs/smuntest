@@ -9,6 +9,7 @@ import CommitteeDetail from './pages/CommitteeDetail';
 import Contact from './pages/Contact';
 import Sponsors from './pages/Sponsors';
 import Resources from './pages/Resources';
+import CommitteeResources from './pages/CommitteeResources';
 import ConferenceDetails from './pages/ConferenceDetails';
 import Letter from './pages/Letter';
 import Registration from './pages/Registration';
@@ -29,6 +30,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/sponsors" element={<Sponsors />} />
           <Route path="/resources" element={<Resources />} />
+          <Route path="/resources/:committeeId" element={<CommitteeResources />} />
           <Route path="/registration" element={<Registration />} />
           <Route path="/letter/:role" element={<Letter />} />
         </Routes>

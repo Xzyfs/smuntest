@@ -5,9 +5,7 @@ const Sponsors = () => {
     const sponsorTiers = [
         {
             tier: 'Merchandise Partner',
-            sponsors: [
-                { name: 'Merrakii', logo: '/sponsors/merrakii.jpeg' },
-            ],
+            sponsors: [],
         },
     ];
 

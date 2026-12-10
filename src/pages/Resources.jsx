@@ -1,8 +1,10 @@
+import { Link } from 'react-router-dom';
 import './Resources.css';
+import './Committees.css';
 
 const Resources = () => {
-    // Conference-wide resources. Committee background guides and paperwork now
-    // live on each committee's detail page (reached via the Committees page).
+    // Conference-wide resources. Background guides and procedure paperwork now
+    // live under each committee's dedicated resources page.
     const resources = [
         {
             id: 'conference-handbook',
@@ -26,27 +28,6 @@ const Resources = () => {
             action: 'View Policy',
         },
         {
-            id: 'lok-sabha-procedure',
-            title: 'Lok Sabha — Rules & Procedure',
-            description: 'Rules of procedure for the Lok Sabha committee.',
-            href: '/procedural_guides/lok-sabha-proc.pdf',
-            action: 'View Rules & Procedure',
-        },
-        {
-            id: 'crisis-procedure',
-            title: 'Crisis Committee — Rules & Procedure',
-            description: 'Rules of procedure for crisis committees.',
-            href: '/procedural_guides/crisis-proc.pdf',
-            action: 'View Rules & Procedure',
-        },
-        {
-            id: 'conventional-procedure',
-            title: 'Conventional Committees — Rules & Procedure',
-            description: 'Rules of procedure for conventional committees. To be published.',
-            href: null,
-            action: 'Coming Soon',
-        },
-        {
             id: 'un-charter',
             title: 'Charter of the United Nations',
             description: 'The founding Charter of the United Nations and the Statute of the International Court of Justice.',
@@ -59,6 +40,76 @@ const Resources = () => {
             description: 'The official text of the Constitution of India, published by the Legislative Department.',
             href: '/constitution.pdf',
             action: 'Open Constitution',
+        },
+    ];
+
+    // Committee specific resources - each links to a page to pick a guide.
+    const committeeResources = [
+        {
+            id: 'general-assembly',
+            name: 'DISEC-ECOFIN Joint Committee',
+            logo: '/committees/Logos/UNGA Logo.png',
+            logoStyle: 'cover',
+        },
+        {
+            id: 'humanitarian-committee',
+            name: 'Intergovernmental Committee on Refugees (ICR)',
+            logo: '/committees/Logos/UNRWA.png',
+            logoStyle: 'scaled',
+        },
+        {
+            id: 'un-security-council',
+            name: 'United Nations Security Council (Futuristic)',
+            logo: '/committees/Logos/UNSC LOGO.jpg',
+            logoStyle: 'cover',
+        },
+        {
+            id: 'indian-committee',
+            name: "The President's Special Session of the Lok Sabha",
+            logo: '/committees/Logos/LokSabha.jpeg',
+            logoStyle: 'cover',
+        },
+        {
+            id: 'crisis-committee',
+            name: 'Dawn of the Wilted',
+            logo: '/committees/Logos/Adhoc.png',
+            logoStyle: 'cover-large',
+        },
+        {
+            id: 'semi-crisis-committee',
+            name: 'The Order of the Azure Dragon',
+            logo: '/committees/Logos/Semi Crisis Logo.png',
+            logoStyle: 'cover',
+        },
+        {
+            id: 'specialised-committee',
+            name: 'The Kremlin Concord',
+            logo: '/committees/Logos/US Senate_Specialised.png',
+            logoStyle: 'scaled',
+        },
+        {
+            id: 'justice-committee',
+            name: 'The Taliban Tribunal: Terror on Trial',
+            logo: '/committees/Logos/The Jutice Committee LOGO.jpeg',
+            logoStyle: 'scaled',
+        },
+        {
+            id: 'unca-journalism',
+            name: 'Foreign Press Association in Berlin (VAP)',
+            logo: '/committees/Logos/UNCA Logo.jpg',
+            logoStyle: 'scaled',
+        },
+        {
+            id: 'unca-photography',
+            name: 'United Nations Correspondents Association - Photography',
+            logo: '/committees/Logos/UNCA Logo.jpg',
+            logoStyle: 'scaled',
+        },
+        {
+            id: 'unca-cartoonists',
+            name: 'Investigative Press Bureau on Covert Human Experimentation',
+            logo: '/committees/Logos/UNCA Logo.jpg',
+            logoStyle: 'scaled',
         },
     ];
 
@@ -95,6 +146,28 @@ const Resources = () => {
                                     </span>
                                 )}
                             </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Committee Specific Resources */}
+            <section className="resources-committee-section section-lg">
+                <div className="container">
+                    <h2 className="resources-section-heading">Committee Specific Resources</h2>
+                    <div className="resources-committee-grid">
+                        {committeeResources.map((committee) => (
+                            <Link
+                                key={committee.id}
+                                to={`/resources/${committee.id}`}
+                                className="committee-card"
+                                aria-label={`View resources for ${committee.name}`}
+                            >
+                                <div className={`committee-card__logo ${committee.logoStyle ? `committee-card__logo--${committee.logoStyle}` : ''}`}>
+                                    <img src={committee.logo} alt={`${committee.name} Logo`} />
+                                </div>
+                                <h3 className="committee-card__name">{committee.name}</h3>
+                            </Link>
                         ))}
                     </div>
                 </div>
