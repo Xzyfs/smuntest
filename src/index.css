@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Cinzel:wght@400;500;600;0,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Cinzel:wght@400;500;600;0,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
 
 /* ===================================
    CSS Custom Properties (Design Tokens)
@@ -22,6 +22,8 @@
   --font-display: 'EB Garamond', serif;
   --font-body: 'EB Garamond', serif;
   --font-accent: 'Cinzel', serif;
+  /* Committee names: a more refined, high-contrast display serif. */
+  --font-committee: 'Playfair Display', 'EB Garamond', serif;
   /* Devanagari / Hindi: modern, highly legible with EB Garamond fallback. */
   --font-hindi: 'Noto Sans Devanagari', 'EB Garamond', serif;
 
@@ -57,10 +59,10 @@
   --container-padding: clamp(1.5rem, 5vw, 4rem);
 
   /* Transitions */
-  --transition-fast: 120ms ease;
-  --transition-base: 240ms ease;
-  --transition-slow: 400ms ease;
-  --transition-elegant: 460ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 90ms ease;
+  --transition-base: 180ms ease;
+  --transition-slow: 300ms ease;
+  --transition-elegant: 340ms cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(12, 29, 44, 0.05);
@@ -230,7 +232,7 @@ h6 {
   background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
   transform: skewX(-20deg);
   pointer-events: none;
-  transition: left 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: left 380ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn:hover::after {
@@ -534,9 +536,9 @@ h6 {
   transform: translateY(60px) scale(0.985);
   filter: blur(12px);
   transition:
-    opacity 750ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 750ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 750ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 550ms cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 

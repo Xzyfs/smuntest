@@ -95,7 +95,7 @@ const SiteMotion = () => {
                     if (!Number.isFinite(target)) return;
                     const suffix = el.dataset.countSuffix || '';
                     const useGrouping = target >= 1000;
-                    const duration = 2100;
+                    const duration = 1500;
                     const start = performance.now();
                     const step = (now) => {
                         const progress = Math.min(1, (now - start) / duration);

@@ -47,7 +47,7 @@
 }
 
 /* ===================================
-   Committee Card (fully clickable)
+   Committee Tile (logo + name only)
    =================================== */
 .committee-card {
     flex: 0 1 300px;
@@ -55,24 +55,15 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    min-height: 380px;
-    padding: var(--space-10) var(--space-8);
-    border: 1px solid rgba(248, 245, 240, 0.08);
-    border-radius: var(--radius-lg);
-    background: rgba(255, 255, 255, 0.03);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
-    transition:
-        transform var(--transition-elegant),
-        border-color var(--transition-elegant),
-        background-color var(--transition-elegant),
-        box-shadow var(--transition-elegant);
+    padding: var(--space-4);
+    background: none;
+    border: none;
+    box-shadow: none;
+    transition: transform var(--transition-elegant);
 }
 
 .committee-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(224, 116, 40, 0.5);
-    background-color: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3), 0 0 40px rgba(224, 116, 40, 0.12);
 }
 
 .committee-card:focus-visible {
@@ -146,10 +137,12 @@
    Committee Name
    =================================== */
 .committee-card__name {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
+    font-family: var(--font-committee);
+    font-size: var(--text-2xl);
+    font-weight: 500;
+    letter-spacing: 0.01em;
     color: var(--color-cream);
-    margin-top: var(--space-8);
+    margin-top: var(--space-6);
     transition: color var(--transition-base);
 }
 
@@ -171,8 +164,7 @@
 
     .committee-card {
         flex-basis: 280px;
-        min-height: 340px;
-        padding: var(--space-8) var(--space-6);
+        padding: var(--space-2);
     }
 
     .committee-card__logo {

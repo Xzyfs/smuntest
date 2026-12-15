@@ -31,7 +31,6 @@ const Home = () => {
 
     const stats = [
         { number: '14+', label: 'Years of Excellence' },
-        { number: '7,000+', label: 'Delegates Hosted' },
         { number: '11', label: 'Committees' },
     ];
 
