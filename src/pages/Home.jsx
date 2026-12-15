@@ -198,8 +198,7 @@ const Home = () => {
                             </h2>
                             <p className="essay-promo__subtitle">SMUN Essay Competition 2027</p>
                             <p className="essay-promo__text">
-                                Ever finished a debate with more to say than the clock allowed? Put it in
-                                writing. Every delegate at SMUN 2027 is welcome to enter.
+                                Engage with questions exceeding the committee room. Every delegate at SMUN is welcome to take part.
                             </p>
                             <Link to="/essay-competition" className="btn btn-primary">
                                 Explore the Competition
