@@ -295,43 +295,11 @@
 /* ===================================
    G. Awards
    =================================== */
-.essay-awards__grid {
-    display: grid;
-    grid-template-columns: minmax(260px, 340px) 1fr;
-    gap: var(--space-8);
-    align-items: stretch;
-}
-
-.essay-awards__featured {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: var(--space-10) var(--space-8);
-    background: linear-gradient(165deg, rgba(224, 116, 40, 0.18) 0%, rgba(224, 116, 40, 0.04) 100%);
-    border: 1px solid var(--color-orange);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 0 40px rgba(224, 116, 40, 0.18), 0 24px 60px rgba(0, 0, 0, 0.35);
-}
-
-.essay-awards__featured-tag {
-    font-size: var(--text-sm);
-    letter-spacing: 0.2em;
-    color: var(--color-orange);
-    margin-bottom: var(--space-4);
-}
-
-.essay-awards__featured-text {
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    color: var(--color-cream);
-}
-
 .essay-awards__list {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+    max-width: 1000px;
 }
 
 .essay-awards__item {
@@ -369,12 +337,6 @@
 /* ===================================
    Responsive
    =================================== */
-@media (max-width: 900px) {
-    .essay-awards__grid {
-        grid-template-columns: 1fr;
-    }
-}
-
 @media (max-width: 768px) {
     .essay-hero__title {
         font-size: var(--text-4xl);

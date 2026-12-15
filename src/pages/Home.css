@@ -340,23 +340,16 @@
     padding: var(--space-6) 0;
 }
 
-.essay-promo__mark {
-    font-family: var(--font-display);
-    font-size: clamp(7rem, 16vw, 13rem);
-    line-height: 0.6;
-    color: var(--color-orange);
-    opacity: 0.85;
-    display: block;
-}
-
 .essay-promo__year {
-    font-family: var(--font-accent);
-    font-size: var(--text-sm);
-    letter-spacing: 0.5em;
-    text-transform: uppercase;
-    color: rgba(248, 245, 240, 0.5);
-    margin-top: var(--space-6);
-    padding-left: 0.5em;
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 11vw, 8rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--color-orange);
+    opacity: 0.9;
+    display: block;
 }
 
 .essay-promo__content {
@@ -411,8 +404,8 @@
         padding: 0;
     }
 
-    .essay-promo__mark {
-        font-size: clamp(4.5rem, 22vw, 7rem);
+    .essay-promo__year {
+        font-size: clamp(3rem, 16vw, 5rem);
     }
 
     .essay-promo__content {

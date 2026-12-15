@@ -123,34 +123,6 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* Essay Competition Promotion */}
-            <section className="essay-promo section-lg">
-                <div className="container">
-                    <div className="essay-promo__inner">
-                        <div className="essay-promo__visual" aria-hidden="true">
-                            <span className="essay-promo__mark">&ldquo;</span>
-                            <span className="essay-promo__year">2027</span>
-                        </div>
-                        <div className="essay-promo__content">
-                            <span className="essay-promo__eyebrow font-accent">Essay Competition</span>
-                            <h2 className="essay-promo__title">
-                                Beyond the
-                                <br />
-                                Committee Room
-                            </h2>
-                            <p className="essay-promo__subtitle">SMUN Essay Competition 2027</p>
-                            <p className="essay-promo__text">
-                                Engage with ideas beyond your committee&rsquo;s agenda. Challenge conventional
-                                perspectives, develop your arguments and make your voice heard.
-                            </p>
-                            <Link to="/essay-competition" className="btn btn-primary">
-                                Explore the Competition
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             {/* Letter from the Secretary General */}
             <section className="sg-letter section-lg">
                 <div className="container">
@@ -204,6 +176,33 @@ const Home = () => {
                             <p className="sg-letter__placeholder">
                                 N.A YET
                             </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Essay Competition Promotion */}
+            <section className="essay-promo section-lg">
+                <div className="container">
+                    <div className="essay-promo__inner">
+                        <div className="essay-promo__visual" aria-hidden="true">
+                            <span className="essay-promo__year">2027</span>
+                        </div>
+                        <div className="essay-promo__content">
+                            <span className="essay-promo__eyebrow font-accent">Essay Competition</span>
+                            <h2 className="essay-promo__title">
+                                Beyond the
+                                <br />
+                                Committee Room
+                            </h2>
+                            <p className="essay-promo__subtitle">SMUN Essay Competition 2027</p>
+                            <p className="essay-promo__text">
+                                Some arguments don&rsquo;t fit neatly into a committee session. If you have one
+                                worth making, write it down. Every delegate at SMUN 2027 is invited to take part.
+                            </p>
+                            <Link to="/essay-competition" className="btn btn-primary">
+                                Explore the Competition
+                            </Link>
                         </div>
                     </div>
                 </div>

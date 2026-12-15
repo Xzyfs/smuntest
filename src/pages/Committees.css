@@ -138,8 +138,8 @@
    =================================== */
 .committee-card__name {
     font-family: var(--font-committee);
-    font-size: var(--text-2xl);
-    font-weight: 500;
+    font-size: var(--text-xl);
+    font-weight: 600;
     letter-spacing: 0.01em;
     color: var(--color-cream);
     margin-top: var(--space-6);

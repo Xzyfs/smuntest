@@ -120,33 +120,29 @@ const EssayCompetition = () => {
             <section className="essay-awards section-lg">
                 <div className="container">
                     <h2 className="essay-section__title">Awards</h2>
-                    <div className="essay-awards__grid">
-                        <div className="essay-awards__featured">
-                            <span className="essay-awards__featured-tag font-accent">Best Essay</span>
-                            <p className="essay-awards__featured-text">
-                                One Best Essay award.
-                            </p>
+                    <div className="essay-awards__list">
+                        <div className="essay-awards__item">
+                            <span className="essay-awards__marker" aria-hidden="true">01</span>
+                            <p>Three essays will be shortlisted for recognition.</p>
                         </div>
-                        <div className="essay-awards__list">
-                            <div className="essay-awards__item">
-                                <span className="essay-awards__marker" aria-hidden="true">01</span>
-                                <p>Three essays will be shortlisted for recognition.</p>
-                            </div>
-                            <div className="essay-awards__item">
-                                <span className="essay-awards__marker" aria-hidden="true">02</span>
-                                <p>Two Runner-Up awards.</p>
-                            </div>
-                            <div className="essay-awards__item">
-                                <span className="essay-awards__marker" aria-hidden="true">03</span>
-                                <p>Other well-written essays may be featured in the SMUN newsletter.</p>
-                            </div>
-                            <div className="essay-awards__item">
-                                <span className="essay-awards__marker" aria-hidden="true">04</span>
-                                <p>
-                                    The performance of school delegations in the essay competition will be taken
-                                    into consideration when determining the overall school delegation awards.
-                                </p>
-                            </div>
+                        <div className="essay-awards__item">
+                            <span className="essay-awards__marker" aria-hidden="true">02</span>
+                            <p>One Best Essay award.</p>
+                        </div>
+                        <div className="essay-awards__item">
+                            <span className="essay-awards__marker" aria-hidden="true">03</span>
+                            <p>Two Runner-Up awards.</p>
+                        </div>
+                        <div className="essay-awards__item">
+                            <span className="essay-awards__marker" aria-hidden="true">04</span>
+                            <p>Other well-written essays may be featured in the SMUN newsletter.</p>
+                        </div>
+                        <div className="essay-awards__item">
+                            <span className="essay-awards__marker" aria-hidden="true">05</span>
+                            <p>
+                                The performance of school delegations in the essay competition will be taken
+                                into consideration when determining the overall school delegation awards.
+                            </p>
                         </div>
                     </div>
                 </div>
