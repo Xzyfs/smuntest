@@ -15,7 +15,7 @@ const About = () => {
             {/* Motto */}
             <section className="about-page-motto section-lg">
                 <div className="container">
-                    <span className="about-page-motto__eyebrow font-accent">Our Motto</span>
+                    <span className="about-page-motto__eyebrow font-accent">OUR MOTTO:</span>
                     <h2 className="about-page-motto__title">Knowledge is Liberation</h2>
                     <p className="about-page-motto__hindi font-hindi">विद्यया च विमुच्यते</p>
                     <div className="about-page-motto__ornament">

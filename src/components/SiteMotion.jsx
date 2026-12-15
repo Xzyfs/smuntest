@@ -50,7 +50,7 @@ const SiteMotion = () => {
             groups.get(parent).push(el);
         });
         groups.forEach((list) => {
-            const step = Math.min(120, 800 / list.length);
+            const step = Math.min(55, 380 / list.length);
             list.forEach((el, index) => {
                 el.style.setProperty('--reveal-delay', `${Math.round(index * step)}ms`);
             });

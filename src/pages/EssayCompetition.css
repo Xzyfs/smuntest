@@ -165,13 +165,12 @@
    D. Submission Information
    =================================== */
 .essay-submission__card {
-    max-width: 760px;
-    padding: var(--space-10) var(--space-8);
-    text-align: center;
-    background: linear-gradient(160deg, var(--color-navy-medium) 0%, var(--color-navy-dark) 100%);
-    border: 1px solid rgba(224, 116, 40, 0.35);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 40px rgba(224, 116, 40, 0.08);
+    max-width: 1000px;
+    padding: var(--space-8);
+    text-align: left;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(248, 245, 240, 0.08);
+    border-radius: var(--radius-md);
 }
 
 .essay-submission__label {
@@ -335,9 +334,22 @@
 }
 
 /* ===================================
+   Page Rhythm
+   Keeps every section close to the one before it while still
+   leaving clear breathing room between subtopics.
+   =================================== */
+.essay .section-lg {
+    padding: var(--space-16) 0;
+}
+
+/* ===================================
    Responsive
    =================================== */
 @media (max-width: 768px) {
+    .essay .section-lg {
+        padding: var(--space-10) 0;
+    }
+
     .essay-hero__title {
         font-size: var(--text-4xl);
     }

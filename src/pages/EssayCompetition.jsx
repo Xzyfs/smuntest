@@ -85,21 +85,7 @@ const EssayCompetition = () => {
                 </div>
             </section>
 
-            {/* E. Intellectual Property Notice */}
-            <section className="essay-notice-section section-lg">
-                <div className="container">
-                    <div className="essay-ip-notice">
-                        <span className="essay-ip-notice__tag font-accent">Please Note</span>
-                        <p className="essay-ip-notice__text">
-                            Your submissions will not be used in part, or in whole, by the Secretariat or the
-                            school in any capacity. Shortlisted submissions will, however, be featured in the
-                            conference newsletter.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            {/* F. Evaluation Criteria */}
+            {/* E. Evaluation Criteria */}
             <section className="essay-criteria section-lg">
                 <div className="container">
                     <h2 className="essay-section__title">Evaluation Criteria</h2>
@@ -116,7 +102,7 @@ const EssayCompetition = () => {
                 </div>
             </section>
 
-            {/* G. Awards */}
+            {/* F. Awards */}
             <section className="essay-awards section-lg">
                 <div className="container">
                     <h2 className="essay-section__title">Awards</h2>
@@ -144,6 +130,20 @@ const EssayCompetition = () => {
                                 into consideration when determining the overall school delegation awards.
                             </p>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* G. Intellectual Property Notice */}
+            <section className="essay-notice-section section-lg">
+                <div className="container">
+                    <div className="essay-ip-notice">
+                        <span className="essay-ip-notice__tag font-accent">Please Note</span>
+                        <p className="essay-ip-notice__text">
+                            Your submissions will not be used in part, or in whole, by the Secretariat or the
+                            school in any capacity. Shortlisted submissions will, however, be featured in the
+                            conference newsletter.
+                        </p>
                     </div>
                 </div>
             </section>

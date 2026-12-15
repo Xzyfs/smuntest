@@ -48,9 +48,10 @@
 
 .about-page-motto__eyebrow {
     display: block;
-    font-size: var(--text-sm);
+    font-size: var(--text-xl);
+    letter-spacing: 0.16em;
     color: var(--color-orange);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
 }
 
 .about-page-motto__title {
@@ -62,7 +63,7 @@
 
 .about-page-motto__hindi {
     font-family: var(--font-hindi);
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     font-weight: 400;
     font-style: italic;
     line-height: 1.9;
