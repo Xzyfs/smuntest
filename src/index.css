@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Cinzel:wght@400;500;600;0,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Cinzel:wght@400;500;600;0,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
 
 /* ===================================
    CSS Custom Properties (Design Tokens)
@@ -24,8 +24,8 @@
   --font-accent: 'Cinzel', serif;
   /* Committee names: a refined, elegant serif for the logo tiles. */
   --font-committee: 'Cormorant Garamond', 'EB Garamond', serif;
-  /* Devanagari / Hindi: modern, highly legible with EB Garamond fallback. */
-  --font-hindi: 'Noto Sans Devanagari', 'EB Garamond', serif;
+  /* Devanagari / Hindi: an elegant serif that pairs with the site's typography. */
+  --font-hindi: 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', serif;
 
   /* Font Sizes - Fluid typography */
   --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);

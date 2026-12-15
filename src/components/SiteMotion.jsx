@@ -74,57 +74,8 @@ const SiteMotion = () => {
     }, [pathname]);
 
     // ---- Stat count-up -------------------------------------------------
-    useLayoutEffect(() => {
-        if (typeof window === 'undefined') return undefined;
-
-        const reduce =
-            typeof window.matchMedia === 'function' &&
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce || typeof IntersectionObserver === 'undefined') return undefined;
-
-        const counters = Array.from(document.querySelectorAll('.stats__number'));
-        if (!counters.length) return undefined;
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    const el = entry.target;
-                    observer.unobserve(el);
-                    const target = Number(el.dataset.countTo);
-                    if (!Number.isFinite(target)) return;
-                    const suffix = el.dataset.countSuffix || '';
-                    const useGrouping = target >= 1000;
-                    const duration = 1500;
-                    const start = performance.now();
-                    const step = (now) => {
-                        const progress = Math.min(1, (now - start) / duration);
-                        const eased = 1 - Math.pow(1 - progress, 3);
-                        const value = Math.round(target * eased);
-                        const formatted = useGrouping ? value.toLocaleString('en-US') : String(value);
-                        el.textContent = `${formatted}${suffix}`;
-                        if (progress < 1) requestAnimationFrame(step);
-                    };
-                    requestAnimationFrame(step);
-                });
-            },
-            { threshold: 0.4 }
-        );
-
-        counters.forEach((el) => {
-            const raw = el.textContent.trim();
-            const match = raw.match(/^([\d,]+)(.*)$/);
-            if (!match) return;
-            const target = Number(match[1].replace(/,/g, ''));
-            if (!Number.isFinite(target)) return;
-            el.dataset.countTo = String(target);
-            el.dataset.countSuffix = match[2];
-            el.textContent = `0${match[2]}`;
-            observer.observe(el);
-        });
-
-        return () => observer.disconnect();
-    }, [pathname]);
+    // Statistic counters are intentionally left static: the numbers render
+    // exactly as authored, with no counting animation.
 
     // ---- Parallax ------------------------------------------------------
     useLayoutEffect(() => {
