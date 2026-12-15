@@ -57,10 +57,10 @@ const Secretariat = () => {
         { role: 'UN Security Council', name: 'Kanav Rakheja', row: 9 },
         { role: 'UN Security Council', name: 'Ishaan Kapoor', row: 9 },
 
-        // Specialised Committee Directors
-        { role: 'Specialised Committee', name: 'Aarav Mishra', row: 10 },
-        { role: 'Specialised Committee', name: 'Arnav Gupta', row: 10 },
-        { role: 'Specialised Committee', name: 'Kartik Mishra', row: 10 },
+        // Artemisia Atomic Cabinet Directors
+        { role: 'Artemisia Atomic Cabinet', name: 'Aarav Mishra', row: 10 },
+        { role: 'Artemisia Atomic Cabinet', name: 'Arnav Gupta', row: 10 },
+        { role: 'Artemisia Atomic Cabinet', name: 'Kartik Mishra', row: 10 },
 
         // Crisis Committee Directors
         { role: 'Crisis Committee', name: 'Eira Jha', row: 11 },
@@ -126,7 +126,7 @@ const Secretariat = () => {
     const committeeDividerLabels = {
         8: "The President's Special Session of the Lok Sabha",
         9: 'United Nations Security Council (Futuristic)',
-        10: 'The Kremlin Concord',
+        10: 'Artemisia Atomic Cabinet',
         11: 'Dawn of the Wilted',
         12: 'The Order of the Azure Dragon',
         13: 'The Taliban Tribunal: Terror on Trial',

@@ -1,0 +1,402 @@
+/* ===================================
+   Essay Competition Hero
+   =================================== */
+.essay-hero {
+    padding: var(--space-32) 0 var(--space-16);
+    text-align: center;
+    background: linear-gradient(180deg, var(--color-navy-medium) 0%, var(--color-navy-deep) 100%);
+    position: relative;
+}
+
+.essay-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-orange), transparent);
+}
+
+.essay-hero__title {
+    font-size: var(--text-5xl);
+    color: var(--color-cream);
+    margin-bottom: var(--space-4);
+}
+
+.essay-hero__subtitle {
+    font-family: var(--font-accent);
+    font-size: var(--text-lg);
+    letter-spacing: 0.2em;
+    color: var(--color-orange);
+}
+
+/* ===================================
+   Shared Section Heading
+   =================================== */
+.essay-section__title {
+    font-size: var(--text-4xl);
+    color: var(--color-cream);
+    margin-bottom: var(--space-8);
+    position: relative;
+    padding-bottom: var(--space-4);
+}
+
+.essay-section__title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 64px;
+    height: 2px;
+    background: var(--color-orange);
+}
+
+/* ===================================
+   A. Introduction
+   =================================== */
+.essay-intro__card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-10) var(--space-8);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(248, 245, 240, 0.08);
+    border-left: 3px solid var(--color-orange);
+    border-radius: var(--radius-md);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.essay-intro__card .essay-section__title {
+    margin-bottom: var(--space-6);
+}
+
+.essay-intro__text {
+    font-family: var(--font-body);
+    font-size: var(--text-xl);
+    line-height: 1.85;
+    font-style: italic;
+    color: rgba(248, 245, 240, 0.9);
+}
+
+/* ===================================
+   B. Essay Prompts - Notice
+   =================================== */
+.essay-notice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    max-width: 900px;
+    padding: var(--space-8);
+    background: rgba(224, 116, 40, 0.06);
+    border: 1px dashed rgba(224, 116, 40, 0.4);
+    border-radius: var(--radius-md);
+}
+
+.essay-notice__icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--color-orange);
+    color: var(--color-orange);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-style: italic;
+    line-height: 1;
+}
+
+.essay-notice__text {
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    color: var(--color-cream);
+}
+
+/* ===================================
+   C. Submission Guidelines
+   =================================== */
+.essay-guidelines__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    counter-reset: none;
+    list-style: none;
+    padding: 0;
+    max-width: 1000px;
+}
+
+.essay-guidelines__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(248, 245, 240, 0.08);
+    border-radius: var(--radius-md);
+    transition:
+        border-color var(--transition-elegant),
+        background-color var(--transition-elegant);
+}
+
+.essay-guidelines__item:hover {
+    border-color: rgba(224, 116, 40, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.essay-guidelines__number {
+    flex-shrink: 0;
+    font-family: var(--font-accent);
+    font-size: var(--text-lg);
+    letter-spacing: 0.05em;
+    color: var(--color-orange);
+    line-height: 1.4;
+}
+
+.essay-guidelines__text {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.8;
+    color: rgba(248, 245, 240, 0.88);
+}
+
+/* ===================================
+   D. Submission Information
+   =================================== */
+.essay-submission__card {
+    max-width: 760px;
+    padding: var(--space-10) var(--space-8);
+    text-align: center;
+    background: linear-gradient(160deg, var(--color-navy-medium) 0%, var(--color-navy-dark) 100%);
+    border: 1px solid rgba(224, 116, 40, 0.35);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 40px rgba(224, 116, 40, 0.08);
+}
+
+.essay-submission__label {
+    display: block;
+    font-size: var(--text-xs);
+    letter-spacing: 0.2em;
+    color: rgba(248, 245, 240, 0.6);
+    margin-bottom: var(--space-4);
+}
+
+.essay-submission__email {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    color: var(--color-orange);
+    word-break: break-word;
+    border-bottom: 1px solid rgba(224, 116, 40, 0.4);
+    padding-bottom: var(--space-1);
+    transition: color var(--transition-base), border-color var(--transition-base);
+}
+
+.essay-submission__email:hover {
+    color: var(--color-orange-light);
+    border-color: var(--color-orange-light);
+}
+
+.essay-submission__note {
+    margin-top: var(--space-6);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: rgba(248, 245, 240, 0.82);
+}
+
+/* ===================================
+   E. Intellectual Property Notice
+   =================================== */
+.essay-ip-notice {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-10) var(--space-8);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(224, 116, 40, 0.35);
+    border-top: 3px solid var(--color-orange);
+    border-radius: var(--radius-md);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.essay-ip-notice__tag {
+    display: inline-block;
+    font-size: var(--text-xs);
+    letter-spacing: 0.2em;
+    color: var(--color-orange);
+    margin-bottom: var(--space-4);
+}
+
+.essay-ip-notice__text {
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    line-height: 1.85;
+    color: rgba(248, 245, 240, 0.9);
+}
+
+/* ===================================
+   F. Evaluation Criteria
+   =================================== */
+.essay-criteria__lead {
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    color: rgba(248, 245, 240, 0.82);
+    margin-bottom: var(--space-8);
+}
+
+.essay-criteria__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-6);
+}
+
+.essay-criteria__card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-8) var(--space-6);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(248, 245, 240, 0.08);
+    border-radius: var(--radius-md);
+    transition:
+        transform var(--transition-elegant),
+        border-color var(--transition-elegant),
+        box-shadow var(--transition-elegant);
+}
+
+.essay-criteria__card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(224, 116, 40, 0.5);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3), 0 0 40px rgba(224, 116, 40, 0.1);
+}
+
+.essay-criteria__index {
+    font-family: var(--font-accent);
+    font-size: var(--text-sm);
+    letter-spacing: 0.15em;
+    color: var(--color-orange);
+    margin-bottom: var(--space-4);
+}
+
+.essay-criteria__title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--color-cream);
+    margin-bottom: var(--space-3);
+}
+
+.essay-criteria__desc {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: rgba(248, 245, 240, 0.8);
+}
+
+/* ===================================
+   G. Awards
+   =================================== */
+.essay-awards__grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) 1fr;
+    gap: var(--space-8);
+    align-items: stretch;
+}
+
+.essay-awards__featured {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-10) var(--space-8);
+    background: linear-gradient(165deg, rgba(224, 116, 40, 0.18) 0%, rgba(224, 116, 40, 0.04) 100%);
+    border: 1px solid var(--color-orange);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 0 40px rgba(224, 116, 40, 0.18), 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.essay-awards__featured-tag {
+    font-size: var(--text-sm);
+    letter-spacing: 0.2em;
+    color: var(--color-orange);
+    margin-bottom: var(--space-4);
+}
+
+.essay-awards__featured-text {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    color: var(--color-cream);
+}
+
+.essay-awards__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.essay-awards__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(248, 245, 240, 0.08);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-elegant), background-color var(--transition-elegant);
+}
+
+.essay-awards__item:hover {
+    border-color: rgba(224, 116, 40, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.essay-awards__marker {
+    flex-shrink: 0;
+    font-family: var(--font-accent);
+    font-size: var(--text-sm);
+    letter-spacing: 0.1em;
+    color: var(--color-orange);
+    padding-top: 3px;
+}
+
+.essay-awards__item p {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.75;
+    color: rgba(248, 245, 240, 0.88);
+}
+
+/* ===================================
+   Responsive
+   =================================== */
+@media (max-width: 900px) {
+    .essay-awards__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .essay-hero__title {
+        font-size: var(--text-4xl);
+    }
+
+    .essay-section__title {
+        font-size: var(--text-3xl);
+    }
+
+    .essay-intro__card,
+    .essay-ip-notice,
+    .essay-submission__card {
+        padding: var(--space-8) var(--space-6);
+    }
+
+    .essay-submission__email {
+        font-size: var(--text-xl);
+    }
+
+    .essay-guidelines__item,
+    .essay-awards__item,
+    .essay-notice {
+        padding: var(--space-5);
+    }
+}

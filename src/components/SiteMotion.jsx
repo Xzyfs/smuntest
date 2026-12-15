@@ -94,12 +94,15 @@ const SiteMotion = () => {
                     const target = Number(el.dataset.countTo);
                     if (!Number.isFinite(target)) return;
                     const suffix = el.dataset.countSuffix || '';
-                    const duration = 2800;
+                    const useGrouping = target >= 1000;
+                    const duration = 2100;
                     const start = performance.now();
                     const step = (now) => {
                         const progress = Math.min(1, (now - start) / duration);
                         const eased = 1 - Math.pow(1 - progress, 3);
-                        el.textContent = `${Math.round(target * eased)}${suffix}`;
+                        const value = Math.round(target * eased);
+                        const formatted = useGrouping ? value.toLocaleString('en-US') : String(value);
+                        el.textContent = `${formatted}${suffix}`;
                         if (progress < 1) requestAnimationFrame(step);
                     };
                     requestAnimationFrame(step);

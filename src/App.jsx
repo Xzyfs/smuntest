@@ -6,6 +6,7 @@ import About from './pages/About';
 import Secretariat from './pages/Secretariat';
 import Committees from './pages/Committees';
 import CommitteeDetail from './pages/CommitteeDetail';
+import EssayCompetition from './pages/EssayCompetition';
 import Contact from './pages/Contact';
 import Sponsors from './pages/Sponsors';
 import Resources from './pages/Resources';
@@ -26,6 +27,7 @@ function App() {
           <Route path="/secretariat" element={<Secretariat />} />
           <Route path="/committees" element={<Committees />} />
           <Route path="/committees/:committeeId" element={<CommitteeDetail />} />
+          <Route path="/essay-competition" element={<EssayCompetition />} />
           <Route path="/conference-details" element={<ConferenceDetails />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/sponsors" element={<Sponsors />} />

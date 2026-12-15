@@ -1,13 +1,19 @@
 import './Contact.css';
 
 const Contact = () => {
+    // Phone numbers are personal mobile numbers. They must not appear on the
+    // live website until each individual has confirmed consent to be published.
+    // Leave this flag `false` until the Secretariat confirms consent, then set
+    // it to `true` to publish the numbers below.
+    const PUBLISH_PHONE_NUMBERS = false;
+
     const secretariatContacts = [
-        { role: 'Secretary General', name: 'Auraj Razdan' },
-        { role: 'Deputy Secretary General', name: 'Kanav Rakheja' },
-        { role: 'Director General - Conference', name: 'Eira Jha' },
-        { role: 'Director General - Conference', name: 'Aarav Mishra' },
-        { role: 'Director General - Outreach', name: 'Adidev Singh' },
-        { role: 'Director General - Outreach', name: 'Kartik Mishra' },
+        { role: 'Secretary General', name: 'Auraj Razdan', phone: '+91 73035 13377' },
+        { role: 'Deputy Secretary General', name: 'Kanav Rakheja', phone: '+91 99995 38838' },
+        { role: 'Director General - Conference', name: 'Eira Jha', phone: '+91 98701 25666' },
+        { role: 'Director General - Conference', name: 'Aarav Mishra', phone: '+91 93183 28898' },
+        { role: 'Director General - Outreach', name: 'Adidev Singh', phone: '+91 92053 21707' },
+        { role: 'Director General - Outreach', name: 'Kartik Mishra', phone: '+91 98705 68887' },
     ];
 
     const munCoordinators = [
@@ -39,6 +45,14 @@ const Contact = () => {
                                     <div key={index} className="contact-card">
                                         <h3 className="contact-card__name">{contact.name}</h3>
                                         <span className="contact-card__role">{contact.role}</span>
+                                        {PUBLISH_PHONE_NUMBERS && contact.phone && (
+                                            <a
+                                                href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                                                className="contact-card__phone"
+                                            >
+                                                {contact.phone}
+                                            </a>
+                                        )}
                                     </div>
                                 ))}
                             </div>

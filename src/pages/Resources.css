@@ -35,24 +35,24 @@
    Resources Grid
    =================================== */
 .resources-content {
-    padding-top: var(--space-16);
-    padding-bottom: var(--space-16);
+    padding-top: var(--space-20);
+    padding-bottom: var(--space-20);
 }
 
 .resources-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-8);
+    gap: var(--space-10);
 }
 
 /* Resource Card */
 .resource-card {
-    flex: 0 1 380px;
+    flex: 0 1 400px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(248, 245, 240, 0.08);
     border-radius: var(--radius-md);
-    padding: var(--space-8);
+    padding: var(--space-10);
     transition: all var(--transition-base);
     display: flex;
     flex-direction: column;
@@ -143,14 +143,14 @@
     text-transform: uppercase;
     color: var(--color-cream);
     text-align: center;
-    margin-bottom: var(--space-12);
+    margin-bottom: var(--space-16);
 }
 
 .resources-committee-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-8);
+    gap: var(--space-12);
 }
 
 /* ===================================

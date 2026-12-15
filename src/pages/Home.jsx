@@ -30,8 +30,8 @@ const Home = () => {
     }, []);
 
     const stats = [
-        { number: '15+', label: 'Years of Excellence' },
-        { number: '7500+', label: 'Delegates Hosted' },
+        { number: '14+', label: 'Years of Excellence' },
+        { number: '7,000+', label: 'Delegates Hosted' },
         { number: '11', label: 'Committees' },
     ];
 
@@ -95,7 +95,7 @@ const Home = () => {
                         </div>
                     </div>
 
-                    <p className="hero__motto-hindi">विद्यया च विमुच्यते</p>
+                    <p className="hero__motto-hindi font-hindi">विद्यया च विमुच्यते</p>
 
                     <p className="hero__subtitle">
                         Knowledge is Liberation
@@ -121,6 +121,34 @@ const Home = () => {
                             <span className="stats__label">{stat.label}</span>
                         </div>
                     ))}
+                </div>
+            </section>
+
+            {/* Essay Competition Promotion */}
+            <section className="essay-promo section-lg">
+                <div className="container">
+                    <div className="essay-promo__inner">
+                        <div className="essay-promo__visual" aria-hidden="true">
+                            <span className="essay-promo__mark">&ldquo;</span>
+                            <span className="essay-promo__year">2027</span>
+                        </div>
+                        <div className="essay-promo__content">
+                            <span className="essay-promo__eyebrow font-accent">Essay Competition</span>
+                            <h2 className="essay-promo__title">
+                                Beyond the
+                                <br />
+                                Committee Room
+                            </h2>
+                            <p className="essay-promo__subtitle">SMUN Essay Competition 2027</p>
+                            <p className="essay-promo__text">
+                                Engage with ideas beyond your committee&rsquo;s agenda. Challenge conventional
+                                perspectives, develop your arguments and make your voice heard.
+                            </p>
+                            <Link to="/essay-competition" className="btn btn-primary">
+                                Explore the Competition
+                            </Link>
+                        </div>
+                    </div>
                 </div>
             </section>
 
