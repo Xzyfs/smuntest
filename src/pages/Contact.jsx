@@ -5,7 +5,7 @@ const Contact = () => {
     // live website until each individual has confirmed consent to be published.
     // Leave this flag `false` until the Secretariat confirms consent, then set
     // it to `true` to publish the numbers below.
-    const PUBLISH_PHONE_NUMBERS = false;
+    const PUBLISH_PHONE_NUMBERS = true
 
     const secretariatContacts = [
         { role: 'Secretary General', name: 'Auraj Razdan', phone: '+91 73035 13377' },
