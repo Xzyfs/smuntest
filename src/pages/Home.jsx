@@ -182,32 +182,6 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* Essay Competition Promotion */}
-            <section className="essay-promo section-lg">
-                <div className="container">
-                    <div className="essay-promo__inner">
-                        <div className="essay-promo__visual" aria-hidden="true">
-                            <span className="essay-promo__year">2027</span>
-                        </div>
-                        <div className="essay-promo__content">
-                            <span className="essay-promo__eyebrow font-accent">Essay Competition</span>
-                            <h2 className="essay-promo__title">
-                                Beyond the
-                                <br />
-                                Committee Room
-                            </h2>
-                            <p className="essay-promo__subtitle">SMUN Essay Competition 2027</p>
-                            <p className="essay-promo__text">
-                                Engage with questions exceeding the committee room. Every delegate at SMUN is welcome to take part.
-                            </p>
-                            <Link to="/essay-competition" className="btn btn-primary">
-                                Explore the Competition
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             {/* CTA Section */}
             <section className="cta section-lg">
                 <div className="container">

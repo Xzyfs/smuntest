@@ -1,13 +1,32 @@
 import './EssayCompetition.css';
 
 const EssayCompetition = () => {
+    const prompts = [
+        'Do you think the Shenzhen International system can truly lead to a multilateral order where world powers keep each other in check? Or does it risk normalising mutual complicity in violations of international peace?',
+        'In your opinion, which well-known dystopian author was the most accurate in predicting the current state of the world? Was it Orwell with the surveillance state, Collins with the making of a spectacle out of violence, or someone else entirely?',
+        'Can a nation be morally right in doing what an individual would be morally wrong to do?',
+    ];
+
     const guidelines = [
-        'The essay prompts and submission deadline will be announced shortly. Each delegate can write one essay, addressing any one of the prescribed prompts. There are no restrictions on the maximum number of essays a school delegation can submit.',
-        'Essays must be submitted as editable Google documents formatted in EB Garamond, font size 12, to the email: smunessaycompetition27@gmail.com',
-        "Submissions will comprise written content exclusively. Cartoons and photo essays won't be considered.",
-        'Sources must be cited at the end of each essay in a bibliography.',
-        "While AI can be used for research, usage of AI to write the essay, AI refining, or plagiarism will result in severe downmarking according to the percentage of AI detected. All submissions must reflect the delegate's original work. The use of grammar-checking tools is exempted; however, usage must be clarified before submission.",
-        'Additionally, delegates signing up for the essay competition must ensure that they mention their participation in the Google Form for delegate registration.',
+        {
+            text: 'The submission deadline will be announced shortly. Each delegate can write one essay, addressing any one of the prescribed prompts. There are no restrictions on the maximum number of essays a school delegation can submit.',
+        },
+        {
+            text: 'Essays must be submitted as follows:',
+            subPoints: [
+                'As editable Google documents formatted in EB Garamond, font size 12, to the email: smunessaycompetition27@gmail.com',
+                "Written content exclusively. Cartoons and photo essays won't be considered.",
+            ],
+        },
+        {
+            text: 'Sources must be cited at the end of each essay in a bibliography.',
+        },
+        {
+            text: "While AI can be used for research, usage of AI to write the essay, AI refining, or plagiarism will result in severe downmarking according to the percentage of AI detected. All submissions must reflect the delegate's original work. The use of grammar-checking tools is exempted; however, usage must be clarified before submission.",
+        },
+        {
+            text: 'Additionally, delegates signing up for the essay competition must ensure that they mention their participation in the Google Form for delegate registration.',
+        },
     ];
 
     const criteria = [
@@ -35,7 +54,6 @@ const EssayCompetition = () => {
                         <p className="essay-intro__text">
                             To engage with questions beyond one committee&rsquo;s immediate agenda and elevate
                             the conference&rsquo;s intellectual rigor, we are introducing an essay competition.
-                            The Editor-in-Chief and UNCA-Journalism will primarily coordinate the competition.
                         </p>
                     </div>
                 </div>
@@ -45,10 +63,20 @@ const EssayCompetition = () => {
             <section className="essay-prompts section-lg">
                 <div className="container">
                     <h2 className="essay-section__title">Essay Prompts</h2>
+                    <ol className="essay-prompts__list">
+                        {prompts.map((prompt, index) => (
+                            <li key={index} className="essay-prompts__card">
+                                <span className="essay-prompts__label font-accent">
+                                    Prompt {String(index + 1).padStart(2, '0')}
+                                </span>
+                                <p className="essay-prompts__text">{prompt}</p>
+                            </li>
+                        ))}
+                    </ol>
                     <div className="essay-notice" role="status">
                         <span className="essay-notice__icon" aria-hidden="true">i</span>
                         <p className="essay-notice__text">
-                            Essay prompts and submission deadline will be announced shortly.
+                            The submission deadline will be announced shortly.
                         </p>
                     </div>
                 </div>
@@ -62,7 +90,21 @@ const EssayCompetition = () => {
                         {guidelines.map((item, index) => (
                             <li key={index} className="essay-guidelines__item">
                                 <span className="essay-guidelines__number">{String(index + 1).padStart(2, '0')}</span>
-                                <span className="essay-guidelines__text">{item}</span>
+                                <div className="essay-guidelines__body">
+                                    <span className="essay-guidelines__text">{item.text}</span>
+                                    {item.subPoints && (
+                                        <ul className="essay-guidelines__subpoints">
+                                            {item.subPoints.map((subPoint, subIndex) => (
+                                                <li key={subIndex} className="essay-guidelines__subpoint">
+                                                    <span className="essay-guidelines__subpoint-marker" aria-hidden="true">
+                                                        {String.fromCharCode(97 + subIndex)}.
+                                                    </span>
+                                                    <span className="essay-guidelines__subpoint-text">{subPoint}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
                             </li>
                         ))}
                     </ol>

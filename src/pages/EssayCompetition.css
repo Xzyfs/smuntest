@@ -79,8 +79,49 @@
 }
 
 /* ===================================
-   B. Essay Prompts - Notice
+   B. Essay Prompts
    =================================== */
+.essay-prompts__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+    max-width: 1000px;
+    margin-bottom: var(--space-8);
+}
+
+.essay-prompts__card {
+    padding: var(--space-8) var(--space-6);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(248, 245, 240, 0.08);
+    border-left: 3px solid var(--color-orange);
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition-elegant);
+}
+
+.essay-prompts__card:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.essay-prompts__label {
+    display: block;
+    font-size: var(--text-xs);
+    letter-spacing: 0.22em;
+    color: var(--color-orange);
+    margin-bottom: var(--space-4);
+}
+
+.essay-prompts__text {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--color-cream);
+    overflow-wrap: anywhere;
+}
+
+/* Announcement notice */
 .essay-notice {
     display: flex;
     align-items: center;
@@ -109,9 +150,11 @@
 }
 
 .essay-notice__text {
+    min-width: 0;
     font-family: var(--font-body);
     font-size: var(--text-lg);
     color: var(--color-cream);
+    overflow-wrap: anywhere;
 }
 
 /* ===================================
@@ -154,11 +197,49 @@
     line-height: 1.4;
 }
 
+.essay-guidelines__body {
+    flex: 1;
+    min-width: 0;
+}
+
 .essay-guidelines__text {
+    display: block;
     font-family: var(--font-body);
     font-size: var(--text-base);
     line-height: 1.8;
     color: rgba(248, 245, 240, 0.88);
+    overflow-wrap: anywhere;
+}
+
+.essay-guidelines__subpoints {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-4);
+}
+
+.essay-guidelines__subpoint {
+    display: flex;
+    gap: var(--space-3);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.8;
+    color: rgba(248, 245, 240, 0.88);
+}
+
+.essay-guidelines__subpoint-marker {
+    flex-shrink: 0;
+    font-family: var(--font-accent);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: var(--color-orange);
+}
+
+.essay-guidelines__subpoint-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 /* ===================================
@@ -186,7 +267,8 @@
     font-family: var(--font-display);
     font-size: var(--text-2xl);
     color: var(--color-orange);
-    word-break: break-word;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     border-bottom: 1px solid rgba(224, 116, 40, 0.4);
     padding-bottom: var(--space-1);
     transition: color var(--transition-base), border-color var(--transition-base);
@@ -232,6 +314,7 @@
     font-size: var(--text-lg);
     line-height: 1.85;
     color: rgba(248, 245, 240, 0.9);
+    overflow-wrap: anywhere;
 }
 
 /* ===================================
@@ -327,10 +410,12 @@
 }
 
 .essay-awards__item p {
+    min-width: 0;
     font-family: var(--font-body);
     font-size: var(--text-base);
     line-height: 1.75;
     color: rgba(248, 245, 240, 0.88);
+    overflow-wrap: anywhere;
 }
 
 /* ===================================
@@ -370,7 +455,12 @@
 
     .essay-guidelines__item,
     .essay-awards__item,
-    .essay-notice {
+    .essay-notice,
+    .essay-prompts__card {
         padding: var(--space-5);
+    }
+
+    .essay-prompts__text {
+        font-size: var(--text-lg);
     }
 }
