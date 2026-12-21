@@ -50,7 +50,7 @@ const CommitteeResources = () => {
             procGuide: '/procedural_guides/csc-proc.pdf',
         },
         'specialised-committee': {
-            name: 'The Kremlin Concord',
+            name: 'Artemisia Atomic Cabinet',
             logo: '/committees/Logos/artemisia-atomic-cabinet-2027.png',
             logoStyle: 'scaled',
             bgGuide: '/background_guides/senate-bg.pdf',

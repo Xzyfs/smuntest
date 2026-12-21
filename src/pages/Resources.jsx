@@ -83,7 +83,7 @@ const Resources = () => {
         },
         {
             id: 'specialised-committee',
-            name: 'The Kremlin Concord',
+            name: 'Artemisia Atomic Cabinet',
             logo: '/committees/Logos/artemisia-atomic-cabinet-2027.png',
             logoStyle: 'scaled',
         },
