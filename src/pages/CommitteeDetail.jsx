@@ -36,7 +36,7 @@ const CommitteeDetail = () => {
         'general-assembly': {
             name: 'DISEC-ECOFIN Joint Committee',
             shortName: 'DISEC-ECOFIN',
-            logo: '/committees/Logos/UNGA Logo.png',
+            logo: '/committees/Logos/disec-ecofin-2027.png',
             logoStyle: 'cover',
             directors: [
                 { name: 'Varenya Shekhar' },
@@ -62,7 +62,7 @@ const CommitteeDetail = () => {
         'humanitarian-committee': {
             name: 'Intergovernmental Committee on Refugees (ICR)',
             shortName: 'ICR',
-            logo: '/committees/Logos/UNRWA.png',
+            logo: '/committees/Logos/icr-humanitarian-2027.jpg',
             logoStyle: 'scaled',
             directors: [
                 { name: 'Divispruk Kapoor' },
@@ -89,8 +89,8 @@ const CommitteeDetail = () => {
         'un-security-council': {
             name: 'United Nations Security Council (Futuristic)',
             shortName: 'UNSC',
-            logo: '/committees/Logos/UNSC LOGO.jpg',
-            logoStyle: 'cover',
+            logo: '/committees/Logos/unsc-2027.png',
+            logoStyle: 'scaled',
             directors: [
                 { name: 'Kanav Rakheja' },
                 { name: 'Ishaan Kapoor' }
@@ -115,7 +115,7 @@ const CommitteeDetail = () => {
         'indian-committee': {
             name: "The President's Special Session of the Lok Sabha",
             shortName: 'Lok Sabha',
-            logo: '/committees/Logos/LokSabha.jpeg',
+            logo: '/committees/Logos/lok-sabha-2027.jpg',
             logoStyle: 'cover',
             directors: [
                 { name: 'Adidev Singh' },
@@ -141,8 +141,8 @@ const CommitteeDetail = () => {
         'crisis-committee': {
             name: 'Dawn of the Wilted',
             shortName: 'Dawn of the Wilted',
-            logo: '/committees/Logos/Adhoc.png',
-            logoStyle: 'cover-large',
+            logo: '/committees/Logos/dawn-of-the-wilted-2027.jpg',
+            logoStyle: 'cover',
             directors: [
                 { name: 'Eira Jha' },
                 { name: 'Savya Karri' },
@@ -176,8 +176,8 @@ const CommitteeDetail = () => {
         'semi-crisis-committee': {
             name: 'The Order of the Azure Dragon',
             shortName: 'The Order of the Azure Dragon',
-            logo: '/committees/Logos/Semi Crisis Logo.png',
-            logoStyle: 'cover',
+            logo: '/committees/Logos/azure-dragon-2027.png',
+            logoStyle: 'scaled',
             directors: [
                 { name: 'Madhav Gopal Kamath' },
                 { name: 'Aashi Chaure' }
@@ -199,7 +199,7 @@ const CommitteeDetail = () => {
         'specialised-committee': {
             name: 'The Kremlin Concord',
             shortName: 'The Kremlin Concord',
-            logo: '/committees/Logos/US Senate_Specialised.png',
+            logo: '/committees/Logos/artemisia-atomic-cabinet-2027.png',
             logoStyle: 'scaled',
             directors: [
                 { name: 'Aarav Mishra' },
@@ -224,8 +224,8 @@ const CommitteeDetail = () => {
         'justice-committee': {
             name: 'The Taliban Tribunal: Terror on Trial',
             shortName: 'The Taliban Tribunal',
-            logo: '/committees/Logos/The Jutice Committee LOGO.jpeg',
-            logoStyle: 'scaled',
+            logo: '/committees/Logos/taliban-tribunal-2027.jpg',
+            logoStyle: 'cover',
             directors: [
                 { name: 'Jaivir Dhingra' },
                 { name: 'Vinaayak Banerjee' },
@@ -248,7 +248,8 @@ const CommitteeDetail = () => {
         'unca-journalism': {
             name: 'Foreign Press Association in Berlin (VAP)',
             shortName: 'VAP',
-            logo: '/committees/Logos/UNCA Logo.jpg',
+            logo: '/committees/Logos/unca-journalism-vap-2027.png',
+            logoStyle: 'cover',
             directors: [
                 { name: 'Sharadha K.V.' },
                 { name: 'Aaliya Kapil' },
@@ -278,7 +279,8 @@ const CommitteeDetail = () => {
         'unca-photography': {
             name: 'United Nations Correspondents Association - Photography',
             shortName: 'UNCA-P',
-            logo: '/committees/Logos/UNCA Logo.jpg',
+            logo: '/committees/Logos/unca-photography-2027.jpeg',
+            logoStyle: 'cover',
             directors: [
                 { name: 'Sara Afzal' },
                 { name: 'Tabitha Thomte' },
@@ -303,7 +305,8 @@ const CommitteeDetail = () => {
         'unca-cartoonists': {
             name: 'Investigative Press Bureau on Covert Human Experimentation',
             shortName: 'UNCA-C',
-            logo: '/committees/Logos/UNCA Logo.jpg',
+            logo: '/committees/Logos/unca-cartoonists-ipb-2027.png',
+            logoStyle: 'cover',
             directors: [
                 { name: 'Yehom Konwar Gogoi' }
             ],
