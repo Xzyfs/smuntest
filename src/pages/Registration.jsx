@@ -30,7 +30,7 @@ const Registration = () => {
                         <div className="registration-card__content">
                             <ul className="registration-card__list">
                                 <li>
-                                    <strong>Last Date:</strong> March 31, 2026
+                                    <strong>Last Date:</strong> March 31, 2027
                                 </li>
                                 <li>
                                     <strong>Delegate Fee:</strong> Rs 3500 per delegate
