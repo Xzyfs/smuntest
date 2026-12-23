@@ -5,7 +5,6 @@ import './Navbar.css';
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  // Name of the nav item whose dropdown is currently open (desktop hover / mobile accordion)
   const [openDropdown, setOpenDropdown] = useState(null);
   const location = useLocation();
 
@@ -22,7 +21,6 @@ const Navbar = () => {
     setOpenDropdown(null);
   }, [location]);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -47,8 +45,6 @@ const Navbar = () => {
     { name: 'Contact Us', path: '/contact' },
   ];
 
-  // Dropdown menus keyed by nav item name.
-  // `route` items use react-router Link; `external` items open a new tab.
   const dropdowns = {
     'Conference Details': [
       { name: 'Conference Schedule', path: '/itinerary.pdf', type: 'external' },
@@ -64,12 +60,10 @@ const Navbar = () => {
   return (
     <header className={`navbar ${isScrolled ? 'navbar--scrolled' : ''} ${isMobileMenuOpen ? 'navbar--menu-open' : ''}`}>
       <div className="navbar__container">
-        {/* Logo */}
         <Link to="/" className="navbar__logo">
           <img src="/SMUN LOGO - NO BG.png" alt="SMUN" className="navbar__logo-img" />
         </Link>
 
-        {/* Desktop Navigation */}
         <nav className="navbar__nav hide-mobile">
           <ul className="navbar__list">
             {navLinks.map((link) => {
@@ -127,7 +121,6 @@ const Navbar = () => {
           </ul>
         </nav>
 
-        {/* Mobile Menu Button */}
         <button
           className="navbar__mobile-toggle hide-desktop"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -142,7 +135,6 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile Navigation */}
       <nav className={`navbar__mobile-nav ${isMobileMenuOpen ? 'navbar__mobile-nav--open' : ''}`}>
         <ul className="navbar__mobile-list">
           {navLinks.map((link) => {

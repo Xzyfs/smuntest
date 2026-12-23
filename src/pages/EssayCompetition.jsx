@@ -38,7 +38,6 @@ const EssayCompetition = () => {
 
     return (
         <div className="essay">
-            {/* Hero */}
             <section className="essay-hero">
                 <div className="container">
                     <h1 className="essay-hero__title">SMUN Essay Competition</h1>
@@ -46,7 +45,6 @@ const EssayCompetition = () => {
                 </div>
             </section>
 
-            {/* A. Introduction */}
             <section className="essay-intro section-lg">
                 <div className="container">
                     <div className="essay-intro__card">
@@ -59,7 +57,6 @@ const EssayCompetition = () => {
                 </div>
             </section>
 
-            {/* B. Essay Prompts */}
             <section className="essay-prompts section-lg">
                 <div className="container">
                     <h2 className="essay-section__title">Essay Prompts</h2>
@@ -82,7 +79,6 @@ const EssayCompetition = () => {
                 </div>
             </section>
 
-            {/* C. Submission Guidelines */}
             <section className="essay-guidelines section-lg">
                 <div className="container">
                     <h2 className="essay-section__title">Submission Guidelines</h2>
@@ -111,7 +107,6 @@ const EssayCompetition = () => {
                 </div>
             </section>
 
-            {/* D. Submission Information */}
             <section className="essay-submission section-lg">
                 <div className="container">
                     <h2 className="essay-section__title">Submission Information</h2>
@@ -127,7 +122,6 @@ const EssayCompetition = () => {
                 </div>
             </section>
 
-            {/* E. Evaluation Criteria */}
             <section className="essay-criteria section-lg">
                 <div className="container">
                     <h2 className="essay-section__title">Evaluation Criteria</h2>
@@ -144,7 +138,6 @@ const EssayCompetition = () => {
                 </div>
             </section>
 
-            {/* F. Awards */}
             <section className="essay-awards section-lg">
                 <div className="container">
                     <h2 className="essay-section__title">Awards</h2>
@@ -172,7 +165,6 @@ const EssayCompetition = () => {
                 </div>
             </section>
 
-            {/* G. Intellectual Property Notice */}
             <section className="essay-notice-section section-lg">
                 <div className="container">
                     <div className="essay-ip-notice">

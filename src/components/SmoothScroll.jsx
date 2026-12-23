@@ -1,17 +1,5 @@
 import { useEffect } from 'react';
 
-/**
- * SmoothScroll
- * ------------
- * A light, dependency-free inertia scroll: the wheel input nudges a target
- * position which the page eases toward each frame, giving the glide feel of
- * a premium site. It still scrolls the real window, so `window.scrollY`
- * (and therefore the fisheye lens) stays accurate.
- *
- * Disabled for touch input and reduced-motion so it never fights native
- * scrolling on phones/tablets or for users who asked for less motion.
- */
-
 const SmoothScroll = () => {
     useEffect(() => {
         if (typeof window === 'undefined' || typeof document === 'undefined') return undefined;
@@ -24,7 +12,6 @@ const SmoothScroll = () => {
 
         const rootEl = document.documentElement;
         const previousBehavior = rootEl.style.scrollBehavior;
-        // Our own easing replaces the browser's, so avoid double-smoothing.
         rootEl.style.scrollBehavior = 'auto';
 
         const maxScroll = () => Math.max(0, rootEl.scrollHeight - window.innerHeight);
@@ -54,14 +41,12 @@ const SmoothScroll = () => {
         };
 
         const handleWheel = (event) => {
-            // Let the browser handle zoom gestures and horizontal scrolling.
             if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
             event.preventDefault();
             target = Math.max(0, Math.min(target + event.deltaY, maxScroll()));
             startLoop();
         };
 
-        // Keep in sync with native scrolls (keyboard, anchors, scrollbar drags).
         const handleScroll = () => {
             if (!running) {
                 target = window.scrollY;

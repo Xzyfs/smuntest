@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import './Home.css';
 
 const Home = () => {
-    // Countdown to April 22, 2027
     const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
     useEffect(() => {
@@ -37,7 +36,6 @@ const Home = () => {
 
     return (
         <div className="home">
-            {/* Hero Section */}
             <section className="hero">
                 <div className="hero__background">
                     <img
@@ -50,7 +48,6 @@ const Home = () => {
                 </div>
 
                 <div className="hero__content">
-                    {/* Registration Open Badge */}
                     <div className="hero__badge">
                         <span className="hero__badge-dot"></span>
                         <span className="hero__badge-text">Registration Open</span>
@@ -72,7 +69,6 @@ const Home = () => {
                         <div className="hero__date-line"></div>
                     </div>
 
-                    {/* Countdown Timer */}
                     <div className="countdown">
                         <div className="countdown__item">
                             <span className="countdown__number">{countdown.days}</span>
@@ -112,7 +108,6 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* Stats Section */}
             <section className="stats">
                 <div className="stats__container container">
                     {stats.map((stat, index) => (
@@ -124,7 +119,6 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* Letter from the Secretary General */}
             <section className="sg-letter section-lg">
                 <div className="container">
                     <div className="sg-letter__header">
@@ -153,7 +147,6 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* Letter from the Deputy Secretary General */}
             <section className="sg-letter section-lg">
                 <div className="container">
                     <div className="sg-letter__header">
@@ -182,7 +175,6 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* CTA Section */}
             <section className="cta section-lg">
                 <div className="container">
                     <div className="cta__content">

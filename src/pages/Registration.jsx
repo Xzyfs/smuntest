@@ -1,12 +1,11 @@
 import './Registration.css';
 
 const Registration = () => {
-    const schoolFormUrl = 'https://forms.gle/fmeW4JzZkLTYgRoP9';
-    const individualFormUrl = 'https://forms.gle/YaU1eYKVmT9k8aWb8';
+    const schoolFormUrl = 'https://docs.google.com/forms/d/1N-7y_TJMjv_AOa3Ot06O46y9v24tB5M4uJ0EW7Um074/viewform';
+    const individualFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSf9UvWYaish_6Mdq2tmygpsdpvWUqzjrp36qZNFtaGXE2JyRg/viewform?usp=publish-editor';
 
     return (
         <div className="registration">
-            {/* Hero */}
             <section className="registration-hero">
                 <div className="container">
                     <h1 className="registration-hero__title">Registration</h1>
@@ -14,7 +13,6 @@ const Registration = () => {
                 </div>
             </section>
 
-            {/* Important Notice */}
             <section className="registration-notice">
                 <div className="container">
                     <div className="registration-notice__box">
@@ -23,10 +21,8 @@ const Registration = () => {
                 </div>
             </section>
 
-            {/* Registration Options */}
             <section className="registration-options section-lg">
                 <div className="container">
-                    {/* School Delegations */}
                     <div className="registration-card">
                         <div className="registration-card__header">
                             <h2 className="registration-card__title">School Delegations</h2>
@@ -60,10 +56,10 @@ const Registration = () => {
                                     Schools willing to send more than one delegation are required to fill up a separate registration form.
                                 </li>
                             </ul>
-                            <a 
-                                href={schoolFormUrl} 
-                                target="_blank" 
-                                rel="noopener noreferrer" 
+                            <a
+                                href={schoolFormUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="btn btn-primary registration-card__btn"
                             >
                                 Register School Delegation
@@ -71,7 +67,6 @@ const Registration = () => {
                         </div>
                     </div>
 
-                    {/* Individual Delegations */}
                     <div className="registration-card">
                         <div className="registration-card__header">
                             <h2 className="registration-card__title">Individual Delegations</h2>
@@ -88,10 +83,10 @@ const Registration = () => {
                                     <strong>Delegate Fee:</strong> Rs 3500
                                 </li>
                             </ul>
-                            <a 
-                                href={individualFormUrl} 
-                                target="_blank" 
-                                rel="noopener noreferrer" 
+                            <a
+                                href={individualFormUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="btn btn-primary registration-card__btn"
                             >
                                 Register as Individual
@@ -99,7 +94,6 @@ const Registration = () => {
                         </div>
                     </div>
 
-                    {/* Additional Info */}
                     <div className="registration-info">
                         <div className="registration-info__item">
                             <span className="registration-info__icon">

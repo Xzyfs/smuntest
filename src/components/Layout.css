@@ -7,10 +7,8 @@
 .layout__main {
     flex: 1;
     padding-top: 80px;
-    /* Account for fixed navbar */
 }
 
-/* Smooth entrance on every route change. */
 .page-transition {
     animation: pageEnter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }

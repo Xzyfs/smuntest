@@ -8,7 +8,6 @@ const Footer = () => {
         <footer className="footer">
             <div className="footer__container container">
                 <div className="footer__grid">
-                    {/* Brand */}
                     <div className="footer__brand">
                         <Link to="/" className="footer__logo">
                             <img src="/SMUN LOGO - NO BG.png" alt="SMUN" className="footer__logo-img" />
@@ -39,7 +38,6 @@ const Footer = () => {
                         </div>
                     </div>
 
-                    {/* Quick Links */}
                     <div className="footer__links">
                         <h4>Quick Links</h4>
                         <ul>
@@ -51,7 +49,6 @@ const Footer = () => {
                         </ul>
                     </div>
 
-                    {/* Contact */}
                     <div className="footer__contact">
                         <h4>Contact</h4>
                         <address>

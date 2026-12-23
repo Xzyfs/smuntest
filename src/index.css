@@ -1,10 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Cinzel:wght@400;500;600;0,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
 
-/* ===================================
-   CSS Custom Properties (Design Tokens)
-   =================================== */
 :root {
-  /* Colors - Deep navy and vibrant orange */
   --color-navy-deep: #00102e;
   --color-navy-dark: #001842;
   --color-navy-medium: #002058;
@@ -18,16 +14,12 @@
   --color-white: #ffffff;
   --color-black: #0a0a0a;
 
-  /* Typography */
   --font-display: 'EB Garamond', serif;
   --font-body: 'EB Garamond', serif;
   --font-accent: 'Cinzel', serif;
-  /* Committee names: tall, high-contrast serif (closest free match to Luxena). */
   --font-committee: 'Playfair Display', 'EB Garamond', serif;
-  /* Devanagari / Hindi: an elegant serif that pairs with the site's typography. */
   --font-hindi: 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', serif;
 
-  /* Font Sizes - Fluid typography */
   --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   --text-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
   --text-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
@@ -39,7 +31,6 @@
   --text-5xl: clamp(3rem, 2.5rem + 3vw, 4.5rem);
   --text-6xl: clamp(3.5rem, 3rem + 4vw, 6rem);
 
-  /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -54,31 +45,24 @@
   --space-24: 6rem;
   --space-32: 8rem;
 
-  /* Layout */
   --container-max: 1400px;
   --container-padding: clamp(1.5rem, 5vw, 4rem);
 
-  /* Transitions */
   --transition-fast: 60ms ease;
   --transition-base: 120ms ease;
   --transition-slow: 200ms ease;
   --transition-elegant: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Shadows */
   --shadow-sm: 0 1px 2px rgba(12, 29, 44, 0.05);
   --shadow-md: 0 4px 6px rgba(12, 29, 44, 0.07);
   --shadow-lg: 0 10px 15px rgba(12, 29, 44, 0.1);
   --shadow-xl: 0 20px 25px rgba(12, 29, 44, 0.15);
 
-  /* Border Radius */
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-lg: 8px;
 }
 
-/* ===================================
-   CSS Reset & Base Styles
-   =================================== */
 *,
 *::before,
 *::after {
@@ -128,9 +112,6 @@ ol {
   list-style: none;
 }
 
-/* ===================================
-   Typography Styles
-   =================================== */
 h1,
 h2,
 h3,
@@ -181,9 +162,6 @@ h6 {
   color: var(--color-cream);
 }
 
-/* ===================================
-   Layout Utilities
-   =================================== */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -200,9 +178,6 @@ h6 {
   padding: var(--space-32) 0;
 }
 
-/* ===================================
-   Button Styles
-   =================================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -221,7 +196,6 @@ h6 {
   overflow: hidden;
 }
 
-/* Light sweep that glides across the button on hover. */
 .btn::after {
   content: '';
   position: absolute;
@@ -273,9 +247,6 @@ h6 {
   color: var(--color-orange);
 }
 
-/* ===================================
-   Card Styles
-   =================================== */
 .card {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(248, 245, 240, 0.08);
@@ -292,9 +263,6 @@ h6 {
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28), 0 0 40px rgba(224, 116, 40, 0.12);
 }
 
-/* ===================================
-   Decorative Elements
-   =================================== */
 .divider {
   display: flex;
   align-items: center;
@@ -338,9 +306,6 @@ h6 {
   right: -16px;
 }
 
-/* ===================================
-   Animations
-   =================================== */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -433,7 +398,6 @@ h6 {
   animation: fadeInDown var(--transition-elegant) forwards;
 }
 
-/* Staggered animations */
 .stagger-1 {
   animation-delay: 55ms;
 }
@@ -458,9 +422,6 @@ h6 {
   animation-delay: 330ms;
 }
 
-/* ===================================
-   Responsive Utilities
-   =================================== */
 @media (max-width: 768px) {
   .hide-mobile {
     display: none !important;
@@ -473,9 +434,6 @@ h6 {
   }
 }
 
-/* ===================================
-   Page Transition
-   =================================== */
 .page-enter {
   opacity: 0;
 }
@@ -485,9 +443,6 @@ h6 {
   transition: opacity var(--transition-elegant);
 }
 
-/* ===================================
-   Scrollbar Styling
-   =================================== */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -505,17 +460,11 @@ h6 {
   background: var(--color-orange);
 }
 
-/* ===================================
-   Selection Styling
-   =================================== */
 ::selection {
   background-color: var(--color-orange);
   color: var(--color-navy-deep);
 }
 
-/* ===================================
-   Accessibility - Visually Hidden
-   =================================== */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -528,9 +477,6 @@ h6 {
   border: 0;
 }
 
-/* ===================================
-   Motion System - Scroll Reveal
-   =================================== */
 .reveal {
   opacity: 0;
   transform: translateY(22px) scale(0.99);
@@ -552,18 +498,12 @@ h6 {
   will-change: transform;
 }
 
-/* ===================================
-   Hindi / Devanagari Typography
-   =================================== */
 .font-hindi {
   font-family: var(--font-hindi);
   line-height: 1.9;
   letter-spacing: 0.01em;
 }
 
-/* ===================================
-   Reduced Motion
-   =================================== */
 @media (prefers-reduced-motion: reduce) {
 
   html {

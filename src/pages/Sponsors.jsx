@@ -1,7 +1,6 @@
 import './Sponsors.css';
 
 const Sponsors = () => {
-    // Placeholder sponsors - to be replaced with actual sponsors
     const sponsorTiers = [
         {
             tier: 'Merchandise Partner',
@@ -29,7 +28,6 @@ const Sponsors = () => {
 
     return (
         <div className="sponsors">
-            {/* Hero */}
             <section className="sponsors-hero">
                 <div className="container">
                     <span className="sponsors-hero__eyebrow font-accent">Our Partners in Excellence</span>
@@ -41,7 +39,6 @@ const Sponsors = () => {
                 </div>
             </section>
 
-            {/* Sponsor Tiers */}
             <section className="sponsor-tiers section-lg">
                 <div className="container">
                     {sponsorTiers.map((tierGroup, tierIndex) => (

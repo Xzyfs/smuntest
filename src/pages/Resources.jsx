@@ -3,8 +3,6 @@ import './Resources.css';
 import './Committees.css';
 
 const Resources = () => {
-    // Conference-wide resources. Background guides and procedure paperwork now
-    // live under each committee's dedicated resources page.
     const resources = [
         {
             id: 'conference-handbook',
@@ -43,7 +41,6 @@ const Resources = () => {
         },
     ];
 
-    // Committee specific resources - each links to a page to pick a guide.
     const committeeResources = [
         {
             id: 'general-assembly',
@@ -115,7 +112,6 @@ const Resources = () => {
 
     return (
         <div className="resources">
-            {/* Hero */}
             <section className="resources-hero">
                 <div className="container">
                     <h1 className="resources-hero__title">Resources</h1>
@@ -123,7 +119,6 @@ const Resources = () => {
                 </div>
             </section>
 
-            {/* Resources List */}
             <section className="resources-content section-lg">
                 <div className="container">
                     <div className="resources-grid">
@@ -151,7 +146,6 @@ const Resources = () => {
                 </div>
             </section>
 
-            {/* Committee Specific Resources */}
             <section className="resources-committee-section section-lg">
                 <div className="container">
                     <h2 className="resources-section-heading">Committee Specific Resources</h2>

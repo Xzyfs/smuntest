@@ -1,10 +1,6 @@
 import './Contact.css';
 
 const Contact = () => {
-    // Phone numbers are personal mobile numbers. They must not appear on the
-    // live website until each individual has confirmed consent to be published.
-    // Leave this flag `false` until the Secretariat confirms consent, then set
-    // it to `true` to publish the numbers below.
     const PUBLISH_PHONE_NUMBERS = true
 
     const secretariatContacts = [
@@ -25,7 +21,6 @@ const Contact = () => {
 
     return (
         <div className="contact">
-            {/* Hero */}
             <section className="contact-hero">
                 <div className="container">
                     <h1 className="contact-hero__title">Contact Us</h1>
@@ -33,11 +28,9 @@ const Contact = () => {
                 </div>
             </section>
 
-            {/* Contact Content */}
             <section className="contact-content section-lg">
                 <div className="container">
                     <div className="contact-grid">
-                        {/* Secretariat Contacts */}
                         <div className="contact-section">
                             <h2 className="contact-section__title">Secretariat</h2>
                             <div className="contact-cards">
@@ -58,7 +51,6 @@ const Contact = () => {
                             </div>
                         </div>
 
-                        {/* MUN Coordinators */}
                         <div className="contact-section">
                             <h2 className="contact-section__title">MUN Coordinators</h2>
                             <div className="contact-cards">
@@ -73,7 +65,6 @@ const Contact = () => {
                             </div>
                         </div>
 
-                        {/* Address */}
                         <div className="contact-section">
                             <h2 className="contact-section__title">Address</h2>
                             <address className="contact-address">
@@ -84,7 +75,6 @@ const Contact = () => {
                             </address>
                         </div>
 
-                        {/* Email */}
                         <div className="contact-section">
                             <h2 className="contact-section__title">General Enquiries</h2>
                             <a href="mailto:munsanskritischool@gmail.com" className="contact-email">

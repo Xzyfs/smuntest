@@ -1,6 +1,3 @@
-/* ===================================
-   Essay Competition Hero
-   =================================== */
 .essay-hero {
     padding: var(--space-32) 0 var(--space-16);
     text-align: center;
@@ -31,9 +28,6 @@
     color: var(--color-orange);
 }
 
-/* ===================================
-   Shared Section Heading
-   =================================== */
 .essay-section__title {
     font-size: var(--text-4xl);
     color: var(--color-cream);
@@ -52,9 +46,6 @@
     background: var(--color-orange);
 }
 
-/* ===================================
-   A. Introduction
-   =================================== */
 .essay-intro__card {
     max-width: 900px;
     margin: 0 auto;
@@ -78,9 +69,6 @@
     color: rgba(248, 245, 240, 0.9);
 }
 
-/* ===================================
-   B. Essay Prompts
-   =================================== */
 .essay-prompts__list {
     display: flex;
     flex-direction: column;
@@ -121,7 +109,6 @@
     overflow-wrap: anywhere;
 }
 
-/* Announcement notice */
 .essay-notice {
     display: flex;
     align-items: center;
@@ -157,9 +144,6 @@
     overflow-wrap: anywhere;
 }
 
-/* ===================================
-   C. Submission Guidelines
-   =================================== */
 .essay-guidelines__list {
     display: flex;
     flex-direction: column;
@@ -242,9 +226,6 @@
     overflow-wrap: anywhere;
 }
 
-/* ===================================
-   D. Submission Information
-   =================================== */
 .essay-submission__card {
     max-width: 1000px;
     padding: var(--space-8);
@@ -286,9 +267,6 @@
     color: rgba(248, 245, 240, 0.82);
 }
 
-/* ===================================
-   E. Intellectual Property Notice
-   =================================== */
 .essay-ip-notice {
     max-width: 900px;
     margin: 0 auto;
@@ -317,9 +295,6 @@
     overflow-wrap: anywhere;
 }
 
-/* ===================================
-   F. Evaluation Criteria
-   =================================== */
 .essay-criteria__lead {
     font-family: var(--font-body);
     font-size: var(--text-lg);
@@ -374,9 +349,6 @@
     color: rgba(248, 245, 240, 0.8);
 }
 
-/* ===================================
-   G. Awards
-   =================================== */
 .essay-awards__list {
     display: flex;
     flex-direction: column;
@@ -418,18 +390,10 @@
     overflow-wrap: anywhere;
 }
 
-/* ===================================
-   Page Rhythm
-   Keeps every section close to the one before it while still
-   leaving clear breathing room between subtopics.
-   =================================== */
 .essay .section-lg {
     padding: var(--space-16) 0;
 }
 
-/* ===================================
-   Responsive
-   =================================== */
 @media (max-width: 768px) {
     .essay .section-lg {
         padding: var(--space-10) 0;

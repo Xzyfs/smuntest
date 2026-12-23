@@ -4,9 +4,6 @@ import './Letter.css';
 const Letter = () => {
     const { role } = useParams();
 
-    // Letter bodies are not yet available for Inter-SMUN 2027. Each entry below
-    // carries the correct name(s) and designation, with a placeholder body to be
-    // replaced once the Secretariat supplies the letters.
     const placeholder = () => ['To be added'];
 
     const letters = {
@@ -49,12 +46,10 @@ const Letter = () => {
         );
     }
 
-    // Check if this letter has multiple authors with separate letters
     const hasMultipleLetters = letter.multipleLetters && letter.multipleLetters.length > 0;
 
     return (
         <div className="letter">
-            {/* Hero */}
             <section className="letter-hero">
                 <div className="container">
                     <Link to="/secretariat" className="back-link">
@@ -65,11 +60,9 @@ const Letter = () => {
                 </div>
             </section>
 
-            {/* Letter Content */}
             <section className="letter-content">
                 <div className="container">
                     {hasMultipleLetters ? (
-                        // Render multiple separate letter boxes
                         <div className="letter-content__multiple">
                             {letter.multipleLetters.map((individualLetter, letterIndex) => (
                                 <div key={letterIndex} className="letter-content__box">
@@ -83,7 +76,6 @@ const Letter = () => {
                             ))}
                         </div>
                     ) : (
-                        // Render single letter box
                         <div className="letter-content__box">
                             {letter.content.map((paragraph, index) => (
                                 <p key={index} className={`letter-content__text ${paragraph === '' ? 'letter-content__spacer' : ''}`}>

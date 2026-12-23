@@ -3,7 +3,6 @@ import './About.css';
 const About = () => {
     return (
         <div className="about-page">
-            {/* Hero */}
             <section className="about-page-hero">
                 <div className="container">
                     <span className="about-page-hero__eyebrow font-accent">Sanskriti School</span>
@@ -12,7 +11,6 @@ const About = () => {
                 </div>
             </section>
 
-            {/* Motto */}
             <section className="about-page-motto section-lg">
                 <div className="container">
                     <span className="about-page-motto__eyebrow font-accent">OUR MOTTO:</span>
@@ -26,7 +24,6 @@ const About = () => {
                 </div>
             </section>
 
-            {/* The School & Philosophy */}
             <section className="about-page-content">
                 <div className="container">
                     <div className="about-page-prose">

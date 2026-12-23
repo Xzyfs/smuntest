@@ -1,30 +1,12 @@
 import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-/**
- * SiteMotion
- * ----------
- * A single, headless component that adds a cohesive motion language
- * across every page without editing each page individually.
- *
- *  - Scroll reveal: every direct child of a `.container` inside <main>
- *    fades / slides in as it enters the viewport, staggered within its
- *    group. Elements can also opt in explicitly with `data-reveal`.
- *  - Parallax: hero background layers drift subtly as you scroll. Targets
- *    are `.hero__background` and anything marked `data-parallax`. They are
- *    scaled up slightly so the drift never reveals an edge.
- *
- * Both effects respect `prefers-reduced-motion` and only run in the browser.
- * Re-runs on every route change so newly mounted page content is included.
- */
-
 const REVEAL_SELECTOR = 'main .container > *, [data-reveal]';
 const PARALLAX_SELECTOR = '.hero__background, [data-parallax]';
 
 const SiteMotion = () => {
     const { pathname } = useLocation();
 
-    // ---- Scroll reveal -------------------------------------------------
     useLayoutEffect(() => {
         if (typeof window === 'undefined') return undefined;
 
@@ -35,13 +17,11 @@ const SiteMotion = () => {
         const elements = Array.from(document.querySelectorAll(REVEAL_SELECTOR));
         if (!elements.length) return undefined;
 
-        // Reduced motion (or no IntersectionObserver): show everything at once.
         if (reduce || typeof IntersectionObserver === 'undefined') {
             elements.forEach((el) => el.classList.add('reveal', 'is-visible'));
             return undefined;
         }
 
-        // Stagger siblings within the same parent group.
         const groups = new Map();
         elements.forEach((el) => {
             el.classList.add('reveal');
@@ -73,11 +53,6 @@ const SiteMotion = () => {
         return () => observer.disconnect();
     }, [pathname]);
 
-    // ---- Stat count-up -------------------------------------------------
-    // Statistic counters are intentionally left static: the numbers render
-    // exactly as authored, with no counting animation.
-
-    // ---- Parallax ------------------------------------------------------
     useLayoutEffect(() => {
         if (typeof window === 'undefined') return undefined;
 
@@ -96,8 +71,6 @@ const SiteMotion = () => {
         const update = () => {
             ticking = false;
             const vh = window.innerHeight;
-            // Read every rect first (one layout pass), then write every
-            // transform, to avoid layout thrashing while scrolling.
             const pending = [];
             for (let i = 0; i < layers.length; i += 1) {
                 const el = layers[i];

@@ -30,7 +30,6 @@
     justify-content: space-between;
 }
 
-/* Logo */
 .navbar__logo {
     display: flex;
     align-items: center;
@@ -45,7 +44,6 @@
     object-fit: contain;
 }
 
-/* Desktop Navigation */
 .navbar__nav {
     display: flex;
 }
@@ -95,7 +93,6 @@
     width: 100%;
 }
 
-/* Dropdown Arrow */
 .navbar__dropdown-arrow {
     display: inline-flex;
     margin-left: var(--space-1);
@@ -106,7 +103,6 @@
     transform: rotate(180deg);
 }
 
-/* Desktop Dropdown */
 .navbar__item--has-dropdown {
     position: relative;
 }
@@ -155,7 +151,6 @@
     background: rgba(224, 116, 40, 0.08);
 }
 
-/* Mobile Toggle */
 .navbar__mobile-toggle {
     width: 44px;
     height: 44px;
@@ -200,7 +195,6 @@
     transform: translateY(-6px) rotate(-45deg);
 }
 
-/* Mobile Navigation */
 .navbar__mobile-nav {
     position: fixed;
     top: 0;
@@ -247,7 +241,6 @@
     color: var(--color-orange);
 }
 
-/* Mobile Accordion for Secretariat */
 .navbar__mobile-accordion {
     display: flex;
     align-items: center;
@@ -304,7 +297,6 @@
     border-left-color: var(--color-orange);
 }
 
-/* Responsive */
 @media (min-width: 993px) and (max-width: 1200px) {
     .navbar__list {
         gap: var(--space-3);

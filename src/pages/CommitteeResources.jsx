@@ -5,7 +5,6 @@ import './Committees.css';
 const CommitteeResources = () => {
     const { committeeId } = useParams();
 
-    // Each committee links to its own background guide and procedure paperwork.
     const committees = {
         'general-assembly': {
             name: 'DISEC-ECOFIN Joint Committee',
@@ -112,7 +111,6 @@ const CommitteeResources = () => {
 
     return (
         <div className="committee-resources">
-            {/* Hero */}
             <section className="committee-resources-hero">
                 <div className="container">
                     <Link to="/resources" className="back-link">
@@ -126,7 +124,6 @@ const CommitteeResources = () => {
                 </div>
             </section>
 
-            {/* Guide Options */}
             <section className="committee-resources-content">
                 <div className="container">
                     <div className="committee-resources-actions">

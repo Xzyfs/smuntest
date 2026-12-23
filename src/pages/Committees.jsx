@@ -2,8 +2,6 @@ import { Link } from 'react-router-dom';
 import './Committees.css';
 
 const Committees = () => {
-    // Committee data extracted from Secretariat (excluding Organising Committee and Technical Operations)
-    // logoStyle: 'cover' = fill circle completely, 'scaled' = larger logo with less padding
     const committees = [
         {
             id: 'general-assembly',
@@ -53,7 +51,6 @@ const Committees = () => {
             logo: '/committees/Logos/taliban-tribunal-2027.jpg',
             logoStyle: 'cover',
         },
-        // UNCA sub-committees (each preserves its own existing detail route)
         {
             id: 'unca-journalism',
             name: 'Foreign Press Association in Berlin (VAP)',
@@ -76,7 +73,6 @@ const Committees = () => {
 
     return (
         <div className="committees">
-            {/* Hero */}
             <section className="committees-hero">
                 <div className="container">
                     <h1 className="committees-hero__title">Committees</h1>
@@ -84,7 +80,6 @@ const Committees = () => {
                 </div>
             </section>
 
-            {/* Committees Grid */}
             <section className="committees-grid section-lg">
                 <div className="container">
                     <div className="committees-list">

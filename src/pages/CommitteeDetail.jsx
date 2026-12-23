@@ -5,18 +5,15 @@ import './Resources.css';
 const CommitteeDetail = () => {
     const { committeeId } = useParams();
 
-    // Photo mapping - first name lowercase, special cases for Vedant Prakash and Vedant Beriwal
     const getPhotoPath = (name) => {
         const firstName = name.split(' ')[0].toLowerCase();
 
-        // Special cases
         if (name === 'Vedant Prakash') return '/photos/vedant prakash.JPG';
         if (name === 'Vedant Beriwal') return '/photos/vedant beriwal.JPG';
 
         return `/photos/${firstName}.JPG`;
     };
 
-    // Available photos
     const availablePhotos = [
         'aaditri', 'aanya', 'aishani', 'avika', 'deeksha',
         'hrishik', 'jayanti', 'krish', 'manasvi', 'prisha', 'shiven', 'sreeparna',
@@ -30,8 +27,6 @@ const CommitteeDetail = () => {
         return availablePhotos.includes(firstName);
     };
 
-    // Committee data
-    // logoStyle: 'cover' = fill circle completely, 'scaled' = larger logo with less padding
     const committees = {
         'general-assembly': {
             name: 'DISEC-ECOFIN Joint Committee',
@@ -86,7 +81,7 @@ const CommitteeDetail = () => {
             freezeDate: '1st May, 1943',
 
             writeup: [
-                `"None of those taken away are ever heard of again." — From the Joint Declaration by Members of the United Nations, the wartime alliance, 17 December 1942.`,
+                `"None of those taken away are ever heard of again." From the Joint Declaration by Members of the United Nations, the wartime alliance, 17 December 1942.`,
                 `A civilisation is not defined by its written law, or by its successful battles, but rather by the life its people live. In the spring of 1943, Nazi-occupied Europe had become an overwhelming humanitarian disaster which no government can claim to have overlooked. Although the Allied Joint Declaration of 17th December 1942 formally recognised and condemned the systematic killing of the Jews in Europe, condemnations alone cannot bring about the rescue of lives. The situation at hand represents a unique crisis of persecution without boundaries, one in which life itself has become a privilege rather than a right.`,
                 `In the occupied territories, Jews are being systematically stripped of their rights, driven out of their homes and sent "East" to be "destroyed". Roma, people with disabilities, Polish civilians and political prisoners are also subjected to relentless persecution. Their homes, rights and property are being systematically removed, and they are forced into overcrowded ghettos and made to work under difficult circumstances.`,
                 `The Warsaw Ghetto Uprising, which began on 19th April 1943, speaks to the desperation of those being deported, for whom there was no guarantee whatsoever. The question the world now faces is whether the last chances to rescue the victims of persecution will be taken in time.`,
@@ -116,7 +111,7 @@ const CommitteeDetail = () => {
 
             writeup: [
                 `Seldom have the ambitions of men been confined to their own shores. Rarely have they been tempered by the inadequacy of their means. And throughout history, many an aspiring Caesar has sought to extend the writ of their authority beyond the confines of their jurisdiction. Rajendra Chola in 1025; the Ming Dynasty in 1405; Albuquerque in 1511; the Dutch in 1641; the British in 1819: littered is the seabed along the Strait of Malacca with the remnants of empires long departed. History, the saying goes, tends to repeat itself. The Question of Malacca is no exception.`,
-                `Much has changed in the intervening centuries: never has one nation's prosperity depended so heavily on another's as it does now. Yet integrating these nations' economies has done little to reconcile their sovereigns' ambitions. Wealth, fuel, and sustenance flow—or perhaps, flowed—through the Strait. This sliver of sea, compressed to less than three kilometres wide at a point, carries nearly a quarter of the world's seaborne trade. The very dependence that ought to restrain the great powers now tempts them. For India, the Strait lies at the doorstep; for China, it is the door. Britain's Admiral Fisher counted Singapore, at its mouth, among the five keys that "lock up the world". Yet for Indonesia, Malaysia and Singapore, the Strait is neither door nor key. It is home.`,
+                `Much has changed in the intervening centuries: never has one nation's prosperity depended so heavily on another's as it does now. Yet integrating these nations' economies has done little to reconcile their sovereigns' ambitions. Wealth, fuel, and sustenance flow, or perhaps flowed, through the Strait. This sliver of sea, compressed to less than three kilometres wide at a point, carries nearly a quarter of the world's seaborne trade. The very dependence that ought to restrain the great powers now tempts them. For India, the Strait lies at the doorstep; for China, it is the door. Britain's Admiral Fisher counted Singapore, at its mouth, among the five keys that "lock up the world". Yet for Indonesia, Malaysia and Singapore, the Strait is neither door nor key. It is home.`,
                 `Peace is a rare guest in a home cursed to serve as the thoroughfare of the world's riches. Whether by fortune or misfortune, geography has bestowed upon these nations an inheritance of both the privileges of maritime commerce and the perils of its contention. For there is considerable power in possessing that which others cannot afford to be denied. The authority to shut the door, which to one sovereign may constitute an assurance of security, presents to another the prospect of a siege.`,
                 `The year is 2031. From the shores of Arabia to the western Pacific, waters that once bore the riches of nations now bear their armaments. The assurances of international law grow ever more distant as the threat of war draws nearer. Off the Andaman and Nicobar Islands, through the Strait and into the South China Sea, the merchantman finds himself at the mercy of contentions to which he is seldom a party. Somewhere, thousands of miles inland, a furnace awaits its fuel, a factory its consignment, and a family its sustenance. None need lie within the range of a naval gun to fall victim to its discharge.`,
                 `It is against this backdrop that the United Nations Security Council convenes on the 31st of July, 2031. Before it lies a question that Rajendra Chola answered with a fleet and Albuquerque with a fortress: the question of the Strait of Malacca. The Council must now ask not merely who can command this passage, but by what right, for whose benefit, and at whose expense.`
@@ -171,10 +166,10 @@ const CommitteeDetail = () => {
             writeup: [
                 `"It is not the thorns that kill you, but the hand that offers the stem."`,
                 `Background:`,
-                `Dispatch I — St. Albans, 1455. The Battle of St. Albans has ended in Yorkist victory. King Henry VI is dangerously close to having to bow down from his own throne, facing the might of the scion, Richard, Duke of York, who is questioning his ability to govern his subjects and control the nature of his nobles. Listen carefully, for you might hear the waves crashing against the Heaven-sent Henry. The British Sea stands noble and proud, perhaps hiding more than a simple quarrel among houses in the soil preceding it.`,
-                `Dispatch II — England, 1460. "Speak not of prisoners of war, for what are we all? Forever hold your tongue against the Crown or face a treacherous fall." Despite early Yorkist successes at Blore Heath, Duke Richard and allies are now forced into exile due to their crushing defeat at Ludford Bridge. Seizing this opportunity to reign in the realm, the Lancastrians condemn their opponents at the Coventry Parliament. But delegates, do you hear it? Victory is calling. The question is, did you have the courage to answer? The Yorkists return, vanquishing the Lancastrians at Northampton in June and taking Henry VI into custody. The Act of Accord recognises Richard as the successor of the throne, disregarding the King's son. Queen Margaret however, does not agree.`,
-                `Dispatch III — 3:56pm. England, 1461. With the Lancastrians securing victory at Wakefield, the Duke of York and his son Edmund's lives have been claimed. One. Two. Three. The Three Men's Morris, but one is left. The Yorkist cause lives on under Edward, Earl of March, who has won at Mortimer's Cross. Following the second Battle of St. Albans, Henry VI was rescued by Queen Margaret's forces. The winding streets of London seem to be as confusing as the town's changes in allegiance, leading the Lancastrians to failure as they try to prevent Edward's advance. Nine days ago, Edward IV was proclaimed as the King of England. The Crown found a new head. But has England found its King?`,
-                `Current Situation — Recovered from Lancaster Lines, to my Mother: I know I haven't written for ages. Oh, how I wish I could beg for your forgiveness for running away and everything you've had to endure since then. I wish I could repent for my follies and make all your problems disappear. But I had left home with a purpose and I write home for a reason.`,
+                `Dispatch I: St. Albans, 1455. The Battle of St. Albans has ended in Yorkist victory. King Henry VI is dangerously close to having to bow down from his own throne, facing the might of the scion, Richard, Duke of York, who is questioning his ability to govern his subjects and control the nature of his nobles. Listen carefully, for you might hear the waves crashing against the Heaven-sent Henry. The British Sea stands noble and proud, perhaps hiding more than a simple quarrel among houses in the soil preceding it.`,
+                `Dispatch II: England, 1460. "Speak not of prisoners of war, for what are we all? Forever hold your tongue against the Crown or face a treacherous fall." Despite early Yorkist successes at Blore Heath, Duke Richard and allies are now forced into exile due to their crushing defeat at Ludford Bridge. Seizing this opportunity to reign in the realm, the Lancastrians condemn their opponents at the Coventry Parliament. But delegates, do you hear it? Victory is calling. The question is, did you have the courage to answer? The Yorkists return, vanquishing the Lancastrians at Northampton in June and taking Henry VI into custody. The Act of Accord recognises Richard as the successor of the throne, disregarding the King's son. Queen Margaret however, does not agree.`,
+                `Dispatch III: 3:56pm. England, 1461. With the Lancastrians securing victory at Wakefield, the Duke of York and his son Edmund's lives have been claimed. One. Two. Three. The Three Men's Morris, but one is left. The Yorkist cause lives on under Edward, Earl of March, who has won at Mortimer's Cross. Following the second Battle of St. Albans, Henry VI was rescued by Queen Margaret's forces. The winding streets of London seem to be as confusing as the town's changes in allegiance, leading the Lancastrians to failure as they try to prevent Edward's advance. Nine days ago, Edward IV was proclaimed as the King of England. The Crown found a new head. But has England found its King?`,
+                `Current Situation: Recovered from Lancaster Lines, to my Mother: I know I haven't written for ages. Oh, how I wish I could beg for your forgiveness for running away and everything you've had to endure since then. I wish I could repent for my follies and make all your problems disappear. But I had left home with a purpose and I write home for a reason.`,
                 `While I may have thrown myself as a dutiful soldier into this war in my youthful naivety, I have come to realise that I am fighting over a throne that will never affect me. And I bide my time pondering a plethora of questions. Lancaster. York. Lancaster. York. Do either of them even deserve to rule? What is the right to rule? Is it a noble birthright, or the spoils of a victorious conqueror?`,
                 `Word has reached that Edward of York is now King of England. The Lancasters have been hit hard this time, and there is no surety in what the future entails, both for us and the Realm. What I am certain about is that peace is nowhere on the horizon in this long, long night. To me, it seems that this conflict is never ending. The tides shift daily, and drown more and more of us; mere pawns in the great game being played.`,
                 `The bloodshed which has consumed this kingdom for the past six years is far from over. I pray that the Lord watches over us all, and that I may one day return home to you when this wretched war has finally come to an end. Glory to the rightful King, Paul.`
@@ -211,10 +206,10 @@ const CommitteeDetail = () => {
             writeup: [
                 `"I, by the will of God and the Holy Will of the Heavenly Brother Jesus, have descended to the world as the only true God of all nations."`,
                 `Nanjing, the empire's heart, lies at the mercy of a fever-dreaming heretic who claims to be the brother of Christ. The imperial reserves bleed and the once invincible banner armies rot outside the rebel walls. For years, Beijing treated the rebellion like a mere nuisance, something that would die down with the course of time. Now, as the Yangtze river runs red and the empire's richest provinces are torn from its grasp, members of the Qing Council are faced with a spine-chilling question: is a dragon without wings just a snake?`,
-                `But Nanjing was just the symptom. The disease was years of economic injustice, imperial excesses, inter-ethnic rivalry, and dissatisfaction with the Qing Government. This cauldron of restlessness has been harnessed by Hong Xiuquan, once a poor Hakka schoolteacher but now the leader of the Taiping Heavenly Kingdom, a religiopolitical movement formed from the unholy union of Christian teachings, Chinese traditions and Xiuquan's delusions — 天王 he calls himself, the Heavenly King; the pretender to the throne; the so-called brother of Jesus Christ; the second son of God.`,
+                `But Nanjing was just the symptom. The disease was years of economic injustice, imperial excesses, inter-ethnic rivalry, and dissatisfaction with the Qing Government. This cauldron of restlessness has been harnessed by Hong Xiuquan, once a poor Hakka schoolteacher but now the leader of the Taiping Heavenly Kingdom, a religiopolitical movement formed from the unholy union of Christian teachings, Chinese traditions and Xiuquan's delusions: 天王 he calls himself, the Heavenly King; the pretender to the throne; the so-called brother of Jesus Christ; the second son of God.`,
                 `Yet, the Taiping are far from the empire's sole concern. The Nian movement across the north and the new Panthay Rebellion in Yunnan have further stretched the Qing authority across all provinces; and following the Opium War, the British hold Hong Kong. As the Order struggles to juggle these developments, it is the decisions of its members that shall truly determine the fate of the dynasty.`,
                 `The Order of the Azure Dragon is hence convened, and on the shoulders of its members lies the hope of a nation. Delegates will represent the Qing Emperor's advisors, generals, nobles and courtiers; and have one aim above all: the preservation of empire.`,
-                `Members of the Order, you come to Beijing not to relitigate past pettinesses, but to chart a course for the future. The committee will oscillate between crises — from famines to fighting, from raids to rebellions, delegates will face constant disruptions, with entire civilisations at risk. Questions abound, from the truth of the Heavenly Kingdom to the persistence of empire, and secrets shall escape the shadows when viewed through mirrors. At the confluence of worlds ancient and modern, of the spiritual and the technological, who can one trust but oneself?`,
+                `Members of the Order, you come to Beijing not to relitigate past pettinesses, but to chart a course for the future. The committee will oscillate between crises, from famines to fighting, from raids to rebellions, delegates will face constant disruptions, with entire civilisations at risk. Questions abound, from the truth of the Heavenly Kingdom to the persistence of empire, and secrets shall escape the shadows when viewed through mirrors. At the confluence of worlds ancient and modern, of the spiritual and the technological, who can one trust but oneself?`,
                 `They claim that Heaven has a son, but gods were never meant to walk amongst men. 王侯将相宁有种乎`
             ]
         },
@@ -290,7 +285,7 @@ const CommitteeDetail = () => {
             freezeDate: '23 November, 1931',
 
             writeup: [
-                `"Things are about to happen here that horrify me — and the most horrible part of it is that the people around me seem not to see the danger. They are struck with blindness."`,
+                `"Things are about to happen here that horrify me, and the most horrible part of it is that the people around me seem not to see the danger. They are struck with blindness."`,
                 `1931. In the shadow of the First World War, a wounded nation lies. But what the world doesn't know yet is that defeat, like victory, is fleeting and fragile. Behind the humiliation of the Treaty of Versailles lies a fatherland that refuses to surrender. Slowly, but surely, with a deadly conviction, the rise of a Reich anew has begun. Your silence will not save you, for when they come for you, there will be no one left to speak.`,
                 `Carl Ossietzky of the prominent weekly Die Weltbühne, and Walter Kreiser, have just been convicted of treason and sentenced to 18 months' imprisonment for their "Stormy Matters from German Aviation", exposing the covert activities of a waning democratic government in violation of the Treaty of Versailles using civilian fronts. This conviction is, however, but a zephyr amid the epochal whirlwind that threatens to uproot a republic already being crushed by the weight of its own principles.`,
                 `The Weimar Republic, founded on unsteady ground, is at its weakest. Versailles, hyperinflation, and now the Great Depression have already pushed the republic to its knees. Perhaps it cannot afford yet another cause célèbre to plague the string of innumerable coalition governments that have tried to hold a flimsy grip on the erstwhile mighty Kaiserreich.`,
@@ -366,7 +361,6 @@ const CommitteeDetail = () => {
 
     const committee = committees[committeeId];
 
-
     return (
         <div className="committee-detail" style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
             {committee.hiddenAscii && (
@@ -389,13 +383,12 @@ const CommitteeDetail = () => {
                         userSelect: 'text',
                         textAlign: 'center',
                         margin: 0,
-                        padding: '100px 0' // Ensure it's reachable if page is long
+                        padding: '100px 0'
                     }}>
                         {committee.hiddenAscii}
                     </pre>
                 </div>
             )}
-            {/* Hero */}
             <section className="committee-detail-hero" style={{ position: 'relative', zIndex: 1 }}>
                 <div className="container">
                     <Link to="/committees" className="back-link">
@@ -418,7 +411,6 @@ const CommitteeDetail = () => {
                 </div>
             </section>
 
-            {/* Directors Section */}
             <section className="committee-directors" style={{ position: 'relative', zIndex: 1 }}>
                 <div className="container">
                     <h2 className="section-title">
@@ -459,11 +451,9 @@ const CommitteeDetail = () => {
                 </div>
             </section>
 
-            {/* Committee Info & Write-up */}
             <section className="committee-writeup" style={{ position: 'relative', zIndex: 1 }}>
                 <div className="container">
 
-                    {/* Prominent Agenda Section */}
                     {committee.agenda && (
                         <div className="committee-agenda">
                             <h2 className="committee-agenda__title">Agenda</h2>
@@ -481,7 +471,6 @@ const CommitteeDetail = () => {
                         </div>
                     )}
 
-                    {/* Committee Metadata */}
                     <div className="committee-meta">
                         {committee.dateOfConvening && (
                             <div className="committee-meta__item">
@@ -506,9 +495,9 @@ const CommitteeDetail = () => {
                     {(committee.bgGuide || committee.procGuide || committee.combinedGuide) && (
                         <div className="committee-resources-links" style={{ marginBottom: '3rem', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
                             {committee.combinedGuide ? (
-                                <a 
-                                    href={committee.combinedGuide} 
-                                    target="_blank" 
+                                <a
+                                    href={committee.combinedGuide}
+                                    target="_blank"
                                     rel="noopener noreferrer"
                                     className="resource-btn"
                                     style={{ width: 'auto', minWidth: '280px', padding: '1rem 2rem' }}
@@ -518,9 +507,9 @@ const CommitteeDetail = () => {
                             ) : (
                                 <>
                                     {committee.bgGuide && (
-                                        <a 
-                                            href={committee.bgGuide} 
-                                            target="_blank" 
+                                        <a
+                                            href={committee.bgGuide}
+                                            target="_blank"
                                             rel="noopener noreferrer"
                                             className="resource-btn"
                                             style={{ width: 'auto', minWidth: '280px', padding: '1rem 2rem' }}
@@ -529,9 +518,9 @@ const CommitteeDetail = () => {
                                         </a>
                                     )}
                                     {committee.procGuide && (
-                                        <a 
-                                            href={committee.procGuide} 
-                                            target="_blank" 
+                                        <a
+                                            href={committee.procGuide}
+                                            target="_blank"
                                             rel="noopener noreferrer"
                                             className="resource-btn resource-btn--secondary"
                                             style={{ width: 'auto', minWidth: '280px', padding: '1rem 2rem' }}
