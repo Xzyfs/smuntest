@@ -8,8 +8,8 @@ const Resources = () => {
             id: 'conference-policy',
             title: 'Conference Policy',
             description: 'The official guidelines and policies governing SMUN 2027.',
-            href: '/conf_policy.pdf',
-            action: 'View Policy',
+            href: null,
+            action: 'Coming Soon',
         },
         {
             id: 'un-charter',
@@ -29,15 +29,9 @@ const Resources = () => {
 
     const committeeResources = [
         {
-            id: 'general-assembly',
-            name: 'DISEC-ECOFIN Joint Committee',
-            logo: '/committees/Logos/disec-ecofin-2027.png',
-            logoStyle: 'cover',
-        },
-        {
-            id: 'humanitarian-committee',
-            name: 'Intergovernmental Committee on Refugees (ICR)',
-            logo: '/committees/Logos/icr-humanitarian-2027.jpg',
+            id: 'indian-committee',
+            name: "The President's Special Session of the Lok Sabha",
+            logo: '/committees/Logos/lok-sabha-2027.jpg',
             logoStyle: 'cover',
         },
         {
@@ -47,10 +41,10 @@ const Resources = () => {
             logoStyle: 'scaled',
         },
         {
-            id: 'indian-committee',
-            name: "The President's Special Session of the Lok Sabha",
-            logo: '/committees/Logos/lok-sabha-2027.jpg',
-            logoStyle: 'cover',
+            id: 'specialised-committee',
+            name: 'Artemisia Atomic Cabinet',
+            logo: '/committees/Logos/artemisia-atomic-cabinet-2027.png',
+            logoStyle: 'scaled',
         },
         {
             id: 'crisis-committee',
@@ -62,12 +56,6 @@ const Resources = () => {
             id: 'semi-crisis-committee',
             name: 'The Order of the Azure Dragon',
             logo: '/committees/Logos/azure-dragon-2027.png',
-            logoStyle: 'scaled',
-        },
-        {
-            id: 'specialised-committee',
-            name: 'Artemisia Atomic Cabinet',
-            logo: '/committees/Logos/artemisia-atomic-cabinet-2027.png',
             logoStyle: 'scaled',
         },
         {
@@ -83,15 +71,27 @@ const Resources = () => {
             logoStyle: 'cover',
         },
         {
+            id: 'unca-cartoonists',
+            name: 'Investigative Press Bureau on Covert Human Experimentation',
+            logo: '/committees/Logos/unca-cartoonists-ipb-2027.png',
+            logoStyle: 'cover',
+        },
+        {
             id: 'unca-photography',
             name: 'United Nations Correspondents Association - Photography',
             logo: '/committees/Logos/unca-photography-2027.jpeg',
             logoStyle: 'cover',
         },
         {
-            id: 'unca-cartoonists',
-            name: 'Investigative Press Bureau on Covert Human Experimentation',
-            logo: '/committees/Logos/unca-cartoonists-ipb-2027.png',
+            id: 'general-assembly',
+            name: 'DISEC-ECOFIN Joint Committee',
+            logo: '/committees/Logos/disec-ecofin-2027.png',
+            logoStyle: 'cover',
+        },
+        {
+            id: 'humanitarian-committee',
+            name: 'Intergovernmental Committee on Refugees (ICR)',
+            logo: '/committees/Logos/icr-humanitarian-2027.jpg',
             logoStyle: 'cover',
         },
     ];

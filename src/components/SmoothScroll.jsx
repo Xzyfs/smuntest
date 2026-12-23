@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const SmoothScroll = () => {
+    const { pathname } = useLocation();
+
     useEffect(() => {
         if (typeof window === 'undefined' || typeof document === 'undefined') return undefined;
 
@@ -58,14 +61,28 @@ const SmoothScroll = () => {
         window.addEventListener('scroll', handleScroll, { passive: true });
         window.addEventListener('resize', handleScroll, { passive: true });
 
+        const handleRouteReset = () => {
+            target = 0;
+            current = 0;
+            running = false;
+            if (rafId) cancelAnimationFrame(rafId);
+            window.scrollTo(0, 0);
+        };
+        window.addEventListener('smun:scrollreset', handleRouteReset);
+
         return () => {
             window.removeEventListener('wheel', handleWheel);
             window.removeEventListener('scroll', handleScroll);
             window.removeEventListener('resize', handleScroll);
+            window.removeEventListener('smun:scrollreset', handleRouteReset);
             rootEl.style.scrollBehavior = previousBehavior;
             if (rafId) cancelAnimationFrame(rafId);
         };
     }, []);
+
+    useEffect(() => {
+        window.dispatchEvent(new Event('smun:scrollreset'));
+    }, [pathname]);
 
     return null;
 };

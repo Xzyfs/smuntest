@@ -16,40 +16,25 @@ const ConferenceDetails = () => {
                         <div className="action-card">
                             <h2>Conference Schedule</h2>
                             <p>View the full itinerary and schedule of events for SMUN 2027.</p>
-                            <a
-                                href="/itinerary.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn btn-primary"
-                            >
-                                View Schedule
-                            </a>
+                            <span className="btn btn-primary resource-btn--disabled" aria-disabled="true">
+                                Coming Soon
+                            </span>
                         </div>
 
                         <div className="action-card">
                             <h2>Accommodation</h2>
                             <p>View detailed information about partner hotels and rates.</p>
-                            <a
-                                href="/Accomodation Details 2026.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn btn-primary"
-                            >
-                                Accommodation Details
-                            </a>
+                            <span className="btn btn-primary resource-btn--disabled" aria-disabled="true">
+                                Coming Soon
+                            </span>
                         </div>
 
                         <div className="action-card">
                             <h2>Conference Policy</h2>
                             <p>Review the official guidelines and policies for SMUN 2027.</p>
-                            <a
-                                href="/conf_policy.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn btn-primary"
-                            >
-                                View Policy
-                            </a>
+                            <span className="btn btn-primary resource-btn--disabled" aria-disabled="true">
+                                Coming Soon
+                            </span>
                         </div>
                     </div>
                 </div>
