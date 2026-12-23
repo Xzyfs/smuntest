@@ -16,7 +16,7 @@ const CommitteeResources = () => {
         'humanitarian-committee': {
             name: 'Intergovernmental Committee on Refugees (ICR)',
             logo: '/committees/Logos/icr-humanitarian-2027.jpg',
-            logoStyle: 'scaled',
+            logoStyle: 'cover',
             bgGuide: '/background_guides/humanitarian-bg.pdf',
             procGuide: '/procedural_guides/humanitarian-proc.pdf',
         },
@@ -127,22 +127,12 @@ const CommitteeResources = () => {
             <section className="committee-resources-content">
                 <div className="container">
                     <div className="committee-resources-actions">
-                        <a
-                            href={committee.bgGuide}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="resource-btn"
-                        >
-                            Background Guide
-                        </a>
-                        <a
-                            href={committee.procGuide}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="resource-btn resource-btn--secondary"
-                        >
-                            Paperwork &amp; Procedure Guide
-                        </a>
+                        <span className="resource-btn resource-btn--disabled" aria-disabled="true">
+                            Background Guide: Coming Soon
+                        </span>
+                        <span className="resource-btn resource-btn--disabled resource-btn--secondary" aria-disabled="true">
+                            Paperwork &amp; Procedure Guide: Coming Soon
+                        </span>
                     </div>
                 </div>
             </section>

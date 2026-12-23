@@ -14,7 +14,7 @@ const Secretariat = () => {
     const availablePhotos = [
         'aaditri', 'aanya', 'aishani', 'avika', 'deeksha',
         'hrishik', 'jayanti', 'krish', 'manasvi', 'prisha', 'shiven', 'sreeparna',
-        'tanvi', 'tejas', 'vedant beriwal', 'vedant prakash', 'vivan', 'raghav', 'samaira', 'uma', 'prashali', 'jai', 'gaurang', 'sharanya', 'arunika', 'shreya', 'pratik', 'kunal', 'shaurya'
+        'tanvi', 'tejas', 'vedant beriwal', 'vedant prakash', 'vivan', 'raghav', 'samaira', 'uma', 'prashali', 'jai', 'sharanya', 'arunika', 'shreya', 'pratik', 'kunal', 'shaurya'
     ];
 
     const hasPhoto = (name) => {

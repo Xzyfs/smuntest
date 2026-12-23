@@ -17,7 +17,7 @@ const CommitteeDetail = () => {
     const availablePhotos = [
         'aaditri', 'aanya', 'aishani', 'avika', 'deeksha',
         'hrishik', 'jayanti', 'krish', 'manasvi', 'prisha', 'shiven', 'sreeparna',
-        'tanvi', 'tejas', 'vedant beriwal', 'vedant prakash', 'vivan', 'raghav', 'samaira', 'uma', 'prashali', 'jai', 'gaurang', 'sharanya', 'arunika', 'shreya', 'pratik', 'kunal', 'shaurya'
+        'tanvi', 'tejas', 'vedant beriwal', 'vedant prakash', 'vivan', 'raghav', 'samaira', 'uma', 'prashali', 'jai', 'sharanya', 'arunika', 'shreya', 'pratik', 'kunal', 'shaurya'
     ];
 
     const hasPhoto = (name) => {
@@ -66,7 +66,7 @@ const CommitteeDetail = () => {
             name: 'Intergovernmental Committee on Refugees (ICR)',
             shortName: 'ICR',
             logo: '/committees/Logos/icr-humanitarian-2027.jpg',
-            logoStyle: 'scaled',
+            logoStyle: 'cover',
             directors: [
                 { name: 'Divispruk Kapoor' },
                 { name: 'Aryav Sachan' },
@@ -138,7 +138,7 @@ const CommitteeDetail = () => {
                 `"हर बात और हर राज़ सबको बताना ठीक नहीं, अपनी दुनिया को थोड़ा छुपाकर रखना भी एक कला है।"`,
                 `The citizens. The children. The families. Something is coming. Bharat is in danger.`,
                 `Our founding fathers warned us of this. We have never seen anything like this before. The threat to our sovereignty, and the future of Bharat are growing second by second.`,
-                `They will tear us apart. Brick by brick, our sovereignty, the very stability of our country is being deconstructed. However, remember this, delegates. This threat the Union faces, if not dealt with, will wipe India off the map. India has seen many threats in her time, all of which scared us far less than this one. If they succeed, our ultimate demise is inevitable.`,
+                `They will tear us apart. Brick by brick, our sovereignty, the very stability of our country is being deconstructed. However, remember this, delegates. This threat the Union faces, if not dealt with, will wipe India off the map. India has seen many threats in her time, all of which scared us far less than this one.`,
                 `Outwardly, the passageways of Parliament are deserted. Within, the atmosphere contains the metallic tang of height and the whispering sense that something, somewhere beyond the end of the wire, is starting to stir.`,
                 `The President has called upon you. You, the parliamentarians, guardians of The Indian Union, must answer this call. For your motherland, for the citizens and millions of families living in fear, you must provide hope. The hope that our nation will stand once again. Be well delegates, we shall see you in The President's Special Session of the Lok Sabha.`,
                 `Fight. Argue. Protect.`,
@@ -492,46 +492,14 @@ const CommitteeDetail = () => {
                         )}
                     </div>
 
-                    {(committee.bgGuide || committee.procGuide || committee.combinedGuide) && (
-                        <div className="committee-resources-links" style={{ marginBottom: '3rem', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-                            {committee.combinedGuide ? (
-                                <a
-                                    href={committee.combinedGuide}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="resource-btn"
-                                    style={{ width: 'auto', minWidth: '280px', padding: '1rem 2rem' }}
-                                >
-                                    Background & Procedure Guide
-                                </a>
-                            ) : (
-                                <>
-                                    {committee.bgGuide && (
-                                        <a
-                                            href={committee.bgGuide}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="resource-btn"
-                                            style={{ width: 'auto', minWidth: '280px', padding: '1rem 2rem' }}
-                                        >
-                                            Background Guide
-                                        </a>
-                                    )}
-                                    {committee.procGuide && (
-                                        <a
-                                            href={committee.procGuide}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="resource-btn resource-btn--secondary"
-                                            style={{ width: 'auto', minWidth: '280px', padding: '1rem 2rem' }}
-                                        >
-                                            Paperwork & Procedure Guide
-                                        </a>
-                                    )}
-                                </>
-                            )}
-                        </div>
-                    )}
+                    <div className="committee-resources-links" style={{ marginBottom: '3rem', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                        <span className="resource-btn resource-btn--disabled" style={{ width: 'auto', minWidth: '280px', padding: '1rem 2rem' }} aria-disabled="true">
+                            Background Guide: Coming Soon
+                        </span>
+                        <span className="resource-btn resource-btn--disabled" style={{ width: 'auto', minWidth: '280px', padding: '1rem 2rem' }} aria-disabled="true">
+                            Paperwork & Procedure Guide: Coming Soon
+                        </span>
+                    </div>
 
                     <h2 className="section-title">About the Committee</h2>
                     <div className="writeup-placeholder">

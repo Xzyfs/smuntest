@@ -37,7 +37,7 @@ const Registration = () => {
                                     <span className="registration-card__note">(Includes tea and lunch on all 3 days)</span>
                                 </li>
                                 <li>
-                                    <strong>School Registration Fee:</strong> Rs 3000
+                                    <strong>School Registration Fee:</strong> Rs 4000
                                 </li>
                                 <li>
                                     <strong>Eligibility:</strong> Students of Grade 9 - 12

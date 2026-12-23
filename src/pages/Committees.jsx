@@ -13,7 +13,7 @@ const Committees = () => {
             id: 'humanitarian-committee',
             name: 'Intergovernmental Committee on Refugees (ICR)',
             logo: '/committees/Logos/icr-humanitarian-2027.jpg',
-            logoStyle: 'scaled',
+            logoStyle: 'cover',
         },
         {
             id: 'un-security-council',

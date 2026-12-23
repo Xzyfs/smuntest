@@ -5,20 +5,6 @@ import './Committees.css';
 const Resources = () => {
     const resources = [
         {
-            id: 'conference-handbook',
-            title: 'Conference Handbook',
-            description: 'The complete handbook for SMUN 2027, covering everything a delegate needs across the three days.',
-            href: null,
-            action: 'Coming Soon',
-        },
-        {
-            id: 'delegate-handbook',
-            title: 'Delegate Handbook',
-            description: 'A concise guide to the essentials of delegate preparation and conference procedure.',
-            href: null,
-            action: 'Coming Soon',
-        },
-        {
             id: 'conference-policy',
             title: 'Conference Policy',
             description: 'The official guidelines and policies governing SMUN 2027.',
@@ -52,7 +38,7 @@ const Resources = () => {
             id: 'humanitarian-committee',
             name: 'Intergovernmental Committee on Refugees (ICR)',
             logo: '/committees/Logos/icr-humanitarian-2027.jpg',
-            logoStyle: 'scaled',
+            logoStyle: 'cover',
         },
         {
             id: 'un-security-council',
