@@ -32,12 +32,12 @@ const Secretariat = () => {
     const secretariat = [
         { role: 'Secretary General', name: 'Auraj Razdan', row: 1 },
         { role: 'Deputy Secretary General', name: 'Kanav Rakheja', row: 2 },
-        { role: 'Director General - Conference', name: 'Eira Jha', row: 3 },
-        { role: 'Director General - Conference', name: 'Aarav Mishra', row: 3 },
-        { role: 'Director General - Committees', name: 'Madhav Gopal Kamath', row: 4 },
-        { role: 'Director General - Committees', name: 'Aashi Chaure', row: 4 },
-        { role: 'Director General - Outreach', name: 'Adidev Singh', row: 5 },
-        { role: 'Director General - Outreach', name: 'Kartik Mishra', row: 5 },
+        { role: 'Director General - Outreach', name: 'Adidev Singh', row: 3 },
+        { role: 'Director General - Outreach', name: 'Kartik Mishra', row: 3 },
+        { role: 'Director General - Conference', name: 'Eira Jha', row: 4 },
+        { role: 'Director General - Conference', name: 'Aarav Mishra', row: 4 },
+        { role: 'Director General - Committees', name: 'Madhav Gopal Kamath', row: 5 },
+        { role: 'Director General - Committees', name: 'Aashi Chaure', row: 5 },
         { role: "Charge d'Affaires", name: 'Niranjana Nair', row: 6 },
         { role: "Charge d'Affaires", name: 'Karthik Shankar', row: 6 },
         { role: 'Editor-in-Chief', name: 'Sharadha K.V.', row: 7 },
@@ -177,7 +177,7 @@ const Secretariat = () => {
                                                     )}
                                                 </div>
                                                 <div className="member-card__content">
-                                                    <h3 className="member-card__name">{member.name}</h3>
+                                                    <h3 className={`member-card__name${member.name === 'Madhav Gopal Kamath' ? ' member-card__name--long' : ''}`}>{member.name}</h3>
                                                     {isUpperSec && (
                                                         <span className="member-card__role">{member.role}</span>
                                                     )}

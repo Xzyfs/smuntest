@@ -6,10 +6,10 @@ const Contact = () => {
     const secretariatContacts = [
         { role: 'Secretary General', name: 'Auraj Razdan', phone: '+91 73035 13377' },
         { role: 'Deputy Secretary General', name: 'Kanav Rakheja', phone: '+91 99995 38838' },
-        { role: 'Director General - Conference', name: 'Eira Jha', phone: '+91 98701 25666' },
-        { role: 'Director General - Conference', name: 'Aarav Mishra', phone: '+91 93183 28898' },
         { role: 'Director General - Outreach', name: 'Adidev Singh', phone: '+91 92053 21707' },
         { role: 'Director General - Outreach', name: 'Kartik Mishra', phone: '+91 98705 68887' },
+        { role: 'Director General - Conference', name: 'Eira Jha', phone: '+91 98701 25666' },
+        { role: 'Director General - Conference', name: 'Aarav Mishra', phone: '+91 93183 28898' },
     ];
 
     const munCoordinators = [

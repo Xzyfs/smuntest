@@ -65,7 +65,7 @@ const CommitteeDetail = () => {
         'humanitarian-committee': {
             name: 'Intergovernmental Committee on Refugees (ICR)',
             shortName: 'ICR',
-            logo: '/committees/Logos/icr-humanitarian-2027.jpg',
+            logo: '/committees/Logos/icr-humanitarian-2027.png',
             logoStyle: 'cover',
             directors: [
                 { name: 'Divispruk Kapoor' },
@@ -197,7 +197,7 @@ const CommitteeDetail = () => {
                 { name: 'Madhav Gopal Kamath' },
                 { name: 'Aashi Chaure' }
             ],
-            additionalDirectors: ['Hardika Roy', 'Ananya Bharadwaj'],
+            additionalDirectors: ['Ananya Bharadwaj', 'Hardika Roy'],
             email: 'orderoftheazuredragon27.smun@gmail.com',
             bgGuide: '/background_guides/csc-bg.pdf',
             procGuide: '/procedural_guides/csc-proc.pdf',
@@ -223,7 +223,7 @@ const CommitteeDetail = () => {
                 { name: 'Arnav Gupta' },
                 { name: 'Kartik Mishra' }
             ],
-            additionalDirectors: ['Anirudh Nair', 'Aadya Malhotra'],
+            additionalDirectors: ['Adya Malhotra', 'Anirudh Nair'],
             email: 'aac27.smun@gmail.com',
             bgGuide: '/background_guides/senate-bg.pdf',
             procGuide: '/procedural_guides/final-proc.pdf',
@@ -303,14 +303,14 @@ const CommitteeDetail = () => {
         'unca-photography': {
             name: 'United Nations Correspondents Association - Photography',
             shortName: 'UNCA-P',
-            logo: '/committees/Logos/unca-photography-2027.jpeg',
+            logo: '/committees/Logos/unca-photography-2027.png',
             logoStyle: 'cover',
             directors: [
                 { name: 'Sara Afzal' },
                 { name: 'Tabitha Thomte' },
                 { name: 'Aditi Rajyalakshmi' }
             ],
-            additionalDirectors: ['Nitya Sarkar', 'Isabelle Paiva', 'Aradhita Mittal'],
+            additionalDirectors: ['Aradhita Mittal', 'Isabelle Paiva', 'Nitya Sarkar'],
             email: 'uncap27.smun@gmail.com',
             bgGuide: '/background_guides/unca-photography-bg.pdf',
             procGuide: '/procedural_guides/unca-photography-proc.pdf',
@@ -337,7 +337,7 @@ const CommitteeDetail = () => {
             directors: [
                 { name: 'Yehom Konwar Gogoi' }
             ],
-            additionalDirectors: ['Amara Sangma', 'Vivasvaan Sharma', 'Abhigyan Lakhar'],
+            additionalDirectors: ['Abhigyan Lakhar', 'Amara Sangma', 'Vivasvaan Sharma'],
             email: 'uncac27.smun@gmail.com',
             bgGuide: '/background_guides/unca-cartoonists-bg.pdf',
             procGuide: '/procedural_guides/unca-cartoonists-proc.pdf',
@@ -395,7 +395,7 @@ const CommitteeDetail = () => {
                         <span className="back-arrow">←</span> Back to Committees
                     </Link>
                     {committee.logo && (
-                        <div className={`committee-detail-hero__logo-wrapper ${committee.logoStyle ? `committee-detail-hero__logo-wrapper--${committee.logoStyle}` : ''}`}>
+                        <div className={`committee-detail-hero__logo-wrapper ${committee.logoStyle ? `committee-detail-hero__logo-wrapper--${committee.logoStyle}` : ''}${committeeId === 'indian-committee' ? ' committee-detail-hero__logo-wrapper--glitch' : ''}`}>
                             <img
                                 src={committee.logo}
                                 alt={`${committee.shortName} Logo`}

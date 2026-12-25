@@ -25,3 +25,6 @@ linear-divisor/
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
+.env*

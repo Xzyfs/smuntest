@@ -15,7 +15,7 @@ const CommitteeResources = () => {
         },
         'humanitarian-committee': {
             name: 'Intergovernmental Committee on Refugees (ICR)',
-            logo: '/committees/Logos/icr-humanitarian-2027.jpg',
+            logo: '/committees/Logos/icr-humanitarian-2027.png',
             logoStyle: 'cover',
             bgGuide: '/background_guides/humanitarian-bg.pdf',
             procGuide: '/procedural_guides/humanitarian-proc.pdf',
@@ -71,7 +71,7 @@ const CommitteeResources = () => {
         },
         'unca-photography': {
             name: 'United Nations Correspondents Association - Photography',
-            logo: '/committees/Logos/unca-photography-2027.jpeg',
+            logo: '/committees/Logos/unca-photography-2027.png',
             logoStyle: 'cover',
             bgGuide: '/background_guides/unca-photography-bg.pdf',
             procGuide: '/procedural_guides/unca-photography-proc.pdf',
