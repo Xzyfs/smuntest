@@ -65,21 +65,13 @@
 .committee-card__logo {
     width: 172px;
     height: 172px;
-    border-radius: 50%;
-    background-color: transparent;
-    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid rgba(224, 116, 40, 0.4);
-    box-shadow: 0 0 16px rgba(224, 116, 40, 0.15);
-    transition: border-color var(--transition-elegant), box-shadow var(--transition-elegant),
-        transform var(--transition-elegant);
+    transition: transform var(--transition-elegant);
 }
 
 .committee-card:hover .committee-card__logo {
-    border-color: var(--color-orange);
-    box-shadow: 0 0 26px rgba(224, 116, 40, 0.35);
     transform: scale(1.04);
 }
 
@@ -87,7 +79,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 22px;
+    padding: 10px;
 }
 
 .committee-card__logo--scaled img {
@@ -178,7 +170,7 @@
     }
 
     .committee-card__logo img {
-        padding: 16px;
+        padding: 8px;
     }
 
     .committee-card__logo--scaled img {

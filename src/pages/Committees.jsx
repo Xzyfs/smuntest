@@ -20,7 +20,6 @@ const Committees = () => {
             name: 'UN Futuristic Security Council',
             subtitle: 'UN Security Council',
             logo: '/committees/Logos/unsc-2027.png',
-            logoStyle: 'scaled',
         },
         {
             id: 'indian-committee',

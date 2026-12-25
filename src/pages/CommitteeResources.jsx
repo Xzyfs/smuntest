@@ -9,21 +9,18 @@ const CommitteeResources = () => {
         'general-assembly': {
             name: 'DISEC-ECOFIN Joint Committee',
             logo: '/committees/Logos/disec-ecofin-2027.png',
-            logoStyle: 'cover',
             bgGuide: '/background_guides/disec-bg.pdf',
             procGuide: '/procedural_guides/disec-proc.pdf',
         },
         'humanitarian-committee': {
             name: 'Intergovernmental Committee on Refugees (ICR)',
             logo: '/committees/Logos/icr-humanitarian-2027.png',
-            logoStyle: 'cover',
             bgGuide: '/background_guides/humanitarian-bg.pdf',
             procGuide: '/procedural_guides/humanitarian-proc.pdf',
         },
         'un-security-council': {
             name: 'United Nations Security Council (Futuristic)',
             logo: '/committees/Logos/unsc-2027.png',
-            logoStyle: 'scaled',
             bgGuide: '/background_guides/unsc-bg.pdf',
             procGuide: '/procedural_guides/unsc-proc.pdf',
         },
@@ -43,14 +40,12 @@ const CommitteeResources = () => {
         'semi-crisis-committee': {
             name: 'The Order of the Azure Dragon',
             logo: '/committees/Logos/azure-dragon-2027.png',
-            logoStyle: 'scaled',
             bgGuide: '/background_guides/csc-bg.pdf',
             procGuide: '/procedural_guides/csc-proc.pdf',
         },
         'specialised-committee': {
             name: 'Artemisia Atomic Cabinet',
             logo: '/committees/Logos/artemisia-atomic-cabinet-2027.png',
-            logoStyle: 'scaled',
             bgGuide: '/background_guides/senate-bg.pdf',
             procGuide: '/procedural_guides/final-proc.pdf',
         },
@@ -64,21 +59,18 @@ const CommitteeResources = () => {
         'unca-journalism': {
             name: 'Foreign Press Association in Berlin (VAP)',
             logo: '/committees/Logos/unca-journalism-vap-2027.png',
-            logoStyle: 'cover',
             bgGuide: '/background_guides/unca-journalism-bg.pdf',
             procGuide: '/procedural_guides/unca-journalism-proc.pdf',
         },
         'unca-photography': {
             name: 'United Nations Correspondents Association - Photography',
             logo: '/committees/Logos/unca-photography-2027.png',
-            logoStyle: 'cover',
             bgGuide: '/background_guides/unca-photography-bg.pdf',
             procGuide: '/procedural_guides/unca-photography-proc.pdf',
         },
         'unca-cartoonists': {
             name: 'Investigative Press Bureau on Covert Human Experimentation',
             logo: '/committees/Logos/unca-cartoonists-ipb-2027.png',
-            logoStyle: 'cover',
             bgGuide: '/background_guides/unca-cartoonists-bg.pdf',
             procGuide: '/procedural_guides/unca-cartoonists-proc.pdf',
         },

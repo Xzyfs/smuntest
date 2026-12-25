@@ -32,7 +32,6 @@ const CommitteeDetail = () => {
             name: 'DISEC-ECOFIN Joint Committee',
             shortName: 'DISEC-ECOFIN',
             logo: '/committees/Logos/disec-ecofin-2027.png',
-            logoStyle: 'cover',
             directors: [
                 { name: 'Varenya Shekhar' },
                 { name: 'Kiaan Uppal' },
@@ -66,7 +65,6 @@ const CommitteeDetail = () => {
             name: 'Intergovernmental Committee on Refugees (ICR)',
             shortName: 'ICR',
             logo: '/committees/Logos/icr-humanitarian-2027.png',
-            logoStyle: 'cover',
             directors: [
                 { name: 'Divispruk Kapoor' },
                 { name: 'Aryav Sachan' },
@@ -95,7 +93,6 @@ const CommitteeDetail = () => {
             name: 'United Nations Security Council (Futuristic)',
             shortName: 'UNSC',
             logo: '/committees/Logos/unsc-2027.png',
-            logoStyle: 'scaled',
             directors: [
                 { name: 'Kanav Rakheja' },
                 { name: 'Ishaan Kapoor' }
@@ -121,7 +118,6 @@ const CommitteeDetail = () => {
             name: "The President's Special Session of the Lok Sabha",
             shortName: 'Lok Sabha',
             logo: '/committees/Logos/lok-sabha-2027.png',
-            logoStyle: 'plain',
             directors: [
                 { name: 'Adidev Singh' },
                 { name: 'Auraj Razdan' },
@@ -143,7 +139,7 @@ const CommitteeDetail = () => {
                 `The President has called upon you. You, the parliamentarians, guardians of The Indian Union, must answer this call. For your motherland, for the citizens and millions of families living in fear, you must provide hope. The hope that our nation will stand once again. Be well delegates, we shall see you in The President's Special Session of the Lok Sabha.`,
                 `Fight. Argue. Protect.`,
                 `The clock is ticking, parliamentarians.`,
-                `Until April, वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।`
+                `Until April!`
             ]
         },
         'crisis-committee': {
@@ -192,7 +188,6 @@ const CommitteeDetail = () => {
             name: 'The Order of the Azure Dragon',
             shortName: 'The Order of the Azure Dragon',
             logo: '/committees/Logos/azure-dragon-2027.png',
-            logoStyle: 'scaled',
             directors: [
                 { name: 'Madhav Gopal Kamath' },
                 { name: 'Aashi Chaure' }
@@ -217,7 +212,6 @@ const CommitteeDetail = () => {
             name: 'Artemisia Atomic Cabinet',
             shortName: 'Artemisia Atomic Cabinet',
             logo: '/committees/Logos/artemisia-atomic-cabinet-2027.png',
-            logoStyle: 'scaled',
             directors: [
                 { name: 'Aarav Mishra' },
                 { name: 'Arnav Gupta' },
@@ -268,7 +262,6 @@ const CommitteeDetail = () => {
             name: 'Foreign Press Association in Berlin (VAP)',
             shortName: 'VAP',
             logo: '/committees/Logos/unca-journalism-vap-2027.png',
-            logoStyle: 'cover',
             directors: [
                 { name: 'Sharadha K.V.' },
                 { name: 'Aaliya Kapil' },
@@ -304,7 +297,6 @@ const CommitteeDetail = () => {
             name: 'United Nations Correspondents Association - Photography',
             shortName: 'UNCA-P',
             logo: '/committees/Logos/unca-photography-2027.png',
-            logoStyle: 'cover',
             directors: [
                 { name: 'Sara Afzal' },
                 { name: 'Tabitha Thomte' },
@@ -333,7 +325,6 @@ const CommitteeDetail = () => {
             name: 'Investigative Press Bureau on Covert Human Experimentation',
             shortName: 'UNCA-C',
             logo: '/committees/Logos/unca-cartoonists-ipb-2027.png',
-            logoStyle: 'cover',
             directors: [
                 { name: 'Yehom Konwar Gogoi' }
             ],
@@ -395,7 +386,7 @@ const CommitteeDetail = () => {
                         <span className="back-arrow">←</span> Back to Committees
                     </Link>
                     {committee.logo && (
-                        <div className={`committee-detail-hero__logo-wrapper ${committee.logoStyle ? `committee-detail-hero__logo-wrapper--${committee.logoStyle}` : ''}${committeeId === 'indian-committee' ? ' committee-detail-hero__logo-wrapper--glitch' : ''}`}>
+                        <div className={`committee-detail-hero__logo-wrapper ${committee.logoStyle ? `committee-detail-hero__logo-wrapper--${committee.logoStyle}` : ''}`}>
                             <img
                                 src={committee.logo}
                                 alt={`${committee.shortName} Logo`}
@@ -455,7 +446,7 @@ const CommitteeDetail = () => {
                 <div className="container">
 
                     {committee.agenda && (
-                        <div className="committee-agenda">
+                        <div className={`committee-agenda${committeeId === 'indian-committee' ? ' committee-agenda--india' : ''}`}>
                             <h2 className="committee-agenda__title">Agenda</h2>
                             <div className="committee-agenda__content">
                                 {Array.isArray(committee.agenda) ? (
