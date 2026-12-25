@@ -118,6 +118,7 @@ const CommitteeDetail = () => {
             name: "The President's Special Session of the Lok Sabha",
             shortName: 'Lok Sabha',
             logo: '/committees/Logos/lok-sabha-2027.png',
+            logoFlicker: '/committees/Logos/lok-sabha-red-2027.png',
             directors: [
                 { name: 'Adidev Singh' },
                 { name: 'Auraj Razdan' },
@@ -392,6 +393,14 @@ const CommitteeDetail = () => {
                                 alt={`${committee.shortName} Logo`}
                                 className="committee-detail-hero__logo-img"
                             />
+                            {committee.logoFlicker && (
+                                <img
+                                    src={committee.logoFlicker}
+                                    alt=""
+                                    aria-hidden="true"
+                                    className="committee-detail-hero__logo-img committee-detail-hero__logo-img--flicker"
+                                />
+                            )}
                         </div>
                     )}
                     <h1 className="committee-detail-hero__title">{committee.name}</h1>
