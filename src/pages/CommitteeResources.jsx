@@ -29,8 +29,7 @@ const CommitteeResources = () => {
         },
         'indian-committee': {
             name: "The President's Special Session of the Lok Sabha",
-            logo: '/committees/Logos/lok-sabha-2027.jpg',
-            logoStyle: 'cover',
+            logo: '/committees/Logos/lok-sabha-2027.png',
             bgGuide: '/background_guides/lok-sabha-bg.pdf',
             procGuide: '/procedural_guides/lok-sabha-proc.pdf',
         },

@@ -120,8 +120,8 @@ const CommitteeDetail = () => {
         'indian-committee': {
             name: "The President's Special Session of the Lok Sabha",
             shortName: 'Lok Sabha',
-            logo: '/committees/Logos/lok-sabha-2027.jpg',
-            logoStyle: 'cover',
+            logo: '/committees/Logos/lok-sabha-2027.png',
+            logoStyle: 'plain',
             directors: [
                 { name: 'Adidev Singh' },
                 { name: 'Auraj Razdan' },

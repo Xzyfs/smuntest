@@ -51,8 +51,7 @@ const Resources = () => {
             id: 'indian-committee',
             name: 'Special Session of the Lok Sabha',
             subtitle: 'Indian Committee',
-            logo: '/committees/Logos/lok-sabha-2027.jpg',
-            logoStyle: 'cover',
+            logo: '/committees/Logos/lok-sabha-2027.png',
         },
         {
             id: 'specialised-committee',

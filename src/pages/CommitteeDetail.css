@@ -37,6 +37,10 @@
     background-color: transparent;
 }
 
+.committee-detail-hero__logo-wrapper--plain {
+    background-color: transparent;
+}
+
 .committee-detail-hero__logo-wrapper--cover .committee-detail-hero__logo-img {
     object-fit: cover;
     object-position: center center;
