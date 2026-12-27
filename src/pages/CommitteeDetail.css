@@ -509,12 +509,19 @@
     50%, 100% { opacity: 1; }
 }
 
-.committee-detail--india {
+.committee-detail--india::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
     background: linear-gradient(180deg, #330610 0%, #170309 60%, #0e0206 100%);
+    opacity: 0;
+    animation: logo-red-flicker 4.5s steps(1, end) infinite;
 }
 
 .committee-detail--india .committee-detail-hero {
-    background: linear-gradient(180deg, #40101c 0%, #1c0409 100%);
+    background: transparent;
 }
 
 .committee-detail--india .committee-detail-hero::after {
@@ -715,6 +722,7 @@
 @media (prefers-reduced-motion: reduce) {
     .lok-siren-bar__lamp--red,
     .lok-siren-bar__lamp--blue,
+    .committee-detail--india::before,
     .committee-detail--india .committee-detail-hero__title,
     .committee-detail--india .committee-agenda--india,
     .committee-detail--india .committee-agenda--india .committee-agenda__title,

@@ -1,31 +1,10 @@
 import { useParams, Link } from 'react-router-dom';
+import { getSecretariatPhotoPath } from '../data/secretariatPhotos';
 import './CommitteeDetail.css';
 import './Resources.css';
 
 const CommitteeDetail = () => {
     const { committeeId } = useParams();
-
-    const getPhotoPath = (name) => {
-        const firstName = name.split(' ')[0].toLowerCase();
-
-        if (name === 'Vedant Prakash') return '/photos/vedant prakash.JPG';
-        if (name === 'Vedant Beriwal') return '/photos/vedant beriwal.JPG';
-
-        return `/photos/${firstName}.JPG`;
-    };
-
-    const availablePhotos = [
-        'aaditri', 'aanya', 'aishani', 'avika', 'deeksha',
-        'hrishik', 'jayanti', 'krish', 'manasvi', 'prisha', 'shiven', 'sreeparna',
-        'tanvi', 'tejas', 'vedant beriwal', 'vedant prakash', 'vivan', 'raghav', 'samaira', 'uma', 'prashali', 'jai', 'sharanya', 'arunika', 'shreya', 'pratik', 'kunal', 'shaurya'
-    ];
-
-    const hasPhoto = (name) => {
-        const firstName = name.split(' ')[0].toLowerCase();
-        if (name === 'Vedant Prakash') return availablePhotos.includes('vedant prakash');
-        if (name === 'Vedant Beriwal') return availablePhotos.includes('vedant beriwal');
-        return availablePhotos.includes(firstName);
-    };
 
     const committees = {
         'general-assembly': {
@@ -427,8 +406,8 @@ const CommitteeDetail = () => {
                         {committee.directors.map((director, index) => (
                             <div key={index} className="director-card">
                                 <div className="director-card__photo">
-                                    {hasPhoto(director.name) ? (
-                                        <img src={getPhotoPath(director.name)} alt={director.name} />
+                                    {getSecretariatPhotoPath(director.name) ? (
+                                        <img src={getSecretariatPhotoPath(director.name)} alt={director.name} />
                                     ) : (
                                         <div className="director-card__placeholder">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
