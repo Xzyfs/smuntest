@@ -423,6 +423,22 @@ const CommitteeDetail = () => {
                                 <path vectorEffect="non-scaling-stroke" d="M53 100 L52.4 98.7 L53.3 97.4 L52.5 96" />
                                 <path vectorEffect="non-scaling-stroke" d="M0 48 L1.3 48.6 L2.6 47.7 L4 48.5" />
                                 <path vectorEffect="non-scaling-stroke" d="M100 52 L98.7 51.4 L97.4 52.3 L96 51.5" />
+                                <path vectorEffect="non-scaling-stroke" d="M12 0 L11.5 1.3 L12.3 2.5 L11.6 3.6" />
+                                <path vectorEffect="non-scaling-stroke" d="M25 0 L25.5 1.2 L24.6 2.4 L25.4 3.6" />
+                                <path vectorEffect="non-scaling-stroke" d="M63 0 L62.5 1.4 L63.4 2.6 L62.7 3.8" />
+                                <path vectorEffect="non-scaling-stroke" d="M78 0 L78.6 1.1 L77.8 2.3 L78.5 3.4" />
+                                <path vectorEffect="non-scaling-stroke" d="M36 100 L36.5 98.8 L35.7 97.6 L36.4 96.4" />
+                                <path vectorEffect="non-scaling-stroke" d="M22 100 L21.5 98.8 L22.4 97.6 L21.7 96.4" />
+                                <path vectorEffect="non-scaling-stroke" d="M60 100 L60.5 98.7 L59.6 97.5 L60.3 96.3" />
+                                <path vectorEffect="non-scaling-stroke" d="M80 100 L79.5 98.9 L80.4 97.8 L79.7 96.5" />
+                                <path vectorEffect="non-scaling-stroke" d="M0 35 L1.2 34.5 L2.4 35.3 L3.5 34.6" />
+                                <path vectorEffect="non-scaling-stroke" d="M0 22 L1.2 22.6 L2.4 21.7 L3.6 22.5" />
+                                <path vectorEffect="non-scaling-stroke" d="M0 63 L1.3 62.5 L2.5 63.3 L3.7 62.6" />
+                                <path vectorEffect="non-scaling-stroke" d="M0 78 L1.1 78.6 L2.3 77.8 L3.4 78.5" />
+                                <path vectorEffect="non-scaling-stroke" d="M100 38 L98.8 38.6 L97.6 37.7 L96.4 38.5" />
+                                <path vectorEffect="non-scaling-stroke" d="M100 25 L98.8 25.5 L97.6 24.6 L96.4 25.4" />
+                                <path vectorEffect="non-scaling-stroke" d="M100 62 L98.7 62.6 L97.5 61.7 L96.3 62.4" />
+                                <path vectorEffect="non-scaling-stroke" d="M100 80 L98.9 80.5 L97.8 79.6 L96.5 80.3" />
                             </g>
                         </defs>
                         <use href="#lok-crack-paths" className="lok-cracks__shadow" />

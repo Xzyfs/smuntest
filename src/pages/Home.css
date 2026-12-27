@@ -419,6 +419,11 @@
     object-fit: cover;
 }
 
+.sg-letter__photo--tall img {
+    aspect-ratio: 3 / 4;
+    object-position: center;
+}
+
 .sg-letter__body .sg-letter__quote {
     font-style: italic;
     font-size: var(--text-lg);

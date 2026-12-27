@@ -176,7 +176,7 @@ const Home = () => {
                             </div>
                         </div>
 
-                        <div className="sg-letter__photo">
+                        <div className="sg-letter__photo sg-letter__photo--tall">
                             <img
                                 src="/secretariat/letter.jpg"
                                 alt="Auraj Razdan, Secretary-General"
