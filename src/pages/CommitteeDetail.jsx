@@ -401,20 +401,32 @@ const CommitteeDetail = () => {
             {isIndia && (
                 <div className="lok-cracks" aria-hidden="true">
                     <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-                        <g fill="none" stroke="#ff2d44" strokeWidth="1.2" strokeLinecap="round" vectorEffect="non-scaling-stroke">
-                            <path d="M0 0 L7 4 L9 10 L15 12 L17 18 L24 20" />
-                            <path d="M0 0 L4 8 L3 15" />
-                            <path d="M100 0 L93 5 L91 12 L84 15 L82 21" />
-                            <path d="M100 0 L96 9 L97 16" />
-                            <path d="M0 100 L6 95 L8 88 L15 86 L17 79" />
-                            <path d="M0 100 L5 93 L4 86" />
-                            <path d="M100 100 L94 95 L92 88 L85 86 L83 79" />
-                            <path d="M100 100 L96 92 L97 85" />
-                            <path d="M50 0 L48 4 L52 8 L49 13" />
-                            <path d="M50 100 L52 96 L48 92 L51 87" />
-                            <path d="M0 50 L4 48 L8 52 L13 49" />
-                            <path d="M100 50 L96 52 L92 48 L87 51" />
-                        </g>
+                        <defs>
+                            <g id="lok-crack-paths" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                                <path vectorEffect="non-scaling-stroke" d="M0 0 L2.6 1.2 L3.6 3.4 L6.2 4.2 L7 6.6 L9.4 7.4" />
+                                <path vectorEffect="non-scaling-stroke" d="M2.6 1.2 L2 3 L0.5 3.8" />
+                                <path vectorEffect="non-scaling-stroke" d="M3.6 3.4 L4 5.4 L2.8 6.6" />
+                                <path vectorEffect="non-scaling-stroke" d="M7 6.6 L7.6 8.4" />
+                                <path vectorEffect="non-scaling-stroke" d="M100 0 L97.4 1.2 L96.4 3.4 L93.8 4.2 L93 6.6 L90.6 7.4" />
+                                <path vectorEffect="non-scaling-stroke" d="M97.4 1.2 L98 3 L99.5 3.8" />
+                                <path vectorEffect="non-scaling-stroke" d="M96.4 3.4 L96 5.4 L97.2 6.6" />
+                                <path vectorEffect="non-scaling-stroke" d="M93 6.6 L92.4 8.4" />
+                                <path vectorEffect="non-scaling-stroke" d="M0 100 L2.6 98.8 L3.6 96.6 L6.2 95.8 L7 93.4 L9.4 92.6" />
+                                <path vectorEffect="non-scaling-stroke" d="M2.6 98.8 L2 97 L0.5 96.2" />
+                                <path vectorEffect="non-scaling-stroke" d="M3.6 96.6 L4 94.6 L2.8 93.4" />
+                                <path vectorEffect="non-scaling-stroke" d="M7 93.4 L7.6 91.6" />
+                                <path vectorEffect="non-scaling-stroke" d="M100 100 L97.4 98.8 L96.4 96.6 L93.8 95.8 L93 93.4 L90.6 92.6" />
+                                <path vectorEffect="non-scaling-stroke" d="M97.4 98.8 L98 97 L99.5 96.2" />
+                                <path vectorEffect="non-scaling-stroke" d="M96.4 96.6 L96 94.6 L97.2 93.4" />
+                                <path vectorEffect="non-scaling-stroke" d="M93 93.4 L92.4 91.6" />
+                                <path vectorEffect="non-scaling-stroke" d="M47 0 L47.6 1.3 L46.7 2.6 L47.5 4" />
+                                <path vectorEffect="non-scaling-stroke" d="M53 100 L52.4 98.7 L53.3 97.4 L52.5 96" />
+                                <path vectorEffect="non-scaling-stroke" d="M0 48 L1.3 48.6 L2.6 47.7 L4 48.5" />
+                                <path vectorEffect="non-scaling-stroke" d="M100 52 L98.7 51.4 L97.4 52.3 L96 51.5" />
+                            </g>
+                        </defs>
+                        <use href="#lok-crack-paths" className="lok-cracks__shadow" />
+                        <use href="#lok-crack-paths" className="lok-cracks__core" />
                     </svg>
                 </div>
             )}

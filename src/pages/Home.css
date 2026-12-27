@@ -386,7 +386,7 @@
 }
 
 .sg-letter__card--split {
-    max-width: 1140px;
+    max-width: 1280px;
     display: flex;
     align-items: flex-start;
     gap: var(--space-10);
@@ -406,7 +406,7 @@
 }
 
 .sg-letter__photo {
-    flex: 0 0 360px;
+    flex: 0 0 440px;
 }
 
 .sg-letter__photo img {
@@ -466,7 +466,7 @@
     .sg-letter__photo {
         flex: 0 0 auto;
         width: 100%;
-        max-width: 360px;
+        max-width: 440px;
         margin: 0 auto;
     }
 }
