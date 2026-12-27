@@ -432,6 +432,26 @@
     background: linear-gradient(180deg, #330610 0%, #170309 60%, #0e0206 100%);
 }
 
+.lok-cracks {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.09s linear;
+}
+
+.lok-cracks svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 6px rgba(210, 31, 52, 0.75));
+}
+
+.committee-detail--india.is-flicker .lok-cracks {
+    opacity: 1;
+}
+
 .committee-detail--india.is-flicker .committee-detail-hero {
     background: linear-gradient(180deg, #40101c 0%, #1c0409 100%);
 }

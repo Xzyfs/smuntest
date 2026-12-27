@@ -1,4 +1,7 @@
 export const secretariatPhotos = {
+    'Auraj Razdan': 'aurajsecgen.jpg',
+    'Adidev Singh': 'AdidevSingh.jpg',
+    'Aryav Sachan': 'AryavSachan.JPG',
     'Kanav Rakheja': 'KanavRakheja.JPG',
     'Kartik Mishra': 'KartikMishra.JPG',
     'Eira Jha': 'EiraJha.JPG',

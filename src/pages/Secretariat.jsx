@@ -21,46 +21,46 @@ const Secretariat = () => {
         { role: "Charge d'Affaires", name: 'Karthik Shankar', row: 6 },
         { role: 'Editor-in-Chief', name: 'Sharadha K.V.', row: 7 },
 
-        { role: 'Indian Committee', name: 'Adidev Singh', row: 8 },
-        { role: 'Indian Committee', name: 'Auraj Razdan', row: 8 },
-        { role: 'Indian Committee', name: 'Ruhaan Raj Gaggar', row: 8 },
+        { role: 'General Assembly', name: 'Varenya Shekhar', row: 8 },
+        { role: 'General Assembly', name: 'Kiaan Uppal', row: 8 },
+        { role: 'General Assembly', name: 'Neil Navin Verma', row: 8 },
 
-        { role: 'UN Security Council', name: 'Kanav Rakheja', row: 9 },
-        { role: 'UN Security Council', name: 'Ishaan Kapoor', row: 9 },
+        { role: 'Humanitarian Committee', name: 'Divispruk Kapoor', row: 9 },
+        { role: 'Humanitarian Committee', name: 'Aryav Sachan', row: 9 },
+        { role: 'Humanitarian Committee', name: 'Avyukt Prasad', row: 9 },
 
-        { role: 'Artemisia Atomic Cabinet', name: 'Aarav Mishra', row: 10 },
-        { role: 'Artemisia Atomic Cabinet', name: 'Arnav Gupta', row: 10 },
-        { role: 'Artemisia Atomic Cabinet', name: 'Kartik Mishra', row: 10 },
+        { role: 'UN Security Council', name: 'Kanav Rakheja', row: 10 },
+        { role: 'UN Security Council', name: 'Ishaan Kapoor', row: 10 },
 
-        { role: 'Crisis Committee', name: 'Eira Jha', row: 11 },
-        { role: 'Crisis Committee', name: 'Savya Karri', row: 11 },
-        { role: 'Crisis Committee', name: 'Raaga Varunika Chaudhary', row: 11 },
-        { role: 'Crisis Committee', name: 'Aryaman Katoch', row: 11 },
+        { role: 'Indian Committee', name: 'Adidev Singh', row: 11 },
+        { role: 'Indian Committee', name: 'Auraj Razdan', row: 11 },
+        { role: 'Indian Committee', name: 'Ruhaan Raj Gaggar', row: 11 },
 
-        { role: 'Semi-Crisis Committee', name: 'Madhav Gopal Kamath', row: 12 },
-        { role: 'Semi-Crisis Committee', name: 'Aashi Chaure', row: 12 },
+        { role: 'Artemisia Atomic Cabinet', name: 'Aarav Mishra', row: 12 },
+        { role: 'Artemisia Atomic Cabinet', name: 'Arnav Gupta', row: 12 },
+        { role: 'Artemisia Atomic Cabinet', name: 'Kartik Mishra', row: 12 },
 
-        { role: 'Justice Committee', name: 'Jaivir Dhingra', row: 13 },
-        { role: 'Justice Committee', name: 'Vinaayak Banerjee', row: 13 },
-        { role: 'Justice Committee', name: 'Aarav Gupta', row: 13 },
+        { role: 'Crisis Committee', name: 'Eira Jha', row: 13 },
+        { role: 'Crisis Committee', name: 'Savya Karri', row: 13 },
+        { role: 'Crisis Committee', name: 'Raaga Varunika Chaudhary', row: 13 },
+        { role: 'Crisis Committee', name: 'Aryaman Katoch', row: 13 },
 
-        { role: 'UNCA Journalism', name: 'Sharadha K.V.', row: 14 },
-        { role: 'UNCA Journalism', name: 'Aaliya Kapil', row: 14 },
-        { role: 'UNCA Journalism', name: 'Disha Karmakar', row: 14 },
+        { role: 'Semi-Crisis Committee', name: 'Madhav Gopal Kamath', row: 14 },
+        { role: 'Semi-Crisis Committee', name: 'Aashi Chaure', row: 14 },
 
-        { role: 'UNCA Cartoonists', name: 'Yehom Konwar Gogoi', row: 15 },
+        { role: 'Justice Committee', name: 'Jaivir Dhingra', row: 15 },
+        { role: 'Justice Committee', name: 'Vinaayak Banerjee', row: 15 },
+        { role: 'Justice Committee', name: 'Aarav Gupta', row: 15 },
 
         { role: 'UNCA Photography', name: 'Sara Afzal', row: 16 },
         { role: 'UNCA Photography', name: 'Tabitha Thomte', row: 16 },
         { role: 'UNCA Photography', name: 'Aditi Rajyalakshmi', row: 16 },
 
-        { role: 'General Assembly', name: 'Varenya Shekhar', row: 17 },
-        { role: 'General Assembly', name: 'Kiaan Uppal', row: 17 },
-        { role: 'General Assembly', name: 'Neil Navin Verma', row: 17 },
+        { role: 'UNCA Journalism', name: 'Sharadha K.V.', row: 17 },
+        { role: 'UNCA Journalism', name: 'Aaliya Kapil', row: 17 },
+        { role: 'UNCA Journalism', name: 'Disha Karmakar', row: 17 },
 
-        { role: 'Humanitarian Committee', name: 'Divispruk Kapoor', row: 18 },
-        { role: 'Humanitarian Committee', name: 'Aryav Sachan', row: 18 },
-        { role: 'Humanitarian Committee', name: 'Avyukt Prasad', row: 18 },
+        { role: 'UNCA Cartoonists', name: 'Yehom Konwar Gogoi', row: 18 },
 
         { role: 'Organising Committee', name: 'Niranjana Nair', row: 19 },
         { role: 'Organising Committee', name: 'Rajvi Singh', row: 19 },
@@ -81,17 +81,17 @@ const Secretariat = () => {
     const isUpperSecretariat = (rowNum) => rowNum <= UPPER_SECRETARIAT_LAST_ROW;
 
     const committeeDividerLabels = {
-        8: "The President's Special Session of the Lok Sabha",
-        9: 'United Nations Security Council (Futuristic)',
-        10: 'Artemisia Atomic Cabinet',
-        11: 'Dawn of the Wilted',
-        12: 'The Order of the Azure Dragon',
-        13: 'The Taliban Tribunal: Terror on Trial',
-        14: 'Foreign Press Association in Berlin (VAP)',
-        15: 'Investigative Press Bureau on Covert Human Experimentation',
+        8: 'DISEC-ECOFIN Joint Committee',
+        9: 'Intergovernmental Committee on Refugees (ICR)',
+        10: 'United Nations Security Council (Futuristic)',
+        11: "The President's Special Session of the Lok Sabha",
+        12: 'Artemisia Atomic Cabinet',
+        13: 'Dawn of the Wilted',
+        14: 'The Order of the Azure Dragon',
+        15: 'The Taliban Tribunal: Terror on Trial',
         16: 'United Nations Correspondents Association - Photography',
-        17: 'DISEC-ECOFIN Joint Committee',
-        18: 'Intergovernmental Committee on Refugees (ICR)',
+        17: 'Foreign Press Association in Berlin (VAP)',
+        18: 'Investigative Press Bureau on Covert Human Experimentation',
         19: 'Organising Committee',
         20: 'Directors of Technical Operations',
     };
@@ -133,6 +133,7 @@ const Secretariat = () => {
                                     {rowMembers.map((member, index) => {
                                         const letterRoute = getLetterRoute(member.role);
                                         const isClickable = isUpperSec && letterRoute;
+                                        const photoPath = getPhotoPath(member.name);
 
                                         const CardWrapper = isClickable ? Link : 'div';
                                         const cardProps = isClickable ? { to: letterRoute } : {};
@@ -144,8 +145,8 @@ const Secretariat = () => {
                                                 {...cardProps}
                                             >
                                                 <div className="member-card__photo">
-                                                    {getPhotoPath(member.name) ? (
-                                                        <img src={getPhotoPath(member.name)} alt={member.name} />
+                                                    {photoPath ? (
+                                                        <img src={photoPath} alt={member.name} loading="lazy" decoding="async" />
                                                     ) : (
                                                         <div className="member-card__placeholder">
                                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">

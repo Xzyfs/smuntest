@@ -398,6 +398,26 @@ const CommitteeDetail = () => {
                     </pre>
                 </div>
             )}
+            {isIndia && (
+                <div className="lok-cracks" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <g fill="none" stroke="#ff2d44" strokeWidth="1.2" strokeLinecap="round" vectorEffect="non-scaling-stroke">
+                            <path d="M0 0 L7 4 L9 10 L15 12 L17 18 L24 20" />
+                            <path d="M0 0 L4 8 L3 15" />
+                            <path d="M100 0 L93 5 L91 12 L84 15 L82 21" />
+                            <path d="M100 0 L96 9 L97 16" />
+                            <path d="M0 100 L6 95 L8 88 L15 86 L17 79" />
+                            <path d="M0 100 L5 93 L4 86" />
+                            <path d="M100 100 L94 95 L92 88 L85 86 L83 79" />
+                            <path d="M100 100 L96 92 L97 85" />
+                            <path d="M50 0 L48 4 L52 8 L49 13" />
+                            <path d="M50 100 L52 96 L48 92 L51 87" />
+                            <path d="M0 50 L4 48 L8 52 L13 49" />
+                            <path d="M100 50 L96 52 L92 48 L87 51" />
+                        </g>
+                    </svg>
+                </div>
+            )}
             <section className="committee-detail-hero" style={{ position: 'relative', zIndex: 1 }}>
                 <div className="container">
                     <Link to="/committees" className="back-link">
