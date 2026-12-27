@@ -2,27 +2,43 @@ import { Link } from 'react-router-dom';
 import './Secretariat.css';
 
 const Secretariat = () => {
-    const getPhotoPath = (name) => {
-        const firstName = name.split(' ')[0].toLowerCase();
-
-        if (name === 'Vedant Prakash') return '/photos/vedant prakash.JPG';
-        if (name === 'Vedant Beriwal') return '/photos/vedant beriwal.JPG';
-
-        return `/photos/${firstName}.JPG`;
+    const secretariatPhotos = {
+        'Kanav Rakheja': 'KanavRakheja.JPG',
+        'Kartik Mishra': 'KartikMishra.JPG',
+        'Eira Jha': 'EiraJha.JPG',
+        'Aarav Mishra': 'AaravMishra.JPG',
+        'Madhav Gopal Kamath': 'MadhavKamath.JPG',
+        'Niranjana Nair': 'NiranjanaNair.JPG',
+        'Karthik Shankar': 'KarthikShankar.JPG',
+        'Sharadha K.V.': 'SharadhaKV.JPG',
+        'Ishaan Kapoor': 'IshaanKapoor.JPG',
+        'Arnav Gupta': 'ArnavGupta.jpg',
+        'Savya Karri': 'SavyaKarri.JPG',
+        'Raaga Varunika Chaudhary': 'RaagaChaudhary.JPG',
+        'Aryaman Katoch': 'AryamanKatoch.JPG',
+        'Vinaayak Banerjee': 'VinaayakBanerjee.JPG',
+        'Aarav Gupta': 'AaravGupta.jpg',
+        'Aaliya Kapil': 'AaliyaKapil.JPG',
+        'Disha Karmakar': 'DishaKarmakar.JPG',
+        'Yehom Konwar Gogoi': 'YehomGogoi.JPG',
+        'Sara Afzal': 'SaraAfzal.jpg',
+        'Tabitha Thomte': 'TabithaThomte.jpg',
+        'Aditi Rajyalakshmi': 'AditiRajyalakshmi.JPG',
+        'Varenya Shekhar': 'VarenyaShekhar.JPG',
+        'Neil Navin Verma': 'NeilVerma.jpg',
+        'Divispruk Kapoor': 'DivisprukKapoor.jpg',
+        'Avyukt Prasad': 'AvyuktPrasad.JPG',
+        'Rajvi Singh': 'RajviSingh.JPG',
+        'Khrukreihrii Atheli': 'KhrukreihriiAtheli.jpeg',
+        'Sharvani Konwar': 'SharvaniKonwar.jpg',
+        'Shruti Agnihotri': 'ShrutiAgnihotri.JPG',
+        'Udaiveer Singh': 'UdaiveerSingh.JPG',
+        'Niharika Malviya': 'NiharikaMalviya.JPG',
+        'Devangna Chauhan': 'DevangnaChauhan.JPG',
     };
 
-    const availablePhotos = [
-        'aaditri', 'aanya', 'aishani', 'avika', 'deeksha',
-        'hrishik', 'jayanti', 'krish', 'manasvi', 'prisha', 'shiven', 'sreeparna',
-        'tanvi', 'tejas', 'vedant beriwal', 'vedant prakash', 'vivan', 'raghav', 'samaira', 'uma', 'prashali', 'jai', 'sharanya', 'arunika', 'shreya', 'pratik', 'kunal', 'shaurya'
-    ];
-
-    const hasPhoto = (name) => {
-        const firstName = name.split(' ')[0].toLowerCase();
-        if (name === 'Vedant Prakash') return availablePhotos.includes('vedant prakash');
-        if (name === 'Vedant Beriwal') return availablePhotos.includes('vedant beriwal');
-        return availablePhotos.includes(firstName);
-    };
+    const getPhotoPath = (name) =>
+        secretariatPhotos[name] ? `/secretariat/${secretariatPhotos[name]}` : null;
 
     const letterRoutes = {
         'Secretary General': '/letter/sg',
@@ -165,7 +181,7 @@ const Secretariat = () => {
                                                 {...cardProps}
                                             >
                                                 <div className="member-card__photo">
-                                                    {hasPhoto(member.name) ? (
+                                                    {getPhotoPath(member.name) ? (
                                                         <img src={getPhotoPath(member.name)} alt={member.name} />
                                                     ) : (
                                                         <div className="member-card__placeholder">

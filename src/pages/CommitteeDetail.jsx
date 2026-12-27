@@ -352,9 +352,10 @@ const CommitteeDetail = () => {
     };
 
     const committee = committees[committeeId];
+    const isIndia = committeeId === 'indian-committee';
 
     return (
-        <div className="committee-detail" style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
+        <div className={`committee-detail${isIndia ? ' committee-detail--india' : ''}`} style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
             {committee.hiddenAscii && (
                 <div className="hidden-ascii-bg" style={{
                     position: 'absolute',
@@ -383,6 +384,12 @@ const CommitteeDetail = () => {
             )}
             <section className="committee-detail-hero" style={{ position: 'relative', zIndex: 1 }}>
                 <div className="container">
+                    {isIndia && (
+                        <div className="lok-siren-bar" aria-hidden="true">
+                            <span className="lok-siren-bar__lamp lok-siren-bar__lamp--red" />
+                            <span className="lok-siren-bar__lamp lok-siren-bar__lamp--blue" />
+                        </div>
+                    )}
                     <Link to="/committees" className="back-link">
                         <span className="back-arrow">←</span> Back to Committees
                     </Link>
@@ -481,7 +488,7 @@ const CommitteeDetail = () => {
                         {committee.freezeDate && (
                             <div className="committee-meta__item">
                                 <h3>Freeze Date</h3>
-                                <p>{committee.freezeDate}</p>
+                                <p className={committee.freezeDate === 'Classified' ? 'is-classified' : undefined}>{committee.freezeDate}</p>
                             </div>
                         )}
                         {committee.email && (

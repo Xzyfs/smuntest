@@ -39,7 +39,7 @@ const Home = () => {
             <section className="hero">
                 <div className="hero__background">
                     <img
-                        src="/school.jpg"
+                        src="/schoolimage.jpg"
                         alt=""
                         aria-hidden="true"
                         className="hero__background-img"
