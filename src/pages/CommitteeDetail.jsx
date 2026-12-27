@@ -1,10 +1,48 @@
 import { useParams, Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { getSecretariatPhotoPath } from '../data/secretariatPhotos';
 import './CommitteeDetail.css';
 import './Resources.css';
 
 const CommitteeDetail = () => {
     const { committeeId } = useParams();
+    const isIndia = committeeId === 'indian-committee';
+    const [flickerOn, setFlickerOn] = useState(false);
+
+    useEffect(() => {
+        if (!isIndia) return;
+        if (typeof window === 'undefined' || !window.matchMedia) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const cycle = 4500;
+        const windows = [
+            [1800, 1890],
+            [1980, 2070],
+            [2160, 2250],
+            [2340, 3240],
+            [3330, 3420],
+            [3510, 3600],
+        ];
+
+        const timers = [];
+        let cancelled = false;
+
+        const runCycle = () => {
+            if (cancelled) return;
+            windows.forEach(([start, end]) => {
+                timers.push(setTimeout(() => { if (!cancelled) setFlickerOn(true); }, start));
+                timers.push(setTimeout(() => { if (!cancelled) setFlickerOn(false); }, end));
+            });
+            timers.push(setTimeout(runCycle, cycle));
+        };
+
+        runCycle();
+
+        return () => {
+            cancelled = true;
+            timers.forEach(clearTimeout);
+        };
+    }, [isIndia]);
 
     const committees = {
         'general-assembly': {
@@ -331,10 +369,9 @@ const CommitteeDetail = () => {
     };
 
     const committee = committees[committeeId];
-    const isIndia = committeeId === 'indian-committee';
 
     return (
-        <div className={`committee-detail${isIndia ? ' committee-detail--india' : ''}`} style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
+        <div className={`committee-detail${isIndia ? ' committee-detail--india' : ''}${isIndia && flickerOn ? ' is-flicker' : ''}`} style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
             {committee.hiddenAscii && (
                 <div className="hidden-ascii-bg" style={{
                     position: 'absolute',
@@ -363,12 +400,6 @@ const CommitteeDetail = () => {
             )}
             <section className="committee-detail-hero" style={{ position: 'relative', zIndex: 1 }}>
                 <div className="container">
-                    {isIndia && (
-                        <div className="lok-siren-bar" aria-hidden="true">
-                            <span className="lok-siren-bar__lamp lok-siren-bar__lamp--red" />
-                            <span className="lok-siren-bar__lamp lok-siren-bar__lamp--blue" />
-                        </div>
-                    )}
                     <Link to="/committees" className="back-link">
                         <span className="back-arrow">←</span> Back to Committees
                     </Link>
@@ -441,7 +472,7 @@ const CommitteeDetail = () => {
                 <div className="container">
 
                     {committee.agenda && (
-                        <div className={`committee-agenda${committeeId === 'indian-committee' ? ' committee-agenda--india' : ''}`}>
+                        <div className="committee-agenda">
                             <h2 className="committee-agenda__title">Agenda</h2>
                             <div className="committee-agenda__content">
                                 {Array.isArray(committee.agenda) ? (
