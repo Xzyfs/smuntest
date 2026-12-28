@@ -16,8 +16,8 @@
 
   --font-display: 'EB Garamond', serif;
   --font-body: 'EB Garamond', serif;
-  --font-accent: 'Cinzel', serif;
-  --font-committee: 'Playfair Display', 'EB Garamond', serif;
+  --font-accent: 'EB Garamond', serif;
+  --font-committee: 'EB Garamond', serif;
   --font-hindi: 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', serif;
 
   --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);

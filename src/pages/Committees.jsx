@@ -17,14 +17,14 @@ const Committees = () => {
         },
         {
             id: 'un-security-council',
-            name: 'UN Futuristic Security Council',
-            subtitle: 'UN Security Council',
+            name: 'UN Futuristic',
+            subtitle: 'Security Council',
             logo: '/committees/Logos/unsc-2027.png',
         },
         {
             id: 'indian-committee',
-            name: 'Special Session of the Lok Sabha',
-            subtitle: 'Indian Committee',
+            name: 'Special Session',
+            subtitle: 'of the Lok Sabha',
             logo: '/committees/Logos/lok-sabha-2027.png',
         },
         {
@@ -42,8 +42,8 @@ const Committees = () => {
         },
         {
             id: 'semi-crisis-committee',
-            name: 'The Order of the Azure Dragon',
-            subtitle: 'Semi-Crisis Committee',
+            name: 'The Order of the',
+            subtitle: 'Azure Dragon',
             logo: '/committees/Logos/azure-dragon-2027.png',
         },
         {
@@ -58,14 +58,14 @@ const Committees = () => {
     const correspondents = [
         {
             id: 'unca-photography',
-            name: 'UN Correspondents Association',
+            name: "UN Correspondents' Association",
             subtitle: 'Photography',
             logo: '/committees/Logos/unca-photography-2027.png',
         },
         {
             id: 'unca-journalism',
-            name: 'Foreign Press Association, Berlin',
-            subtitle: 'Journalism',
+            name: 'Foreign Press',
+            subtitle: 'Association, Berlin',
             logo: '/committees/Logos/unca-journalism-vap-2027.png',
         },
         {

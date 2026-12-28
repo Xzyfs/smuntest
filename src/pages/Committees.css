@@ -63,8 +63,8 @@
 }
 
 .committee-card__logo {
-    width: 172px;
-    height: 172px;
+    width: 210px;
+    height: 210px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -165,8 +165,8 @@
     }
 
     .committee-card__logo {
-        width: 145px;
-        height: 145px;
+        width: 175px;
+        height: 175px;
     }
 
     .committee-card__logo img {

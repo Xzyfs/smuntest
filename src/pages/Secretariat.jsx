@@ -37,8 +37,8 @@ const Secretariat = () => {
         { role: 'Indian Committee', name: 'Ruhaan Raj Gaggar', row: 11 },
 
         { role: 'Artemisia Atomic Cabinet', name: 'Aarav Mishra', row: 12 },
-        { role: 'Artemisia Atomic Cabinet', name: 'Arnav Gupta', row: 12 },
         { role: 'Artemisia Atomic Cabinet', name: 'Kartik Mishra', row: 12 },
+        { role: 'Artemisia Atomic Cabinet', name: 'Arnav Gupta', row: 12 },
 
         { role: 'Crisis Committee', name: 'Eira Jha', row: 13 },
         { role: 'Crisis Committee', name: 'Savya Karri', row: 13 },

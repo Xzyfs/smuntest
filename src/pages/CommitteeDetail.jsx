@@ -232,8 +232,8 @@ const CommitteeDetail = () => {
             logo: '/committees/Logos/artemisia-atomic-cabinet-2027.png',
             directors: [
                 { name: 'Aarav Mishra' },
-                { name: 'Arnav Gupta' },
-                { name: 'Kartik Mishra' }
+                { name: 'Kartik Mishra' },
+                { name: 'Arnav Gupta' }
             ],
             additionalDirectors: ['Adya Malhotra', 'Anirudh Nair'],
             email: 'aac27.smun@gmail.com',
