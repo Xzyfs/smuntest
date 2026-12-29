@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import './LetterCard.css';
 
 const ENTROPY_SLUG = 'dsg';
 const RAMP_IN_MS = 1700;
 const RAMP_OUT_MS = 1300;
 const TOUCH_HOLD_MS = 6000;
-const RIPPLE_MS = 1200;
 const PARTICLE_CAP = 70;
 
 const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
@@ -13,8 +12,6 @@ const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
     const particleRef = useRef(null);
     const fragmentRef = useRef(null);
     const paperRef = useRef(null);
-    const [entropyOn, setEntropyOn] = useState(false);
-    const [ripple, setRipple] = useState(null);
 
     const isEntropy = Boolean(letter && letter.slug === ENTROPY_SLUG);
 
@@ -27,6 +24,63 @@ const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
 
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         if (reduceMotion.matches) return undefined;
+
+        const rand = (n) => {
+            const s = Math.sin(n * 12.9898) * 43758.5453;
+            return s - Math.floor(s);
+        };
+
+        const wrapWords = () => {
+            const paragraphs = card.querySelectorAll('.letter-card__body p');
+            paragraphs.forEach((paragraph) => {
+                const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+                const textNodes = [];
+                let node = walker.nextNode();
+                while (node) {
+                    const parent = node.parentElement;
+                    if (parent && !parent.closest('.letter-term') && node.nodeValue.trim()) {
+                        textNodes.push(node);
+                    }
+                    node = walker.nextNode();
+                }
+                textNodes.forEach((textNode) => {
+                    const parts = textNode.nodeValue.split(/(\s+)/);
+                    const fragment = document.createDocumentFragment();
+                    parts.forEach((part) => {
+                        if (!part) return;
+                        if (!/\S/.test(part)) {
+                            fragment.appendChild(document.createTextNode(part));
+                            return;
+                        }
+                        const span = document.createElement('span');
+                        span.className = 'letter-word';
+                        span.textContent = part;
+                        fragment.appendChild(span);
+                    });
+                    textNode.parentNode.replaceChild(fragment, textNode);
+                });
+            });
+
+            card.querySelectorAll('.letter-word').forEach((span, index) => {
+                span.style.setProperty('--wx', `${((rand(index + 1) * 2 - 1) * 13).toFixed(2)}px`);
+                span.style.setProperty('--wx2', `${((rand(index + 17) * 2 - 1) * 13).toFixed(2)}px`);
+                span.style.setProperty('--wy', `${((rand(index + 29) * 2 - 1) * 7).toFixed(2)}px`);
+                span.style.setProperty('--wy2', `${((rand(index + 43) * 2 - 1) * 7).toFixed(2)}px`);
+                span.style.setProperty('--wr', `${((rand(index + 59) * 2 - 1) * 4).toFixed(2)}deg`);
+                span.style.setProperty('--wr2', `${((rand(index + 71) * 2 - 1) * 4).toFixed(2)}deg`);
+                span.style.setProperty('--wdur', `${(2.4 + rand(index + 83) * 1.9).toFixed(2)}s`);
+                span.style.setProperty('--wi', `${index % 23}`);
+            });
+        };
+
+        const unwrapWords = () => {
+            card.querySelectorAll('.letter-word').forEach((span) => {
+                span.replaceWith(document.createTextNode(span.textContent));
+            });
+            card.querySelectorAll('.letter-card__body p').forEach((paragraph) => paragraph.normalize());
+        };
+
+        wrapWords();
 
         const canvas = particleRef.current;
         const ctx = canvas ? canvas.getContext('2d') : null;
@@ -41,11 +95,14 @@ const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
         let raf = 0;
         let lastFrame = 0;
         let applied = -1;
-        let rippleTimer = 0;
         let touchTimer = 0;
 
         const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
         const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+        const setActive = (on) => {
+            card.classList.toggle('letter-card--entropy-active', on);
+        };
 
         const measure = () => {
             const cardBox = card.getBoundingClientRect();
@@ -149,7 +206,7 @@ const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
                     particles.length = 0;
                     const size = sizeCanvas();
                     if (size) ctx.clearRect(0, 0, size.width, size.height);
-                    setEntropyOn(false);
+                    setActive(false);
                     raf = 0;
                     lastFrame = 0;
                     return;
@@ -164,6 +221,7 @@ const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
             target = to;
             duration = to > from ? RAMP_IN_MS : RAMP_OUT_MS;
             startedAt = performance.now();
+            if (to === 1) setActive(true);
             if (!raf) {
                 lastFrame = 0;
                 raf = requestAnimationFrame(frame);
@@ -172,12 +230,6 @@ const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
 
         const start = () => {
             measure();
-            setEntropyOn(true);
-            if (target !== 1) {
-                setRipple({ x: origin.x, y: origin.y, key: performance.now() });
-                window.clearTimeout(rippleTimer);
-                rippleTimer = window.setTimeout(() => setRipple(null), RIPPLE_MS);
-            }
             run(1);
         };
 
@@ -228,8 +280,10 @@ const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
             term.removeEventListener('blur', onBlur);
             window.removeEventListener('resize', onResize);
             if (raf) cancelAnimationFrame(raf);
-            window.clearTimeout(rippleTimer);
             window.clearTimeout(touchTimer);
+            setActive(false);
+            card.style.removeProperty('--entropy');
+            unwrapWords();
         };
     }, [isEntropy, letter]);
 
@@ -291,7 +345,6 @@ const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
             base,
             letter.slug === 'sg' ? 'letter-card--crop' : '',
             isEntropy ? 'letter-card--entropy' : '',
-            entropyOn ? 'letter-card--entropy-active' : '',
         ].filter(Boolean).join(' ');
 
     const entropyLayers = isEntropy ? (
@@ -309,14 +362,6 @@ const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
                     </filter>
                 </defs>
             </svg>
-            {ripple && (
-                <span
-                    key={ripple.key}
-                    className="letter-card__entropy-ripple"
-                    style={{ left: `${ripple.x}px`, top: `${ripple.y}px` }}
-                    aria-hidden="true"
-                />
-            )}
             <canvas ref={particleRef} className="letter-card__entropy-particles" aria-hidden="true" />
         </>
     ) : null;
@@ -346,4 +391,4 @@ const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
     );
 };
 
-export default LetterCard;
+export default memo(LetterCard);

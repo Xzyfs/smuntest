@@ -360,19 +360,6 @@
     animation: letterEntropyPaperShift 5.4s ease-in-out infinite;
 }
 
-.letter-card__entropy-ripple {
-    position: absolute;
-    z-index: 2;
-    width: 12px;
-    height: 12px;
-    margin: -6px 0 0 -6px;
-    border-radius: 50%;
-    pointer-events: none;
-    border: 1px solid rgba(240, 136, 56, 0.55);
-    background: radial-gradient(circle, rgba(224, 116, 40, 0.16) 0%, rgba(224, 116, 40, 0) 68%);
-    animation: letterEntropyRipple 1150ms cubic-bezier(0.16, 0.72, 0.32, 1) forwards;
-}
-
 .letter-card__entropy-particles {
     position: absolute;
     inset: 0;
@@ -383,32 +370,32 @@
 }
 
 .letter-card--entropy .letter-card__body > p {
-    --px: 5px;
-    --py: 4px;
-    --pr: 0.5deg;
-    --sk: 0.35deg;
+    --px: 9px;
+    --py: 7px;
+    --pr: 0.7deg;
+    --sk: 0.45deg;
     --dur: 2.6s;
 }
 
 .letter-card--entropy .letter-card__body > p:nth-child(2n) {
-    --px: 7px;
-    --py: 5px;
-    --pr: -0.45deg;
-    --sk: -0.35deg;
+    --px: 12px;
+    --py: 8px;
+    --pr: -0.6deg;
+    --sk: -0.45deg;
 }
 
 .letter-card--entropy .letter-card__body > p:nth-child(3n) {
-    --px: 4px;
-    --py: 6px;
-    --pr: 0.7deg;
-    --sk: 0.5deg;
+    --px: 8px;
+    --py: 10px;
+    --pr: 0.85deg;
+    --sk: 0.6deg;
 }
 
 .letter-card--entropy .letter-card__body > p:nth-child(5n) {
-    --px: 6px;
-    --py: 3px;
-    --pr: -0.6deg;
-    --sk: 0.45deg;
+    --px: 11px;
+    --py: 6px;
+    --pr: -0.75deg;
+    --sk: 0.55deg;
 }
 
 .letter-card--entropy .letter-card__body > p:nth-child(3n + 1) {
@@ -431,6 +418,13 @@
     animation-duration: var(--dur), calc(var(--dur) * 1.35);
     animation-timing-function: cubic-bezier(0.44, 0.06, 0.56, 0.94), ease-in-out;
     animation-iteration-count: infinite;
+    will-change: transform;
+}
+
+.letter-card--entropy-active .letter-word {
+    display: inline-block;
+    animation: letterEntropyWord var(--wdur, 3.2s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    animation-delay: calc(var(--wi, 0) * -0.11s);
     will-change: transform;
 }
 
@@ -464,6 +458,20 @@
 
     100% {
         transform: translate3d(calc(var(--entropy, 0) * var(--px) * -1), calc(var(--entropy, 0) * var(--py)), 0) rotate(calc(var(--entropy, 0) * var(--pr) * -1)) skewX(calc(var(--entropy, 0) * var(--sk)));
+    }
+}
+
+@keyframes letterEntropyWord {
+    0% {
+        transform: translate3d(calc(var(--entropy, 0) * var(--wx, 0px)), calc(var(--entropy, 0) * var(--wy, 0px)), 0) rotate(calc(var(--entropy, 0) * var(--wr, 0deg)));
+    }
+
+    50% {
+        transform: translate3d(calc(var(--entropy, 0) * var(--wx2, 0px)), calc(var(--entropy, 0) * var(--wy2, 0px)), 0) rotate(calc(var(--entropy, 0) * var(--wr2, 0deg)));
+    }
+
+    100% {
+        transform: translate3d(calc(var(--entropy, 0) * var(--wx, 0px)), calc(var(--entropy, 0) * var(--wy, 0px)), 0) rotate(calc(var(--entropy, 0) * var(--wr, 0deg)));
     }
 }
 
@@ -540,22 +548,6 @@
     }
 }
 
-@keyframes letterEntropyRipple {
-    0% {
-        transform: scale(1);
-        opacity: 0.9;
-    }
-
-    65% {
-        opacity: 0.26;
-    }
-
-    100% {
-        transform: scale(110);
-        opacity: 0;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .letter-sound__bar {
         animation: none;
@@ -567,11 +559,11 @@
     }
 
     .letter-card--entropy-active .letter-card__body > p,
+    .letter-card--entropy-active .letter-word,
     .letter-card--entropy-active .letter-card__photo,
     .letter-card--entropy-active .letter-card__author,
     .letter-card--entropy-active .letter-brush,
-    .letter-card--entropy-active .letter-card__entropy-bg,
-    .letter-card__entropy-ripple {
+    .letter-card--entropy-active .letter-card__entropy-bg {
         animation: none;
     }
 

@@ -134,7 +134,7 @@ export const letters = {
             },
             {
                 author: 'Aarav Mishra',
-                photo: '/secretariat/AaravMishra.JPG',
+                photo: '/secretariat/letters/dg-conferences-2.jpg',
                 photoAlt: 'Aarav Mishra, Director General of Conferences',
                 designationFull: 'Director General of Conferences · Sanskriti Model United Nations 2027',
             },
@@ -155,7 +155,7 @@ export const letters = {
             },
             {
                 author: 'Aashi Chaure',
-                photo: '/secretariat/Aashi.jpg',
+                photo: '/secretariat/letters/dg-committees-2.jpg',
                 photoAlt: 'Aashi Chaure, Director General of Committees',
                 designationFull: 'Director General of Committees · Sanskriti Model United Nations 2027',
             },
@@ -176,7 +176,7 @@ export const letters = {
             },
             {
                 author: 'Kartik Mishra',
-                photo: '/secretariat/KartikMishra.JPG',
+                photo: '/secretariat/letters/dg-outreach-2.jpg',
                 photoAlt: 'Kartik Mishra, Director General of Outreach',
                 designationFull: 'Director General of Outreach · Sanskriti Model United Nations 2027',
             },
@@ -197,7 +197,7 @@ export const letters = {
             },
             {
                 author: 'Karthik Shankar',
-                photo: '/secretariat/KarthikShankar.JPG',
+                photo: '/secretariat/letters/charge-daffaires-2.jpg',
                 photoAlt: "Karthik Shankar, Chargé d'Affaires",
                 designationFull: "Chargé d'Affaires · Sanskriti Model United Nations 2027",
             },
