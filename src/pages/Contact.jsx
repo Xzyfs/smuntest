@@ -11,7 +11,7 @@ const Contact = () => {
     ];
 
     const munCoordinators = [
-        { name: 'Ms. Swati Shukla', email: 'swatishukla@sanskritischool.edu.in' },
+        { name: 'Ms. Swati Shukla', email: 'swatishukla@sanskritischool.edu.in' , phone: '+91 99990 72798' },
         { name: 'Ms. Yogita Guleria', email: 'yogitaguleria@sanskritischool.edu.in', phone: '+91 98104 96551' },
     ];
 
