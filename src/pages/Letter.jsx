@@ -1,24 +1,10 @@
 import { useParams, Link } from 'react-router-dom';
+import LetterCard from '../components/LetterCard';
+import { letters } from '../data/letters';
 import './Letter.css';
 
 const Letter = () => {
     const { role } = useParams();
-
-    const placeholder = () => ['To be added'];
-
-    const letters = {
-        'sg': {
-            title: 'Secretary General',
-            author: 'Auraj Razdan',
-            content: placeholder(),
-        },
-        'dsg': {
-            title: 'Deputy Secretary General',
-            author: 'Kanav Rakheja',
-            content: placeholder(),
-        },
-    };
-
     const letter = letters[role];
 
     if (!letter) {
@@ -46,8 +32,6 @@ const Letter = () => {
         );
     }
 
-    const hasMultipleLetters = letter.multipleLetters && letter.multipleLetters.length > 0;
-
     return (
         <div className="letter">
             <section className="letter-hero">
@@ -55,35 +39,18 @@ const Letter = () => {
                     <Link to="/secretariat" className="back-link">
                         <span className="back-arrow">←</span> Back to Secretariat
                     </Link>
-                    <h1 className="letter-hero__title">Letter from the {letter.title}</h1>
+                    <h1 className="letter-hero__title">{letter.heading}</h1>
                     <p className="letter-hero__subtitle">SMUN 2027</p>
                 </div>
             </section>
 
             <section className="letter-content">
                 <div className="container">
-                    {hasMultipleLetters ? (
-                        <div className="letter-content__multiple">
-                            {letter.multipleLetters.map((individualLetter, letterIndex) => (
-                                <div key={letterIndex} className="letter-content__box">
-                                    <h2 className="letter-content__author-name">{individualLetter.author}</h2>
-                                    {individualLetter.content.map((paragraph, index) => (
-                                        <p key={index} className="letter-content__text">
-                                            {paragraph}
-                                        </p>
-                                    ))}
-                                </div>
-                            ))}
-                        </div>
-                    ) : (
-                        <div className="letter-content__box">
-                            {letter.content.map((paragraph, index) => (
-                                <p key={index} className={`letter-content__text ${paragraph === '' ? 'letter-content__spacer' : ''}`}>
-                                    {paragraph}
-                                </p>
-                            ))}
-                        </div>
-                    )}
+                    <LetterCard
+                        letter={letter}
+                        layout={letter.slug === 'sg' ? 'wrap' : 'split'}
+                        photoSide={letter.slug === 'dsg' ? 'left' : 'right'}
+                    />
                 </div>
             </section>
         </div>

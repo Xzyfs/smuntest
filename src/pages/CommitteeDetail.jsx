@@ -115,7 +115,7 @@ const CommitteeDetail = () => {
                 { name: 'Ishaan Kapoor' }
             ],
             additionalDirectors: ['Agastya Krishna Kumar', 'Ayaan Bharadwaj'],
-            email: 'unsc2026.smun@gmail.com',
+            email: 'unsc27.smun@gmail.com',
             bgGuide: '/background_guides/unsc-bg.pdf',
             procGuide: '/procedural_guides/unsc-proc.pdf',
             agenda: 'The Question of Malacca',
@@ -176,7 +176,7 @@ const CommitteeDetail = () => {
             bgGuide: '/background_guides/crisis-bg.pdf',
             procGuide: '/procedural_guides/crisis-proc.pdf',
             agenda: 'The War of the Roses',
-            freezeDate: '13th March, 1461',
+            freezeDate: '11th March, 1461',
             writeup: [
                 `"It is not the thorns that kill you, but the hand that offers the stem."`,
                 `Background:`,

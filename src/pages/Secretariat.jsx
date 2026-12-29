@@ -1,24 +1,61 @@
 import { Link } from 'react-router-dom';
+import { useState, useRef, useEffect } from 'react';
 import { getSecretariatPhotoPath as getPhotoPath } from '../data/secretariatPhotos';
 import './Secretariat.css';
 
 const Secretariat = () => {
+    const [letterMenuOpen, setLetterMenuOpen] = useState(false);
+    const letterMenuRef = useRef(null);
+
+    useEffect(() => {
+        if (!letterMenuOpen) return;
+        const handlePointer = (event) => {
+            if (letterMenuRef.current && !letterMenuRef.current.contains(event.target)) {
+                setLetterMenuOpen(false);
+            }
+        };
+        const handleKey = (event) => {
+            if (event.key === 'Escape') setLetterMenuOpen(false);
+        };
+        document.addEventListener('mousedown', handlePointer);
+        document.addEventListener('keydown', handleKey);
+        return () => {
+            document.removeEventListener('mousedown', handlePointer);
+            document.removeEventListener('keydown', handleKey);
+        };
+    }, [letterMenuOpen]);
+
     const letterRoutes = {
         'Secretary General': '/letter/sg',
-        'Deputy Secretary General': '/letter/dsg',
+        'Deputy Secretary-General': '/letter/dsg',
+        'Director General of Conferences': '/letter/dg-conferences',
+        'Director General of Committees': '/letter/dg-committees',
+        'Director General of Outreach': '/letter/dg-outreach',
+        "Chargé d'Affaires": '/letter/charge-daffaires',
+        'Editor-in-Chief': '/letter/editor-in-chief',
     };
+
+    const letterOptions = [
+        { label: 'Secretary General', route: letterRoutes['Secretary General'] },
+        { label: 'Deputy Secretary-General', route: letterRoutes['Deputy Secretary-General'] },
+        { label: 'Director General of Conferences', route: letterRoutes['Director General of Conferences'] },
+        { label: 'Director General of Committees', route: letterRoutes['Director General of Committees'] },
+        { label: 'Director General of Outreach', route: letterRoutes['Director General of Outreach'] },
+        { label: "Chargé d'Affaires", route: letterRoutes["Chargé d'Affaires"] },
+        { label: 'Editor-in-Chief', route: letterRoutes['Editor-in-Chief'] },
+    ];
 
     const secretariat = [
         { role: 'Secretary General', name: 'Auraj Razdan', row: 1 },
-        { role: 'Deputy Secretary General', name: 'Kanav Rakheja', row: 2 },
-        { role: 'Director General - Outreach', name: 'Adidev Singh', row: 3 },
-        { role: 'Director General - Outreach', name: 'Kartik Mishra', row: 3 },
-        { role: 'Director General - Conference', name: 'Eira Jha', row: 4 },
-        { role: 'Director General - Conference', name: 'Aarav Mishra', row: 4 },
-        { role: 'Director General - Committees', name: 'Madhav Gopal Kamath', row: 5 },
-        { role: 'Director General - Committees', name: 'Aashi Chaure', row: 5 },
-        { role: "Charge d'Affaires", name: 'Niranjana Nair', row: 6 },
-        { role: "Charge d'Affaires", name: 'Karthik Shankar', row: 6 },
+        { role: 'Deputy Secretary-General', name: 'Kanav Rakheja', row: 2 },
+        { role: 'Director General of Conferences', name: 'Eira Jha', row: 3 },
+        { role: 'Director General of Conferences', name: 'Aarav Mishra', row: 3 },
+        { role: 'Director General of Committees', name: 'Madhav Gopal Kamath', row: 4 },
+        { role: 'Director General of Committees', name: 'Aashi Chaure', row: 4 },
+        { role: 'Director General of Outreach', name: 'Adidev Singh', row: 5 },
+        { role: 'Director General of Outreach', name: 'Kartik Mishra', row: 5 },
+        { role: "Chargé d'Affaires", name: 'Niranjana Nair', row: 6 },
+        { role: "Chargé d'Affaires", name: 'Karthik Shankar', row: 6 },
         { role: 'Editor-in-Chief', name: 'Sharadha K.V.', row: 7 },
 
         { role: 'General Assembly', name: 'Varenya Shekhar', row: 8 },
@@ -104,6 +141,41 @@ const Secretariat = () => {
                 <div className="container">
                     <h1 className="secretariat-hero__title">The Secretariat</h1>
                     <p className="secretariat-hero__subtitle">SMUN 2027</p>
+
+                    <div className="letter-menu" ref={letterMenuRef}>
+                        <button
+                            type="button"
+                            className={`letter-menu__trigger${letterMenuOpen ? ' letter-menu__trigger--open' : ''}`}
+                            aria-haspopup="true"
+                            aria-expanded={letterMenuOpen}
+                            aria-controls="secretariat-letter-menu"
+                            onClick={() => setLetterMenuOpen((open) => !open)}
+                        >
+                            <span className="letter-menu__trigger-text">Read the Secretariat Letters</span>
+                            <svg className="letter-menu__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                                <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </button>
+                        <div
+                            id="secretariat-letter-menu"
+                            className={`letter-menu__panel${letterMenuOpen ? ' letter-menu__panel--open' : ''}`}
+                            role="menu"
+                            aria-label="Secretariat letters"
+                        >
+                            {letterOptions.map((option) => (
+                                <Link
+                                    key={option.route}
+                                    to={option.route}
+                                    role="menuitem"
+                                    className="letter-menu__option"
+                                    tabIndex={letterMenuOpen ? 0 : -1}
+                                    onClick={() => setLetterMenuOpen(false)}
+                                >
+                                    {option.label}
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </section>
 

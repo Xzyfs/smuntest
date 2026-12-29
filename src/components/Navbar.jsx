@@ -39,7 +39,6 @@ const Navbar = () => {
     { name: 'Resources', path: '/resources' },
     { name: 'Conference Details', path: '/conference-details' },
     { name: 'Registration', path: '/registration' },
-    { name: 'Sponsors', path: '/sponsors' },
     { name: 'Contact Us', path: '/contact' },
   ];
 

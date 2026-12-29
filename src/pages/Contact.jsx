@@ -5,18 +5,10 @@ const Contact = () => {
 
     const secretariatContacts = [
         { role: 'Secretary General', name: 'Auraj Razdan', phone: '+91 73035 13377' },
-        { role: 'Deputy Secretary General', name: 'Kanav Rakheja', phone: '+91 99995 38838' },
-        { role: 'Director General - Outreach', name: 'Adidev Singh', phone: '+91 92053 21707' },
-        { role: 'Director General - Outreach', name: 'Kartik Mishra', phone: '+91 98705 68887' },
-        { role: 'Director General - Conference', name: 'Eira Jha', phone: '+91 98701 25666' },
-        { role: 'Director General - Conference', name: 'Aarav Mishra', phone: '+91 93183 28898' },
-    ];
-
-    const munCoordinators = [
-        {
-            name: 'Ms. Swati Shukla',
-            email: 'swatishukla@sanskritischool.edu.in'
-        },
+        { role: 'Deputy Secretary-General', name: 'Kanav Rakheja', phone: '+91 99995 38838' },
+        { name: 'Kartik' },
+        { name: 'Niranja' },
+        { name: 'Yogita Guleria' },
     ];
 
     return (
@@ -46,20 +38,6 @@ const Contact = () => {
                                                 {contact.phone}
                                             </a>
                                         )}
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="contact-section">
-                            <h2 className="contact-section__title">MUN Coordinators</h2>
-                            <div className="contact-cards">
-                                {munCoordinators.map((coordinator, index) => (
-                                    <div key={index} className="contact-card contact-card--coordinator">
-                                        <h3 className="contact-card__name">{coordinator.name}</h3>
-                                        <a href={`mailto:${coordinator.email}`} className="contact-card__email">
-                                            {coordinator.email}
-                                        </a>
                                     </div>
                                 ))}
                             </div>
