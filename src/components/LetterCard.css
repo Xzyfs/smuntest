@@ -1,4 +1,5 @@
 .letter-card {
+    position: relative;
     max-width: 1340px;
     margin: 0 auto;
     padding: var(--space-12) var(--space-8);
@@ -66,10 +67,32 @@
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
 }
 
-.letter-card--wrap .letter-card__photo img {
+.letter-card--wrap.letter-card--crop .letter-card__photo img {
     aspect-ratio: 1 / 1;
     object-fit: cover;
     object-position: center 30%;
+}
+
+.letter-card__eraser {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: var(--radius-md);
+    transition: opacity 220ms ease;
+    touch-action: none;
+}
+
+.letter-card--brush .letter-card__eraser {
+    pointer-events: auto;
+    opacity: 1;
+}
+
+.letter-card--brush,
+.letter-card--brush .letter-card__eraser {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'><path d='M19 2l9 9-11 11-9-9z' fill='%23f08838' stroke='%2300102e' stroke-width='1.2'/><path d='M8 21l-5 7 7-5z' fill='%23f08838' stroke='%2300102e' stroke-width='1.2'/></svg>") 3 27, crosshair;
 }
 
 .letter-card--wrap .letter-card__photo {
@@ -220,6 +243,7 @@
     color: var(--color-orange);
     font-weight: 600;
     padding: 0 1px;
+    cursor: pointer;
 }
 
 .letter-term:focus-visible {
@@ -233,7 +257,7 @@
 
 .letter-term:hover .letter-term__char,
 .letter-term:focus-visible .letter-term__char {
-    animation: letterEntropy 1100ms ease-in-out infinite;
+    animation: letterEntropy 620ms cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 .letter-term__char:nth-child(1) {
@@ -265,33 +289,69 @@
 }
 
 @keyframes letterEntropy {
-    0%, 100% {
-        transform: translate(0, 0) rotate(0deg);
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
         opacity: 1;
         filter: blur(0);
     }
 
-    15% {
-        transform: translate(-1px, -2px) rotate(-7deg);
-        opacity: 0.5;
-        filter: blur(0.4px);
+    10% {
+        transform: translate(-3px, -5px) rotate(-17deg) scale(1.18);
+        opacity: 0.25;
+        filter: blur(0.9px);
     }
 
-    35% {
-        transform: translate(2px, 1px) rotate(6deg);
+    20% {
+        transform: translate(5px, 2px) rotate(15deg) scale(0.86);
         opacity: 1;
         filter: blur(0);
     }
 
-    55% {
-        transform: translate(-2px, 1px) rotate(-4deg);
-        opacity: 0.4;
-        filter: blur(0.6px);
+    30% {
+        transform: translate(-5px, 4px) rotate(-12deg) scale(1.22);
+        opacity: 0.15;
+        filter: blur(1.4px);
     }
 
-    75% {
-        transform: translate(1px, -1.5px) rotate(5deg);
-        opacity: 0.85;
+    40% {
+        transform: translate(4px, -5px) rotate(10deg) scale(0.92);
+        opacity: 0.9;
+        filter: blur(0);
+    }
+
+    50% {
+        transform: translate(-6px, -3px) rotate(-19deg) scale(1.28);
+        opacity: 0.1;
+        filter: blur(1.6px);
+    }
+
+    60% {
+        transform: translate(6px, 5px) rotate(16deg) scale(0.82);
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    70% {
+        transform: translate(-4px, 5px) rotate(-14deg) scale(1.14);
+        opacity: 0.3;
+        filter: blur(1px);
+    }
+
+    80% {
+        transform: translate(5px, -4px) rotate(12deg) scale(0.88);
+        opacity: 0.95;
+        filter: blur(0);
+    }
+
+    90% {
+        transform: translate(-3px, 2px) rotate(-9deg) scale(1.1);
+        opacity: 0.45;
+        filter: blur(0.7px);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
         filter: blur(0);
     }
 }

@@ -6,13 +6,13 @@ const Contact = () => {
     const secretariatContacts = [
         { role: 'Secretary General', name: 'Auraj Razdan', phone: '+91 73035 13377' },
         { role: 'Deputy Secretary-General', name: 'Kanav Rakheja', phone: '+91 99995 38838' },
-        { name: 'Kartik Shankar', phone: '+91 93103 77342' },
-        { name: 'Niranjana Nair', phone: '+91 85952 97731' },
+        { role: "Chargé d'Affaires", name: 'Kartik Shankar', phone: '+91 93103 77342' },
+        { role: "Chargé d'Affaires", name: 'Niranjana Nair', phone: '+91 85952 97731' },
     ];
 
     const munCoordinators = [
         { name: 'Ms. Swati Shukla', email: 'swatishukla@sanskritischool.edu.in' },
-        { name: 'Ms. Yogita Guleria', phone: '+91 98104 96551' },
+        { name: 'Ms. Yogita Guleria', email: 'yogitaguleria@sanskritischool.edu.in', phone: '+91 98104 96551' },
     ];
 
     return (

@@ -147,7 +147,7 @@ const Home = () => {
                         </div>
                     </div>
 
-                    <LetterCard letter={letters.dsg} layout="split" photoSide="left" />
+                    <LetterCard letter={letters.dsg} layout="wrap" />
                 </div>
             </section>
         </div>

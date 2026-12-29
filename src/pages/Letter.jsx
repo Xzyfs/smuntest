@@ -46,11 +46,7 @@ const Letter = () => {
 
             <section className="letter-content">
                 <div className="container">
-                    <LetterCard
-                        letter={letter}
-                        layout={letter.slug === 'sg' ? 'wrap' : 'split'}
-                        photoSide={letter.slug === 'dsg' ? 'left' : 'right'}
-                    />
+                    <LetterCard letter={letter} layout="wrap" />
                 </div>
             </section>
         </div>

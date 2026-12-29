@@ -123,6 +123,17 @@
     visibility: visible;
 }
 
+.navbar__item--has-dropdown:hover .navbar__dropdown,
+.navbar__item--has-dropdown:focus-within .navbar__dropdown {
+    opacity: 1;
+    visibility: visible;
+}
+
+.navbar__item--has-dropdown:hover .navbar__dropdown-arrow,
+.navbar__item--has-dropdown:focus-within .navbar__dropdown-arrow {
+    transform: rotate(180deg);
+}
+
 .navbar__dropdown-inner {
     background: var(--color-navy-dark);
     backdrop-filter: blur(10px);
