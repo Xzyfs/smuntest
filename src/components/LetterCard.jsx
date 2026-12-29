@@ -1,141 +1,239 @@
 import { useEffect, useRef, useState } from 'react';
 import './LetterCard.css';
 
-const ERASE_COLOR = '#081734';
-const ERASE_RESET_MS = 12000;
-const BRUSH_RADIUS = 16;
+const ENTROPY_SLUG = 'dsg';
+const RAMP_IN_MS = 1700;
+const RAMP_OUT_MS = 1300;
+const TOUCH_HOLD_MS = 6000;
+const RIPPLE_MS = 1200;
+const PARTICLE_CAP = 70;
 
 const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
     const cardRef = useRef(null);
-    const canvasRef = useRef(null);
-    const drawingRef = useRef(false);
-    const lastPointRef = useRef(null);
-    const resetTimerRef = useRef(null);
-    const [brushMode, setBrushMode] = useState(false);
+    const particleRef = useRef(null);
+    const fragmentRef = useRef(null);
+    const paperRef = useRef(null);
+    const [entropyOn, setEntropyOn] = useState(false);
+    const [ripple, setRipple] = useState(null);
 
-    const clearCanvas = () => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        ctx.save();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.restore();
-    };
-
-    const exitBrush = () => {
-        clearTimeout(resetTimerRef.current);
-        drawingRef.current = false;
-        lastPointRef.current = null;
-        clearCanvas();
-        setBrushMode(false);
-    };
-
-    const scheduleReset = () => {
-        clearTimeout(resetTimerRef.current);
-        resetTimerRef.current = setTimeout(() => {
-            drawingRef.current = false;
-            lastPointRef.current = null;
-            clearCanvas();
-            setBrushMode(false);
-        }, ERASE_RESET_MS);
-    };
+    const isEntropy = Boolean(letter && letter.slug === ENTROPY_SLUG);
 
     useEffect(() => {
+        if (!isEntropy) return undefined;
         const card = cardRef.current;
-        if (!card) return;
-        const terms = card.querySelectorAll('.letter-term');
-        if (!terms.length) return;
+        if (!card) return undefined;
+        const term = card.querySelector('.letter-term');
+        if (!term) return undefined;
 
-        const handler = (event) => {
-            event.preventDefault();
-            setBrushMode((prev) => {
-                if (prev) {
-                    clearTimeout(resetTimerRef.current);
-                    clearCanvas();
-                    return false;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (reduceMotion.matches) return undefined;
+
+        const canvas = particleRef.current;
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        const particles = [];
+        const origin = { x: 0, y: 0 };
+
+        let progress = 0;
+        let from = 0;
+        let target = 0;
+        let startedAt = 0;
+        let duration = RAMP_IN_MS;
+        let raf = 0;
+        let lastFrame = 0;
+        let applied = -1;
+        let rippleTimer = 0;
+        let touchTimer = 0;
+
+        const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+        const measure = () => {
+            const cardBox = card.getBoundingClientRect();
+            const termBox = term.getBoundingClientRect();
+            origin.x = termBox.left - cardBox.left + termBox.width / 2;
+            origin.y = termBox.top - cardBox.top + termBox.height / 2;
+        };
+
+        const sizeCanvas = () => {
+            if (!canvas || !ctx) return null;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+            if (!width || !height) return null;
+            if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            return { width, height };
+        };
+
+        const spawn = (count) => {
+            const now = performance.now();
+            for (let i = 0; i < count; i += 1) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 16 + Math.random() * 72;
+                particles.push({
+                    x: origin.x + (Math.random() - 0.5) * 34,
+                    y: origin.y + (Math.random() - 0.5) * 22,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 16,
+                    r: 0.7 + Math.random() * 1.9,
+                    born: now,
+                    life: 2200 + Math.random() * 2600,
+                    warm: Math.random() < 0.5,
+                });
+            }
+        };
+
+        const drawParticles = (delta) => {
+            const size = sizeCanvas();
+            if (!size) return;
+            ctx.clearRect(0, 0, size.width, size.height);
+            if (progress <= 0.01) return;
+
+            const now = performance.now();
+            const kept = [];
+            ctx.save();
+            for (let i = 0; i < particles.length; i += 1) {
+                const p = particles[i];
+                const age = now - p.born;
+                if (age >= p.life) continue;
+                const t = age / p.life;
+                p.x += p.vx * (delta / 1000);
+                p.y += p.vy * (delta / 1000);
+                p.vx *= 0.995;
+                p.vy = p.vy * 0.995 + 6 * (delta / 1000);
+                ctx.globalAlpha = Math.max(0, Math.sin(Math.PI * t) * 0.55 * progress);
+                ctx.fillStyle = p.warm ? '#f08838' : '#f8f5f0';
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+                kept.push(p);
+            }
+            ctx.restore();
+            particles.length = 0;
+            for (let i = 0; i < kept.length; i += 1) particles.push(kept[i]);
+            if (particles.length < PARTICLE_CAP && progress > 0.12) {
+                spawn(Math.max(1, Math.round(progress * 3)));
+            }
+        };
+
+        const applyProgress = (value) => {
+            card.style.setProperty('--entropy', value.toFixed(4));
+            if (fragmentRef.current) fragmentRef.current.setAttribute('scale', (value * 8).toFixed(2));
+            if (paperRef.current) paperRef.current.setAttribute('scale', (value * 20).toFixed(2));
+        };
+
+        const frame = (time) => {
+            const delta = lastFrame ? Math.min(time - lastFrame, 48) : 16;
+            lastFrame = time;
+            const t = duration ? Math.min(1, (time - startedAt) / duration) : 1;
+            const eased = target > from ? easeInOut(t) : easeOut(t);
+            progress = from + (target - from) * eased;
+
+            if (Math.abs(progress - applied) > 0.002) {
+                applied = progress;
+                applyProgress(progress);
+            }
+
+            drawParticles(delta);
+
+            if (t >= 1) {
+                progress = target;
+                if (applied !== target) {
+                    applied = target;
+                    applyProgress(target);
                 }
-                return true;
-            });
+                if (target === 0) {
+                    particles.length = 0;
+                    const size = sizeCanvas();
+                    if (size) ctx.clearRect(0, 0, size.width, size.height);
+                    setEntropyOn(false);
+                    raf = 0;
+                    lastFrame = 0;
+                    return;
+                }
+            }
+
+            raf = requestAnimationFrame(frame);
         };
 
-        terms.forEach((term) => term.addEventListener('click', handler));
-        return () => terms.forEach((term) => term.removeEventListener('click', handler));
-    }, [letter]);
-
-    useEffect(() => {
-        if (!brushMode) return;
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
-        canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
-
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.strokeStyle = ERASE_COLOR;
-        ctx.fillStyle = ERASE_COLOR;
-        ctx.lineWidth = BRUSH_RADIUS * 2;
-        scheduleReset();
-    }, [brushMode]);
-
-    useEffect(() => {
-        if (!brushMode) return;
-        const onKey = (event) => {
-            if (event.key === 'Escape') exitBrush();
+        const run = (to) => {
+            from = progress;
+            target = to;
+            duration = to > from ? RAMP_IN_MS : RAMP_OUT_MS;
+            startedAt = performance.now();
+            if (!raf) {
+                lastFrame = 0;
+                raf = requestAnimationFrame(frame);
+            }
         };
-        window.addEventListener('keydown', onKey);
-        return () => window.removeEventListener('keydown', onKey);
-    }, [brushMode]);
 
-    useEffect(() => () => clearTimeout(resetTimerRef.current), []);
+        const start = () => {
+            measure();
+            setEntropyOn(true);
+            if (target !== 1) {
+                setRipple({ x: origin.x, y: origin.y, key: performance.now() });
+                window.clearTimeout(rippleTimer);
+                rippleTimer = window.setTimeout(() => setRipple(null), RIPPLE_MS);
+            }
+            run(1);
+        };
+
+        const stop = () => {
+            run(0);
+        };
+
+        const onPointerEnter = (event) => {
+            if (event.pointerType === 'touch') return;
+            start();
+        };
+
+        const onPointerLeave = (event) => {
+            if (event.pointerType === 'touch') return;
+            stop();
+        };
+
+        const onPointerDown = (event) => {
+            if (event.pointerType !== 'touch') return;
+            window.clearTimeout(touchTimer);
+            if (target === 1) {
+                stop();
+                return;
+            }
+            start();
+            touchTimer = window.setTimeout(stop, TOUCH_HOLD_MS);
+        };
+
+        const onFocus = () => start();
+        const onBlur = () => stop();
+        const onResize = () => {
+            measure();
+            sizeCanvas();
+        };
+
+        term.addEventListener('pointerenter', onPointerEnter);
+        term.addEventListener('pointerleave', onPointerLeave);
+        term.addEventListener('pointerdown', onPointerDown);
+        term.addEventListener('focus', onFocus);
+        term.addEventListener('blur', onBlur);
+        window.addEventListener('resize', onResize);
+
+        return () => {
+            term.removeEventListener('pointerenter', onPointerEnter);
+            term.removeEventListener('pointerleave', onPointerLeave);
+            term.removeEventListener('pointerdown', onPointerDown);
+            term.removeEventListener('focus', onFocus);
+            term.removeEventListener('blur', onBlur);
+            window.removeEventListener('resize', onResize);
+            if (raf) cancelAnimationFrame(raf);
+            window.clearTimeout(rippleTimer);
+            window.clearTimeout(touchTimer);
+        };
+    }, [isEntropy, letter]);
 
     if (!letter) return null;
-
-    const pointFromEvent = (event) => {
-        const rect = canvasRef.current.getBoundingClientRect();
-        return { x: event.clientX - rect.left, y: event.clientY - rect.top };
-    };
-
-    const paintTo = (point) => {
-        const canvas = canvasRef.current;
-        const ctx = canvas && canvas.getContext('2d');
-        if (!ctx) return;
-        const last = lastPointRef.current;
-        if (last) {
-            ctx.beginPath();
-            ctx.moveTo(last.x, last.y);
-            ctx.lineTo(point.x, point.y);
-            ctx.stroke();
-        } else {
-            ctx.beginPath();
-            ctx.arc(point.x, point.y, BRUSH_RADIUS, 0, Math.PI * 2);
-            ctx.fill();
-        }
-        lastPointRef.current = point;
-    };
-
-    const handlePointerDown = (event) => {
-        event.preventDefault();
-        drawingRef.current = true;
-        lastPointRef.current = null;
-        paintTo(pointFromEvent(event));
-        scheduleReset();
-    };
-
-    const handlePointerMove = (event) => {
-        if (!drawingRef.current) return;
-        paintTo(pointFromEvent(event));
-        scheduleReset();
-    };
-
-    const handlePointerUp = () => {
-        drawingRef.current = false;
-        lastPointRef.current = null;
-    };
 
     const authorBlock = (
         <div className="letter-card__author">
@@ -181,56 +279,69 @@ const LetterCard = ({ letter, layout = 'split', photoSide = 'right' }) => {
         </div>
     );
 
-    const eraserCanvas = (
-        <canvas
-            ref={canvasRef}
-            className="letter-card__eraser"
-            aria-hidden="true"
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerLeave={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-        />
-    );
+    const photoBlock = letter.photo ? (
+        <div className="letter-card__photo">
+            <img src={letter.photo} alt={letter.photoAlt} loading="lazy" decoding="async" />
+        </div>
+    ) : null;
 
     const cardClassName = (base) =>
         [
             'letter-card',
             base,
             letter.slug === 'sg' ? 'letter-card--crop' : '',
-            brushMode ? 'letter-card--brush' : '',
+            isEntropy ? 'letter-card--entropy' : '',
+            entropyOn ? 'letter-card--entropy-active' : '',
         ].filter(Boolean).join(' ');
+
+    const entropyLayers = isEntropy ? (
+        <>
+            <div className="letter-card__entropy-bg" aria-hidden="true" />
+            <svg className="letter-card__entropy-defs" aria-hidden="true" focusable="false">
+                <defs>
+                    <filter id="letterEntropyFragment" x="-25%" y="-140%" width="150%" height="380%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.08" numOctaves="2" seed="7" result="fragment" />
+                        <feDisplacementMap ref={fragmentRef} in="SourceGraphic" in2="fragment" scale="0" xChannelSelector="R" yChannelSelector="G" />
+                    </filter>
+                    <filter id="letterEntropyPaper" x="-15%" y="-15%" width="130%" height="130%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="5" result="paper" />
+                        <feDisplacementMap ref={paperRef} in="SourceGraphic" in2="paper" scale="0" xChannelSelector="R" yChannelSelector="G" />
+                    </filter>
+                </defs>
+            </svg>
+            {ripple && (
+                <span
+                    key={ripple.key}
+                    className="letter-card__entropy-ripple"
+                    style={{ left: `${ripple.x}px`, top: `${ripple.y}px` }}
+                    aria-hidden="true"
+                />
+            )}
+            <canvas ref={particleRef} className="letter-card__entropy-particles" aria-hidden="true" />
+        </>
+    ) : null;
 
     if (layout === 'wrap') {
         return (
             <div className={cardClassName('letter-card--wrap')} ref={cardRef}>
+                {entropyLayers}
                 {authorBlock}
-                {letter.photo && (
-                    <div className="letter-card__photo">
-                        <img src={letter.photo} alt={letter.photoAlt} loading="lazy" decoding="async" />
-                    </div>
-                )}
+                {photoBlock}
                 <div className="letter-card__text">
                     {bodyBlock}
                 </div>
-                {eraserCanvas}
             </div>
         );
     }
 
     return (
         <div className={cardClassName(`letter-card--split letter-card--photo-${photoSide}`)} ref={cardRef}>
+            {entropyLayers}
             <div className="letter-card__text">
                 {authorBlock}
                 {bodyBlock}
             </div>
-            {letter.photo && (
-                <div className="letter-card__photo">
-                    <img src={letter.photo} alt={letter.photoAlt} loading="lazy" decoding="async" />
-                </div>
-            )}
-            {eraserCanvas}
+            {photoBlock}
         </div>
     );
 };

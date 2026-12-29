@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { letters, letterOrder } from '../data/letters';
 import './Navbar.css';
@@ -7,6 +7,9 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openAccordion, setOpenAccordion] = useState(null);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const closeTimerRef = useRef(null);
+  const desktopNavRef = useRef(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -19,7 +22,30 @@ const Navbar = () => {
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setOpenDropdown(null);
   }, [location]);
+
+  useEffect(() => {
+    if (!openDropdown) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setOpenDropdown(null);
+    };
+    const handlePointerDown = (event) => {
+      if (desktopNavRef.current && !desktopNavRef.current.contains(event.target)) {
+        setOpenDropdown(null);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [openDropdown]);
+
+  useEffect(() => () => window.clearTimeout(closeTimerRef.current), []);
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -31,6 +57,16 @@ const Navbar = () => {
       document.body.style.overflow = '';
     };
   }, [isMobileMenuOpen]);
+
+  const openDropdownFor = (name) => {
+    window.clearTimeout(closeTimerRef.current);
+    setOpenDropdown(name);
+  };
+
+  const scheduleCloseDropdown = () => {
+    window.clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = window.setTimeout(() => setOpenDropdown(null), 180);
+  };
 
   const secretariatLetters = letterOrder.map((slug) => ({
     name: letters[slug].navLabel,
@@ -62,37 +98,49 @@ const Navbar = () => {
           <img src="/SMUN LOGO - NO BG.png" alt="SMUN" className="navbar__logo-img" />
         </Link>
 
-        <nav className="navbar__nav hide-mobile">
+        <nav className="navbar__nav hide-mobile" ref={desktopNavRef}>
           <ul className="navbar__list">
-            {navLinks.map((link) => (
-              <li
-                key={link.name}
-                className={`navbar__item${link.children ? ' navbar__item--has-dropdown' : ''}`}
-              >
-                <Link
-                  to={link.path}
-                  className={`navbar__link ${location.pathname === link.path ? 'navbar__link--active' : ''}`}
+            {navLinks.map((link) => {
+              const isDropdownOpen = openDropdown === link.name;
+              return (
+                <li
+                  key={link.name}
+                  className={`navbar__item${link.children ? ' navbar__item--has-dropdown' : ''}${isDropdownOpen ? ' navbar__item--open' : ''}`}
+                  onMouseEnter={link.children ? () => openDropdownFor(link.name) : undefined}
+                  onMouseLeave={link.children ? scheduleCloseDropdown : undefined}
+                  onFocus={link.children ? () => openDropdownFor(link.name) : undefined}
+                  onBlur={link.children ? (event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                      setOpenDropdown(null);
+                    }
+                  } : undefined}
                 >
-                  {link.name}
-                  {link.children && <span className="navbar__dropdown-arrow">{chevron}</span>}
-                </Link>
-                {link.children && (
-                  <div className="navbar__dropdown">
-                    <div className="navbar__dropdown-inner">
-                      {link.children.map((child) => (
-                        <Link
-                          key={child.path}
-                          to={child.path}
-                          className={`navbar__dropdown-link ${location.pathname === child.path ? 'navbar__dropdown-link--active' : ''}`}
-                        >
-                          {child.name}
-                        </Link>
-                      ))}
+                  <Link
+                    to={link.path}
+                    className={`navbar__link ${location.pathname === link.path ? 'navbar__link--active' : ''}`}
+                  >
+                    {link.name}
+                    {link.children && <span className="navbar__dropdown-arrow">{chevron}</span>}
+                  </Link>
+                  {link.children && (
+                    <div className={`navbar__dropdown${isDropdownOpen ? ' navbar__dropdown--open' : ''}`}>
+                      <div className="navbar__dropdown-inner">
+                        {link.children.map((child) => (
+                          <Link
+                            key={child.path}
+                            to={child.path}
+                            className={`navbar__dropdown-link ${location.pathname === child.path ? 'navbar__dropdown-link--active' : ''}`}
+                            onClick={() => setOpenDropdown(null)}
+                          >
+                            {child.name}
+                          </Link>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
-              </li>
-            ))}
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -132,7 +180,12 @@ const Navbar = () => {
                   </div>
                   <div className={`navbar__mobile-submenu ${openAccordion === link.name ? 'navbar__mobile-submenu--open' : ''}`}>
                     {link.children.map((child) => (
-                      <Link key={child.path} to={child.path} className="navbar__mobile-submenu-link">
+                      <Link
+                        key={child.path}
+                        to={child.path}
+                        className="navbar__mobile-submenu-link"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
                         {child.name}
                       </Link>
                     ))}

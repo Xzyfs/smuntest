@@ -111,26 +111,20 @@
     position: absolute;
     top: 100%;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateY(-6px);
     padding-top: var(--space-2);
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.13s ease, visibility 0.13s ease;
+    transition: opacity 0.16s ease, visibility 0.16s ease, transform 0.16s ease;
 }
 
-.navbar__dropdown--open {
+.navbar__item--open .navbar__dropdown {
     opacity: 1;
     visibility: visible;
+    transform: translateX(-50%) translateY(0);
 }
 
-.navbar__item--has-dropdown:hover .navbar__dropdown,
-.navbar__item--has-dropdown:focus-within .navbar__dropdown {
-    opacity: 1;
-    visibility: visible;
-}
-
-.navbar__item--has-dropdown:hover .navbar__dropdown-arrow,
-.navbar__item--has-dropdown:focus-within .navbar__dropdown-arrow {
+.navbar__item--open .navbar__dropdown-arrow {
     transform: rotate(180deg);
 }
 

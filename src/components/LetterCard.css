@@ -29,6 +29,13 @@
     clear: both;
 }
 
+.letter-card__author,
+.letter-card__photo,
+.letter-card__text {
+    position: relative;
+    z-index: 1;
+}
+
 .letter-card__text {
     flex: 1 1 auto;
     min-width: 0;
@@ -71,28 +78,6 @@
     aspect-ratio: 1 / 1;
     object-fit: cover;
     object-position: center 30%;
-}
-
-.letter-card__eraser {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    opacity: 0;
-    border-radius: var(--radius-md);
-    transition: opacity 220ms ease;
-    touch-action: none;
-}
-
-.letter-card--brush .letter-card__eraser {
-    pointer-events: auto;
-    opacity: 1;
-}
-
-.letter-card--brush,
-.letter-card--brush .letter-card__eraser {
-    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'><path d='M19 2l9 9-11 11-9-9z' fill='%23f08838' stroke='%2300102e' stroke-width='1.2'/><path d='M8 21l-5 7 7-5z' fill='%23f08838' stroke='%2300102e' stroke-width='1.2'/></svg>") 3 27, crosshair;
 }
 
 .letter-card--wrap .letter-card__photo {
@@ -252,12 +237,12 @@
 
 .letter-term__char {
     display: inline-block;
-    transition: transform 260ms cubic-bezier(0.4, 0, 0.2, 1), opacity 260ms cubic-bezier(0.4, 0, 0.2, 1), filter 260ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 260ms cubic-bezier(0.4, 0, 0.2, 1), opacity 260ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .letter-term:hover .letter-term__char,
 .letter-term:focus-visible .letter-term__char {
-    animation: letterEntropy 620ms cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    animation: letterEntropyChar 640ms cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 .letter-term__char:nth-child(1) {
@@ -288,71 +273,35 @@
     animation-delay: 230ms;
 }
 
-@keyframes letterEntropy {
+@keyframes letterEntropyChar {
     0% {
         transform: translate(0, 0) rotate(0deg) scale(1);
         opacity: 1;
-        filter: blur(0);
-    }
-
-    10% {
-        transform: translate(-3px, -5px) rotate(-17deg) scale(1.18);
-        opacity: 0.25;
-        filter: blur(0.9px);
     }
 
     20% {
-        transform: translate(5px, 2px) rotate(15deg) scale(0.86);
-        opacity: 1;
-        filter: blur(0);
-    }
-
-    30% {
-        transform: translate(-5px, 4px) rotate(-12deg) scale(1.22);
-        opacity: 0.15;
-        filter: blur(1.4px);
+        transform: translate(calc(var(--entropy, 0) * -2px), calc(var(--entropy, 0) * -3px)) rotate(calc(var(--entropy, 0) * -16deg)) scale(calc(1 + var(--entropy, 0) * 0.16));
+        opacity: calc(1 - var(--entropy, 0) * 0.32);
     }
 
     40% {
-        transform: translate(4px, -5px) rotate(10deg) scale(0.92);
-        opacity: 0.9;
-        filter: blur(0);
-    }
-
-    50% {
-        transform: translate(-6px, -3px) rotate(-19deg) scale(1.28);
-        opacity: 0.1;
-        filter: blur(1.6px);
+        transform: translate(calc(var(--entropy, 0) * 3px), calc(var(--entropy, 0) * 1px)) rotate(calc(var(--entropy, 0) * 14deg)) scale(calc(1 - var(--entropy, 0) * 0.08));
+        opacity: 1;
     }
 
     60% {
-        transform: translate(6px, 5px) rotate(16deg) scale(0.82);
-        opacity: 1;
-        filter: blur(0);
-    }
-
-    70% {
-        transform: translate(-4px, 5px) rotate(-14deg) scale(1.14);
-        opacity: 0.3;
-        filter: blur(1px);
+        transform: translate(calc(var(--entropy, 0) * -3px), calc(var(--entropy, 0) * 2px)) rotate(calc(var(--entropy, 0) * -11deg)) scale(calc(1 + var(--entropy, 0) * 0.2));
+        opacity: calc(1 - var(--entropy, 0) * 0.38);
     }
 
     80% {
-        transform: translate(5px, -4px) rotate(12deg) scale(0.88);
-        opacity: 0.95;
-        filter: blur(0);
-    }
-
-    90% {
-        transform: translate(-3px, 2px) rotate(-9deg) scale(1.1);
-        opacity: 0.45;
-        filter: blur(0.7px);
+        transform: translate(calc(var(--entropy, 0) * 2px), calc(var(--entropy, 0) * -3px)) rotate(calc(var(--entropy, 0) * 9deg)) scale(calc(1 + var(--entropy, 0) * 0.06));
+        opacity: calc(1 - var(--entropy, 0) * 0.14);
     }
 
     100% {
         transform: translate(0, 0) rotate(0deg) scale(1);
         opacity: 1;
-        filter: blur(0);
     }
 }
 
@@ -386,6 +335,227 @@
     fill: rgba(224, 116, 40, 0.5);
 }
 
+.letter-card__entropy-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.letter-card__entropy-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: var(--radius-md);
+    opacity: calc(var(--entropy, 0) * 0.9);
+    background-image:
+        repeating-linear-gradient(0deg, rgba(248, 245, 240, 0.05) 0 1px, rgba(248, 245, 240, 0) 1px 4px),
+        repeating-linear-gradient(90deg, rgba(224, 116, 40, 0.06) 0 1px, rgba(224, 116, 40, 0) 1px 5px);
+    mix-blend-mode: screen;
+}
+
+.letter-card--entropy-active .letter-card__entropy-bg {
+    filter: url(#letterEntropyPaper);
+    animation: letterEntropyPaperShift 5.4s ease-in-out infinite;
+}
+
+.letter-card__entropy-ripple {
+    position: absolute;
+    z-index: 2;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    pointer-events: none;
+    border: 1px solid rgba(240, 136, 56, 0.55);
+    background: radial-gradient(circle, rgba(224, 116, 40, 0.16) 0%, rgba(224, 116, 40, 0) 68%);
+    animation: letterEntropyRipple 1150ms cubic-bezier(0.16, 0.72, 0.32, 1) forwards;
+}
+
+.letter-card__entropy-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.letter-card--entropy .letter-card__body > p {
+    --px: 5px;
+    --py: 4px;
+    --pr: 0.5deg;
+    --sk: 0.35deg;
+    --dur: 2.6s;
+}
+
+.letter-card--entropy .letter-card__body > p:nth-child(2n) {
+    --px: 7px;
+    --py: 5px;
+    --pr: -0.45deg;
+    --sk: -0.35deg;
+}
+
+.letter-card--entropy .letter-card__body > p:nth-child(3n) {
+    --px: 4px;
+    --py: 6px;
+    --pr: 0.7deg;
+    --sk: 0.5deg;
+}
+
+.letter-card--entropy .letter-card__body > p:nth-child(5n) {
+    --px: 6px;
+    --py: 3px;
+    --pr: -0.6deg;
+    --sk: 0.45deg;
+}
+
+.letter-card--entropy .letter-card__body > p:nth-child(3n + 1) {
+    --dur: 2.4s;
+    animation-delay: -0.4s;
+}
+
+.letter-card--entropy .letter-card__body > p:nth-child(3n + 2) {
+    --dur: 3s;
+    animation-delay: -1.2s;
+}
+
+.letter-card--entropy .letter-card__body > p:nth-child(3n) {
+    --dur: 3.4s;
+    animation-delay: -2s;
+}
+
+.letter-card--entropy-active .letter-card__body > p {
+    animation-name: letterEntropyPara, letterEntropyTracking;
+    animation-duration: var(--dur), calc(var(--dur) * 1.35);
+    animation-timing-function: cubic-bezier(0.44, 0.06, 0.56, 0.94), ease-in-out;
+    animation-iteration-count: infinite;
+    will-change: transform;
+}
+
+.letter-card--entropy-active .letter-card__photo {
+    animation: letterEntropyPhoto 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    will-change: transform;
+}
+
+.letter-card--entropy-active .letter-card__author {
+    animation: letterEntropyAuthor 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    will-change: transform;
+}
+
+.letter-card--entropy-active .letter-brush {
+    animation: letterEntropyBrush 3.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    will-change: transform;
+}
+
+.letter-card--entropy-active .letter-brush svg {
+    filter: url(#letterEntropyFragment);
+}
+
+@keyframes letterEntropyPara {
+    0% {
+        transform: translate3d(calc(var(--entropy, 0) * var(--px) * -1), calc(var(--entropy, 0) * var(--py)), 0) rotate(calc(var(--entropy, 0) * var(--pr) * -1)) skewX(calc(var(--entropy, 0) * var(--sk)));
+    }
+
+    50% {
+        transform: translate3d(calc(var(--entropy, 0) * var(--px)), calc(var(--entropy, 0) * var(--py) * -1), 0) rotate(calc(var(--entropy, 0) * var(--pr))) skewX(calc(var(--entropy, 0) * var(--sk) * -1));
+    }
+
+    100% {
+        transform: translate3d(calc(var(--entropy, 0) * var(--px) * -1), calc(var(--entropy, 0) * var(--py)), 0) rotate(calc(var(--entropy, 0) * var(--pr) * -1)) skewX(calc(var(--entropy, 0) * var(--sk)));
+    }
+}
+
+@keyframes letterEntropyTracking {
+    0% {
+        letter-spacing: calc(var(--entropy, 0) * -0.012em);
+        word-spacing: calc(var(--entropy, 0) * -2px);
+    }
+
+    50% {
+        letter-spacing: calc(var(--entropy, 0) * 0.05em);
+        word-spacing: calc(var(--entropy, 0) * 3px);
+    }
+
+    100% {
+        letter-spacing: calc(var(--entropy, 0) * 0.008em);
+        word-spacing: calc(var(--entropy, 0) * -1px);
+    }
+}
+
+@keyframes letterEntropyPhoto {
+    0% {
+        transform: translate3d(calc(var(--entropy, 0) * -7px), calc(var(--entropy, 0) * 4px), 0) rotate(calc(var(--entropy, 0) * -1.3deg));
+    }
+
+    50% {
+        transform: translate3d(calc(var(--entropy, 0) * 8px), calc(var(--entropy, 0) * -5px), 0) rotate(calc(var(--entropy, 0) * 1.5deg));
+    }
+
+    100% {
+        transform: translate3d(calc(var(--entropy, 0) * -7px), calc(var(--entropy, 0) * 4px), 0) rotate(calc(var(--entropy, 0) * -1.3deg));
+    }
+}
+
+@keyframes letterEntropyAuthor {
+    0% {
+        transform: translate3d(calc(var(--entropy, 0) * -3px), calc(var(--entropy, 0) * 2px), 0) rotate(calc(var(--entropy, 0) * -0.3deg));
+    }
+
+    50% {
+        transform: translate3d(calc(var(--entropy, 0) * 4px), calc(var(--entropy, 0) * -2px), 0) rotate(calc(var(--entropy, 0) * 0.35deg));
+    }
+
+    100% {
+        transform: translate3d(calc(var(--entropy, 0) * -3px), calc(var(--entropy, 0) * 2px), 0) rotate(calc(var(--entropy, 0) * -0.3deg));
+    }
+}
+
+@keyframes letterEntropyBrush {
+    0% {
+        transform: translate3d(calc(var(--entropy, 0) * -6px), calc(var(--entropy, 0) * 1px), 0) rotate(calc(var(--entropy, 0) * -0.7deg));
+    }
+
+    50% {
+        transform: translate3d(calc(var(--entropy, 0) * 6px), calc(var(--entropy, 0) * -2px), 0) rotate(calc(var(--entropy, 0) * 0.7deg));
+    }
+
+    100% {
+        transform: translate3d(calc(var(--entropy, 0) * -6px), calc(var(--entropy, 0) * 1px), 0) rotate(calc(var(--entropy, 0) * -0.7deg));
+    }
+}
+
+@keyframes letterEntropyPaperShift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(calc(var(--entropy, 0) * 4px), calc(var(--entropy, 0) * -3px), 0) scale(calc(1 + var(--entropy, 0) * 0.012));
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes letterEntropyRipple {
+    0% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+
+    65% {
+        opacity: 0.26;
+    }
+
+    100% {
+        transform: scale(110);
+        opacity: 0;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .letter-sound__bar {
         animation: none;
@@ -394,6 +564,20 @@
     .letter-term:hover .letter-term__char,
     .letter-term:focus-visible .letter-term__char {
         animation: none;
+    }
+
+    .letter-card--entropy-active .letter-card__body > p,
+    .letter-card--entropy-active .letter-card__photo,
+    .letter-card--entropy-active .letter-card__author,
+    .letter-card--entropy-active .letter-brush,
+    .letter-card--entropy-active .letter-card__entropy-bg,
+    .letter-card__entropy-ripple {
+        animation: none;
+    }
+
+    .letter-card--entropy-active .letter-brush svg,
+    .letter-card--entropy-active .letter-card__entropy-bg {
+        filter: none;
     }
 }
 

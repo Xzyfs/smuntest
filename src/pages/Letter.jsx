@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import LetterCard from '../components/LetterCard';
-import { letters } from '../data/letters';
+import { letters, letterOrder } from '../data/letters';
 import './Letter.css';
 
 const Letter = () => {
@@ -32,6 +32,10 @@ const Letter = () => {
         );
     }
 
+    const entries = letter.people
+        ? letter.people.map((person) => ({ ...letter, ...person }))
+        : [letter];
+
     return (
         <div className="letter">
             <section className="letter-hero">
@@ -44,9 +48,28 @@ const Letter = () => {
                 </div>
             </section>
 
+            <nav className="letter-switch" aria-label="Secretariat letters">
+                <div className="container letter-switch__inner">
+                    {letterOrder.map((slug) => (
+                        <Link
+                            key={slug}
+                            to={`/letter/${slug}`}
+                            className={`letter-switch__link${slug === role ? ' letter-switch__link--active' : ''}`}
+                            aria-current={slug === role ? 'page' : undefined}
+                        >
+                            {letters[slug].shortLabel || letters[slug].navLabel}
+                        </Link>
+                    ))}
+                </div>
+            </nav>
+
             <section className="letter-content">
                 <div className="container">
-                    <LetterCard letter={letter} layout="wrap" />
+                    {entries.map((entry, index) => (
+                        <div key={entry.author || index} className="letter-content__card">
+                            <LetterCard letter={entry} layout="wrap" />
+                        </div>
+                    ))}
                 </div>
             </section>
         </div>
