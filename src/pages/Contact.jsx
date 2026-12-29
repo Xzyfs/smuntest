@@ -6,9 +6,13 @@ const Contact = () => {
     const secretariatContacts = [
         { role: 'Secretary General', name: 'Auraj Razdan', phone: '+91 73035 13377' },
         { role: 'Deputy Secretary-General', name: 'Kanav Rakheja', phone: '+91 99995 38838' },
-        { name: 'Kartik' },
-        { name: 'Niranja' },
-        { name: 'Yogita Guleria' },
+        { name: 'Kartik Shankar', phone: '+91 93103 77342' },
+        { name: 'Niranjana Nair', phone: '+91 85952 97731' },
+    ];
+
+    const munCoordinators = [
+        { name: 'Ms. Swati Shukla', email: 'swatishukla@sanskritischool.edu.in' },
+        { name: 'Ms. Yogita Guleria', phone: '+91 98104 96551' },
     ];
 
     return (
@@ -29,13 +33,39 @@ const Contact = () => {
                                 {secretariatContacts.map((contact, index) => (
                                     <div key={index} className="contact-card">
                                         <h3 className="contact-card__name">{contact.name}</h3>
-                                        <span className="contact-card__role">{contact.role}</span>
+                                        {contact.role && (
+                                            <span className="contact-card__role">{contact.role}</span>
+                                        )}
                                         {PUBLISH_PHONE_NUMBERS && contact.phone && (
                                             <a
                                                 href={`tel:${contact.phone.replace(/\s+/g, '')}`}
                                                 className="contact-card__phone"
                                             >
                                                 {contact.phone}
+                                            </a>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="contact-section">
+                            <h2 className="contact-section__title">MUN Coordinators</h2>
+                            <div className="contact-cards">
+                                {munCoordinators.map((coordinator, index) => (
+                                    <div key={index} className="contact-card contact-card--coordinator">
+                                        <h3 className="contact-card__name">{coordinator.name}</h3>
+                                        {PUBLISH_PHONE_NUMBERS && coordinator.phone && (
+                                            <a
+                                                href={`tel:${coordinator.phone.replace(/\s+/g, '')}`}
+                                                className="contact-card__phone"
+                                            >
+                                                {coordinator.phone}
+                                            </a>
+                                        )}
+                                        {coordinator.email && (
+                                            <a href={`mailto:${coordinator.email}`} className="contact-card__email">
+                                                {coordinator.email}
                                             </a>
                                         )}
                                     </div>

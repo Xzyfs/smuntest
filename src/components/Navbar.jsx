@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { letters, letterOrder } from '../data/letters';
 import './Navbar.css';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [openAccordion, setOpenAccordion] = useState(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -30,10 +32,15 @@ const Navbar = () => {
     };
   }, [isMobileMenuOpen]);
 
+  const secretariatLetters = letterOrder.map((slug) => ({
+    name: letters[slug].navLabel,
+    path: `/letter/${slug}`,
+  }));
+
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
-    { name: 'Secretariat', path: '/secretariat' },
+    { name: 'Secretariat', path: '/secretariat', children: secretariatLetters },
     { name: 'Committees', path: '/committees' },
     { name: 'Essay Competition', path: '/essay-competition' },
     { name: 'Resources', path: '/resources' },
@@ -41,6 +48,12 @@ const Navbar = () => {
     { name: 'Registration', path: '/registration' },
     { name: 'Contact Us', path: '/contact' },
   ];
+
+  const chevron = (
+    <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
+      <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
 
   return (
     <header className={`navbar ${isScrolled ? 'navbar--scrolled' : ''} ${isMobileMenuOpen ? 'navbar--menu-open' : ''}`}>
@@ -52,13 +65,32 @@ const Navbar = () => {
         <nav className="navbar__nav hide-mobile">
           <ul className="navbar__list">
             {navLinks.map((link) => (
-              <li key={link.name} className="navbar__item">
+              <li
+                key={link.name}
+                className={`navbar__item${link.children ? ' navbar__item--has-dropdown' : ''}`}
+              >
                 <Link
                   to={link.path}
                   className={`navbar__link ${location.pathname === link.path ? 'navbar__link--active' : ''}`}
                 >
                   {link.name}
+                  {link.children && <span className="navbar__dropdown-arrow">{chevron}</span>}
                 </Link>
+                {link.children && (
+                  <div className="navbar__dropdown">
+                    <div className="navbar__dropdown-inner">
+                      {link.children.map((child) => (
+                        <Link
+                          key={child.path}
+                          to={child.path}
+                          className={`navbar__dropdown-link ${location.pathname === child.path ? 'navbar__dropdown-link--active' : ''}`}
+                        >
+                          {child.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -82,9 +114,35 @@ const Navbar = () => {
         <ul className="navbar__mobile-list">
           {navLinks.map((link) => (
             <li key={link.name} className="navbar__mobile-item">
-              <Link to={link.path} className="navbar__mobile-link">
-                {link.name}
-              </Link>
+              {link.children ? (
+                <>
+                  <div className="navbar__mobile-accordion">
+                    <Link to={link.path} className="navbar__mobile-link">
+                      {link.name}
+                    </Link>
+                    <button
+                      type="button"
+                      className={`navbar__mobile-accordion-toggle ${openAccordion === link.name ? 'navbar__mobile-accordion-toggle--open' : ''}`}
+                      aria-expanded={openAccordion === link.name}
+                      aria-label={`Toggle ${link.name} letters`}
+                      onClick={() => setOpenAccordion(openAccordion === link.name ? null : link.name)}
+                    >
+                      {chevron}
+                    </button>
+                  </div>
+                  <div className={`navbar__mobile-submenu ${openAccordion === link.name ? 'navbar__mobile-submenu--open' : ''}`}>
+                    {link.children.map((child) => (
+                      <Link key={child.path} to={child.path} className="navbar__mobile-submenu-link">
+                        {child.name}
+                      </Link>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <Link to={link.path} className="navbar__mobile-link">
+                  {link.name}
+                </Link>
+              )}
             </li>
           ))}
         </ul>

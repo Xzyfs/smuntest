@@ -57,7 +57,7 @@ export const letters = {
         heading: "Deputy Secretary-General's Letter: SMUN 2027",
         author: 'Kanav Rakheja',
         designationFull: 'Deputy Secretary-General · Sanskriti Model United Nations 2027',
-        photo: '/secretariat/KanavRakheja.JPG',
+        photo: '/secretariat/letters/dsg.jpg',
         photoAlt: 'Kanav Rakheja, Deputy Secretary-General',
         forthcoming: false,
         salutation: 'Dear delegates,',
@@ -71,8 +71,9 @@ export const letters = {
             <>
                 Edmund Burke would have been appalled by me. He believed that in building for the future, one ought to look to the past. I did look backward, Mr Burke. I merely had a paintbrush in one hand and an unfortunate fondness for{' '}
                 <span className="letter-term" tabIndex={0}>
-                    entropy
-                    <span className="letter-term__tip" role="tooltip">Chaos</span>
+                    {['e', 'n', 't', 'r', 'o', 'p', 'y'].map((char, index) => (
+                        <span key={index} className="letter-term__char">{char}</span>
+                    ))}
                 </span>{' '}
                 in the other. Thomas Paine, mercifully, would have taken my side. He considered “governing beyond the grave” the “most ridiculous and insolent of all tyrannies”. I quite agree. Until, of course, it is my work that is painted over.
             </>,
@@ -122,7 +123,7 @@ export const letters = {
         heading: 'Letter from the Director General of Conferences',
         author: 'Director General of Conferences',
         designationFull: 'Sanskriti Model United Nations 2027',
-        photo: '/secretariat/EiraJha.JPG',
+        photo: '/secretariat/letters/dg-conferences.jpg',
         photoAlt: 'Director General of Conferences, Sanskriti Model United Nations 2027',
         forthcoming: true,
     },
@@ -132,7 +133,7 @@ export const letters = {
         heading: 'Letter from the Director General of Committees',
         author: 'Director General of Committees',
         designationFull: 'Sanskriti Model United Nations 2027',
-        photo: '/secretariat/MadhavKamath.JPG',
+        photo: '/secretariat/letters/dg-committees.jpg',
         photoAlt: 'Director General of Committees, Sanskriti Model United Nations 2027',
         forthcoming: true,
     },
@@ -142,7 +143,7 @@ export const letters = {
         heading: 'Letter from the Director General of Outreach',
         author: 'Director General of Outreach',
         designationFull: 'Sanskriti Model United Nations 2027',
-        photo: '/secretariat/AdidevSingh.jpg',
+        photo: '/secretariat/letters/dg-outreach.jpg',
         photoAlt: 'Director General of Outreach, Sanskriti Model United Nations 2027',
         forthcoming: true,
     },
@@ -152,7 +153,7 @@ export const letters = {
         heading: "Letter from the Chargé d'Affaires",
         author: "Chargé d'Affaires",
         designationFull: 'Sanskriti Model United Nations 2027',
-        photo: '/secretariat/NiranjanaNair.JPG',
+        photo: '/secretariat/letters/charge-daffaires.jpg',
         photoAlt: "Chargé d'Affaires, Sanskriti Model United Nations 2027",
         forthcoming: true,
     },
@@ -162,7 +163,7 @@ export const letters = {
         heading: 'Letter from the Editor-in-Chief',
         author: 'Editor-in-Chief',
         designationFull: 'Sanskriti Model United Nations 2027',
-        photo: '/secretariat/SharadhaKV.JPG',
+        photo: '/secretariat/letters/editor-in-chief.jpg',
         photoAlt: 'Editor-in-Chief, Sanskriti Model United Nations 2027',
         forthcoming: true,
     },
