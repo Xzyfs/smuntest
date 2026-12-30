@@ -126,15 +126,15 @@ export const letters = {
                             </filter>
                         </defs>
                         <g filter="url(#letterBrushEdge)">
-                            <path d="M 5 16 C 44 6, 100 3, 176 6 C 252 9, 334 5, 404 10 C 428 11, 448 12, 456 15 C 450 19, 428 22, 402 23 C 332 27, 246 24, 168 25 C 100 26, 44 24, 9 19 C 3 18, 2 17, 5 16 Z" fill="url(#letterBrushInk)" />
-                            <path d="M 34 11.5 C 130 6.5, 260 8, 430 13" fill="none" stroke="rgba(255, 235, 210, 0.42)" strokeWidth="1.4" strokeLinecap="round" />
-                            <path d="M 120 8.5 C 200 7.5, 300 8.5, 392 10.5" fill="none" stroke="rgba(255, 235, 210, 0.26)" strokeWidth="1" strokeLinecap="round" />
-                            <path d="M 28 16.5 C 150 13.5, 280 14.5, 448 16.5" fill="none" stroke="rgba(110, 46, 8, 0.36)" strokeWidth="1" strokeLinecap="round" />
-                            <path d="M 46 20.5 C 160 19.5, 280 18.5, 430 19.5" fill="none" stroke="rgba(110, 46, 8, 0.3)" strokeWidth="1.3" strokeLinecap="round" />
-                            <circle cx="452" cy="9.5" r="1.4" fill="#e07428" opacity="0.7" />
-                            <circle cx="445" cy="21" r="1" fill="#e07428" opacity="0.55" />
-                            <circle cx="302" cy="3.6" r="0.9" fill="#f08838" opacity="0.6" />
-                            <circle cx="58" cy="26" r="1" fill="#e07428" opacity="0.55" />
+                            <path d="M 5 12 C 15.8 9, 45.8 3.8, 70 2 C 94.2 0.2, 123.3 0.8, 150 1 C 176.7 1.2, 205 2.3, 230 3 C 255 3.7, 281.7 4.3, 300 5 C 318.3 5.7, 327 7.5, 340 7 C 353 6.5, 366.7 1.5, 378 2 C 389.3 2.5, 398.3 9.8, 408 10 C 417.7 10.2, 427.7 3.5, 436 3 C 444.3 2.5, 454.3 5.3, 458 7 C 459 8.7, 459 12.3, 458 13 C 454.3 13.7, 444.3 9.8, 436 11 C 427.7 12.2, 417.7 19.8, 408 20 C 398.3 20.2, 389.3 12.2, 378 12 C 366.7 11.8, 353 17.8, 340 19 C 327 20.2, 318.3 19.3, 300 19 C 281.7 18.7, 255 17.7, 230 17 C 205 16.3, 176.7 15.2, 150 15 C 123.3 14.8, 94.2 15.2, 70 16 C 45.8 16.8, 15.8 20.7, 5 20 C 0.5 19.5, 0.5 15, 5 12 Z" fill="url(#letterBrushInk)" />
+                            <path d="M 32 8.5 C 51.7 7.7, 108.7 3.8, 150 3.5 C 191.3 3.2, 242 6.5, 280 6.5 C 318 6.5, 352.7 3.5, 378 3.5 C 403.3 3.5, 423 6, 432 6.5" fill="none" stroke="rgba(255, 235, 210, 0.42)" strokeWidth="1.4" strokeLinecap="round" />
+                            <path d="M 120 4.8 C 138.3 4.9, 193.3 5, 230 5.2 C 266.7 5.4, 308.3 5.7, 340 6.2 C 371.7 6.7, 406.7 7.9, 420 8.2" fill="none" stroke="rgba(255, 235, 210, 0.26)" strokeWidth="1" strokeLinecap="round" />
+                            <path d="M 30 17.6 C 50 17.1, 105 14.5, 150 14.6 C 195 14.7, 262 18.5, 300 18.2 C 338 17.9, 353 13.5, 378 12.6 C 403 11.7, 438 12.6, 450 12.6" fill="none" stroke="rgba(110, 46, 8, 0.36)" strokeWidth="1" strokeLinecap="round" />
+                            <path d="M 48 20.4 C 66.7 20.1, 118 18.3, 160 18.4 C 202 18.5, 260 20.9, 300 21 C 340 21.1, 378 19.8, 400 19, 422 18.2, 426.7 16.5, 432 16" fill="none" stroke="rgba(110, 46, 8, 0.3)" strokeWidth="1.3" strokeLinecap="round" />
+                            <circle cx="452" cy="7.5" r="1.4" fill="#e07428" opacity="0.7" />
+                            <circle cx="446" cy="11.5" r="1" fill="#e07428" opacity="0.55" />
+                            <circle cx="302" cy="4" r="0.9" fill="#f08838" opacity="0.6" />
+                            <circle cx="58" cy="17" r="1" fill="#e07428" opacity="0.55" />
                             <circle cx="150" cy="3.2" r="0.7" fill="#e07428" opacity="0.5" />
                         </g>
                     </svg>
