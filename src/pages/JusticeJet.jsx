@@ -5,7 +5,7 @@ const PASS1_DURATION = 2.2;
 const PASS2_DURATION = 2.8;
 const MISSILE_LAUNCH = 1.3;
 const MISSILE_FLIGHT = 0.72;
-const JET_SCALE = 1.7;
+const JET_SCALE = 0.92;
 const MISSILE_SCALE = 2.0;
 const BASE_FOV = 52;
 const IMPACT_POINT = new THREE.Vector3(2.4, -11.4, -22);
@@ -68,15 +68,15 @@ const createEnvironmentTexture = () => {
 };
 
 const pass1Path = (p, target) => target.set(
-    lerp(-54, 54, p),
-    lerp(6.4, -5.0, p) + 1.4 * Math.sin(Math.PI * p),
-    -46 + 33.5 * Math.sin(Math.PI * p)
+    lerp(-30, 30, p),
+    lerp(4.6, -3.4, p) + 1.2 * Math.sin(Math.PI * p),
+    -30 + 16 * Math.sin(Math.PI * p)
 );
 
 const pass2Path = (p, target) => target.set(
-    lerp(54, -56, p),
-    lerp(5.0, -7.0, p) - 3.2 * smoothstep(0.5, 1, p),
-    -46 + 33.5 * Math.sin(Math.PI * p)
+    lerp(30, -32, p),
+    lerp(3.4, -4.6, p) - 2.4 * smoothstep(0.5, 1, p),
+    -30 + 16 * Math.sin(Math.PI * p)
 );
 
 const pass1Roll = (p) => lerp(1.12, -0.5, smoothstep(0, 0.86, p));
@@ -362,7 +362,7 @@ const JusticeJet = ({ phase }) => {
         mount.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
-        scene.fog = new THREE.Fog(0x05060a, 22, 52);
+        scene.fog = new THREE.Fog(0x05060a, 24, 66);
 
         const camera = new THREE.PerspectiveCamera(BASE_FOV, 1, 0.1, 600);
         camera.position.copy(CAMERA_HOME);
@@ -419,9 +419,12 @@ const JusticeJet = ({ phase }) => {
         const resize = () => {
             const width = window.innerWidth;
             const height = window.innerHeight;
-            camera.aspect = width / height;
+            const aspect = width / height;
+            camera.aspect = aspect;
             camera.updateProjectionMatrix();
             renderer.setSize(width, height, false);
+            const fit = Math.min(1, Math.max(0.44, aspect / 1.7));
+            jet.scale.setScalar(JET_SCALE * fit);
         };
         resize();
         window.addEventListener('resize', resize);

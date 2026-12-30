@@ -1169,36 +1169,12 @@
     line-height: 1.9;
 }
 
-.committee-detail--justice.is-crashed .writeup-placeholder p:first-child {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: var(--text-xl);
-    color: #ffb3b7;
-    text-align: center;
-    letter-spacing: 0.02em;
+.committee-detail--justice.is-crashed .writeup-placeholder .justice-quote {
     text-shadow: 0 0 18px rgba(216, 31, 42, 0.4);
-    margin-bottom: var(--space-6);
 }
 
-.committee-detail--justice.is-crashed .writeup-placeholder p:nth-child(2)::first-letter {
-    font-family: var(--font-accent);
-    font-size: 3.4em;
-    line-height: 0.8;
-    float: left;
-    padding-right: 0.12em;
-    color: #d81f2a;
-    text-shadow: 0 0 18px rgba(216, 31, 42, 0.6);
-}
-
-.committee-detail--justice.is-crashed .writeup-placeholder p:last-child {
-    font-style: italic;
-    color: #ff8a90;
-    text-align: center;
-    letter-spacing: 0.06em;
-}
-
-.committee-detail--justice .jr {
-    display: inline;
+.committee-detail--justice.is-crashed .writeup-placeholder .justice-para {
+    margin-bottom: var(--space-4);
 }
 
 .committee-detail--justice .jr__w {
@@ -1272,7 +1248,7 @@
     opacity: 0.72;
 }
 
-.committee-detail--justice .jr--glow.is-swept::after {
+.committee-detail--justice .jr--glow.is-swept::before {
     content: '';
     position: absolute;
     inset: -0.2em -0.35em;
@@ -1422,7 +1398,7 @@ body.is-justice-crashed .footer {
     }
 
     .committee-detail--justice .jr__t.is-drip::after,
-    .committee-detail--justice .jr--glow.is-swept::after {
+    .committee-detail--justice .jr--glow.is-swept::before {
         display: none;
     }
 
