@@ -106,8 +106,12 @@ export const letters = {
             <>
                 {'I have confessed to my act of vandalism. I now look forward to witnessing your own.'}
                 <span className="letter-brush" aria-hidden="true">
-                    <svg viewBox="0 0 320 16" preserveAspectRatio="none" focusable="false">
-                        <path d="M4 9.5 C 46 3.5, 92 13.5, 150 8.5 C 208 3.5, 258 13.5, 316 7.5 L 315 10.5 C 258 16, 208 6.5, 150 11.5 C 92 16.5, 46 6.5, 5 12.5 Z" />
+                    <svg viewBox="0 0 320 44" preserveAspectRatio="none" focusable="false">
+                        <path d="M3 23 C 26 11, 64 5, 108 9 C 152 13, 194 18, 236 11 C 272 5, 303 9, 316 17 C 319 19, 319 23, 315 26 C 294 38, 258 40, 222 34 C 182 28, 144 28, 106 32 C 68 36, 32 35, 5 26 C 1 25, 1 24, 3 23 Z" />
+                        <path d="M46 21 C 96 14, 156 19, 214 15 C 252 12, 288 13, 310 19 C 292 23, 252 22, 210 21 C 152 20, 94 23, 50 25 Z" opacity="0.5" />
+                        <path d="M132 34 C 172 31, 214 31, 254 34 C 248 37, 208 38, 168 37 Z" opacity="0.45" />
+                        <circle cx="300" cy="32" r="1.5" opacity="0.45" />
+                        <circle cx="24" cy="30" r="1.2" opacity="0.4" />
                     </svg>
                 </span>
             </>,
@@ -119,109 +123,9 @@ export const letters = {
         signatureRole: 'Deputy Secretary-General',
         signatureOrg: 'Sanskriti Model United Nations 2027',
     },
-    'dg-conferences': {
-        slug: 'dg-conferences',
-        navLabel: 'Director General of Conferences',
-        shortLabel: 'DG Conferences',
-        heading: 'Letters from the Directors General of Conferences',
-        forthcoming: true,
-        people: [
-            {
-                author: 'Eira Jha',
-                photo: '/secretariat/letters/dg-conferences.jpg',
-                photoAlt: 'Eira Jha, Director General of Conferences',
-                designationFull: 'Director General of Conferences · Sanskriti Model United Nations 2027',
-            },
-            {
-                author: 'Aarav Mishra',
-                photo: '/secretariat/letters/dg-conferences-2.jpg',
-                photoAlt: 'Aarav Mishra, Director General of Conferences',
-                designationFull: 'Director General of Conferences · Sanskriti Model United Nations 2027',
-            },
-        ],
-    },
-    'dg-committees': {
-        slug: 'dg-committees',
-        navLabel: 'Director General of Committees',
-        shortLabel: 'DG Committees',
-        heading: 'Letters from the Directors General of Committees',
-        forthcoming: true,
-        people: [
-            {
-                author: 'Madhav Gopal Kamath',
-                photo: '/secretariat/letters/dg-committees.jpg',
-                photoAlt: 'Madhav Gopal Kamath, Director General of Committees',
-                designationFull: 'Director General of Committees · Sanskriti Model United Nations 2027',
-            },
-            {
-                author: 'Aashi Chaure',
-                photo: '/secretariat/letters/dg-committees-2.jpg',
-                photoAlt: 'Aashi Chaure, Director General of Committees',
-                designationFull: 'Director General of Committees · Sanskriti Model United Nations 2027',
-            },
-        ],
-    },
-    'dg-outreach': {
-        slug: 'dg-outreach',
-        navLabel: 'Director General of Outreach',
-        shortLabel: 'DG Outreach',
-        heading: 'Letters from the Directors General of Outreach',
-        forthcoming: true,
-        people: [
-            {
-                author: 'Adidev Singh',
-                photo: '/secretariat/letters/dg-outreach.jpg',
-                photoAlt: 'Adidev Singh, Director General of Outreach',
-                designationFull: 'Director General of Outreach · Sanskriti Model United Nations 2027',
-            },
-            {
-                author: 'Kartik Mishra',
-                photo: '/secretariat/letters/dg-outreach-2.jpg',
-                photoAlt: 'Kartik Mishra, Director General of Outreach',
-                designationFull: 'Director General of Outreach · Sanskriti Model United Nations 2027',
-            },
-        ],
-    },
-    'charge-daffaires': {
-        slug: 'charge-daffaires',
-        navLabel: "Chargé d'Affaires",
-        shortLabel: "Chargé d'Affaires",
-        heading: "Letters from the Chargés d'Affaires",
-        forthcoming: true,
-        people: [
-            {
-                author: 'Niranjana Nair',
-                photo: '/secretariat/letters/charge-daffaires.jpg',
-                photoAlt: "Niranjana Nair, Chargé d'Affaires",
-                designationFull: "Chargé d'Affaires · Sanskriti Model United Nations 2027",
-            },
-            {
-                author: 'Karthik Shankar',
-                photo: '/secretariat/letters/charge-daffaires-2.jpg',
-                photoAlt: "Karthik Shankar, Chargé d'Affaires",
-                designationFull: "Chargé d'Affaires · Sanskriti Model United Nations 2027",
-            },
-        ],
-    },
-    'editor-in-chief': {
-        slug: 'editor-in-chief',
-        navLabel: 'Editor-in-Chief',
-        shortLabel: 'Editor-in-Chief',
-        heading: 'Letter from the Editor-in-Chief',
-        author: 'Editor-in-Chief',
-        designationFull: 'Sanskriti Model United Nations 2027',
-        photo: '/secretariat/letters/editor-in-chief.jpg',
-        photoAlt: 'Editor-in-Chief, Sanskriti Model United Nations 2027',
-        forthcoming: true,
-    },
 };
 
 export const letterOrder = [
     'sg',
     'dsg',
-    'dg-conferences',
-    'dg-committees',
-    'dg-outreach',
-    'charge-daffaires',
-    'editor-in-chief',
 ];

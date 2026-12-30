@@ -55,7 +55,7 @@ const CommitteeDetail = () => {
                 { name: 'Neil Navin Verma' }
             ],
             additionalDirectors: ['Saayesh Aggarwal'],
-            email: 'unga2026.smun@gmail.com',
+            email: 'ga27.smun@gmail.com',
             bgGuide: '/background_guides/disec-bg.pdf',
             procGuide: '/procedural_guides/disec-proc.pdf',
             agenda: 'Addressing the Proliferation of Lethal Autonomous Weapons Systems and the Restructuring of the Global Economic and Security Order.',

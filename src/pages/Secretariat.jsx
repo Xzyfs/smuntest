@@ -6,25 +6,11 @@ const Secretariat = () => {
     const letterRoutes = {
         'Secretary General': '/letter/sg',
         'Deputy Secretary-General': '/letter/dsg',
-        'Director General of Conferences': '/letter/dg-conferences',
-        'Director General of Committees': '/letter/dg-committees',
-        'Director General of Outreach': '/letter/dg-outreach',
-        "Chargé d'Affaires": '/letter/charge-daffaires',
-        'Editor-in-Chief': '/letter/editor-in-chief',
     };
 
     const secretariat = [
         { role: 'Secretary General', name: 'Auraj Razdan', row: 1 },
         { role: 'Deputy Secretary-General', name: 'Kanav Rakheja', row: 2 },
-        { role: 'Director General of Conferences', name: 'Eira Jha', row: 3 },
-        { role: 'Director General of Conferences', name: 'Aarav Mishra', row: 3 },
-        { role: 'Director General of Committees', name: 'Madhav Gopal Kamath', row: 4 },
-        { role: 'Director General of Committees', name: 'Aashi Chaure', row: 4 },
-        { role: 'Director General of Outreach', name: 'Adidev Singh', row: 5 },
-        { role: 'Director General of Outreach', name: 'Kartik Mishra', row: 5 },
-        { role: "Chargé d'Affaires", name: 'Niranjana Nair', row: 6 },
-        { role: "Chargé d'Affaires", name: 'Karthik Shankar', row: 6 },
-        { role: 'Editor-in-Chief', name: 'Sharadha K.V.', row: 7 },
 
         { role: 'General Assembly', name: 'Varenya Shekhar', row: 8 },
         { role: 'General Assembly', name: 'Kiaan Uppal', row: 8 },
