@@ -1,8 +1,42 @@
 import { useParams, Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { getSecretariatPhotoPath } from '../data/secretariatPhotos';
+import JusticeReveal from './JusticeReveal';
 import './CommitteeDetail.css';
 import './Resources.css';
+
+const JusticeJet = lazy(() => import('./JusticeJet'));
+
+const JUSTICE_PARTICLES = Array.from({ length: 18 }, (_, index) => ({
+    left: (index * 61 + 17) % 100,
+    top: (index * 37 + 9) % 100,
+    duration: 18 + (index % 7) * 4,
+    delay: -((index % 9) * 2.4),
+    drift: ((index % 5) - 2) * 26,
+    scale: 0.55 + (index % 4) * 0.2
+}));
+
+const JUSTICE_IMPACT_SMOKE = [
+    { a: '-120deg', d: '9vw', dl: '0.04s' },
+    { a: '-78deg', d: '13vw', dl: '0.1s' },
+    { a: '-44deg', d: '10vw', dl: '0.02s' },
+    { a: '-150deg', d: '7vw', dl: '0.14s' },
+    { a: '-102deg', d: '15vw', dl: '0.18s' },
+    { a: '-60deg', d: '12vw', dl: '0.22s' }
+];
+
+const JUSTICE_IMPACT_SPARKS = [
+    { a: '-160deg', d: '30vw', dl: '0s' },
+    { a: '-135deg', d: '34vw', dl: '0.03s' },
+    { a: '-112deg', d: '27vw', dl: '0.01s' },
+    { a: '-90deg', d: '37vw', dl: '0.05s' },
+    { a: '-68deg', d: '30vw', dl: '0.02s' },
+    { a: '-45deg', d: '33vw', dl: '0.04s' },
+    { a: '-22deg', d: '26vw', dl: '0.06s' },
+    { a: '18deg', d: '21vw', dl: '0.03s' },
+    { a: '-100deg', d: '41vw', dl: '0.08s' },
+    { a: '-72deg', d: '38vw', dl: '0.07s' }
+];
 
 const CommitteeDetail = () => {
     const { committeeId } = useParams();
@@ -62,10 +96,10 @@ const CommitteeDetail = () => {
         const schedule = [
             [1000, () => setJusticePhase('pass1')],
             [1750, () => setJusticeThemed(true)],
-            [2950, () => setJusticePhase('reveal')],
-            [4050, () => setJusticePhase('pass2')],
-            [6000, () => setJusticePhase('impact')],
-            [7450, () => setJusticePhase('settled')],
+            [3300, () => setJusticePhase('reveal')],
+            [4400, () => setJusticePhase('pass2')],
+            [6450, () => setJusticePhase('impact')],
+            [8600, () => setJusticePhase('settled')],
         ];
 
         schedule.forEach(([delay, run]) => {
@@ -79,6 +113,7 @@ const CommitteeDetail = () => {
     }, [isJustice]);
 
     const justiceCrashed = isJustice && justiceThemed;
+    const justiceArmed = justicePhase !== 'idle';
 
     useEffect(() => {
         if (typeof document === 'undefined') return undefined;
@@ -415,76 +450,44 @@ const CommitteeDetail = () => {
 
     return (
         <div className={`committee-detail${isIndia ? ' committee-detail--india' : ''}${isIndia && flickerOn ? ' is-flicker' : ''}${isJustice ? ' committee-detail--justice' : ''}${justiceCrashed ? ' is-crashed' : ''}${isJustice && justicePhase === 'impact' ? ' is-impact' : ''}`} style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
-            {isJustice && <div className="justice-atmo" aria-hidden="true" />}
+            {isJustice && (
+                <div className="justice-atmo" aria-hidden="true">
+                    {JUSTICE_PARTICLES.map((particle, index) => (
+                        <span
+                            key={`particle-${index}`}
+                            className="justice-particle"
+                            style={{
+                                left: `${particle.left}%`,
+                                top: `${particle.top}%`,
+                                '--drift': `${particle.drift}px`,
+                                '--p-scale': particle.scale,
+                                animationDuration: `${particle.duration}s`,
+                                animationDelay: `${particle.delay}s`
+                            }}
+                        />
+                    ))}
+                </div>
+            )}
             {isJustice && (
                 <div className={`justice-fx justice-fx--${justicePhase}`} aria-hidden="true">
                     <div className="justice-fx__wipe" />
-                    <div className="justice-fx__jet">
-                        <div className="justice-fx__jet-inner">
-                            <span className="justice-fx__trail" />
-                            <span className="justice-fx__burner" />
-                            <svg viewBox="0 0 240 140" className="justice-fx__jet-svg">
-                                <defs>
-                                    <linearGradient id="jtjBody" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0" stopColor="#eef2f7" />
-                                        <stop offset="0.42" stopColor="#a9b2c1" />
-                                        <stop offset="1" stopColor="#434b57" />
-                                    </linearGradient>
-                                    <linearGradient id="jtjWing" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0" stopColor="#a2abba" />
-                                        <stop offset="1" stopColor="#2e343f" />
-                                    </linearGradient>
-                                    <linearGradient id="jtjCanopy" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0" stopColor="#c3e6ff" />
-                                        <stop offset="1" stopColor="#26435d" />
-                                    </linearGradient>
-                                </defs>
-                                <path d="M158 66 L104 12 L70 12 L116 64 Z" fill="url(#jtjWing)" />
-                                <path d="M158 74 L104 128 L70 128 L116 76 Z" fill="url(#jtjWing)" />
-                                <path d="M56 68 L22 42 L6 42 L34 66 Z" fill="url(#jtjWing)" />
-                                <path d="M56 72 L22 98 L6 98 L34 74 Z" fill="url(#jtjWing)" />
-                                <path d="M236 70 L196 63 L140 59 L74 60 L30 64 L30 76 L74 80 L140 81 L196 77 Z" fill="url(#jtjBody)" />
-                                <path d="M196 66 L158 67 L158 73 L196 74 Z" fill="url(#jtjCanopy)" />
-                                <path d="M34 62 L22 61 L22 67 L34 68 Z" fill="#191d24" />
-                                <path d="M34 78 L22 79 L22 73 L34 72 Z" fill="#191d24" />
-                                <path d="M150 69 L62 69 L62 71 L150 71 Z" fill="rgba(255,255,255,0.22)" />
-                            </svg>
-                        </div>
-                    </div>
-                    <div className="justice-fx__missile">
-                        <span className="justice-fx__missile-trail" />
-                        <span className="justice-fx__missile-body" />
-                    </div>
                     <div className="justice-fx__impact">
                         <span className="justice-fx__impact-glow" />
                         <span className="justice-fx__impact-ring" />
                         <span className="justice-fx__impact-core" />
-                        {[
-                            { a: '-120deg', d: '9vw', dl: '0.04s' },
-                            { a: '-78deg', d: '13vw', dl: '0.1s' },
-                            { a: '-44deg', d: '10vw', dl: '0.02s' },
-                            { a: '-150deg', d: '7vw', dl: '0.14s' },
-                            { a: '-102deg', d: '15vw', dl: '0.18s' },
-                            { a: '-60deg', d: '12vw', dl: '0.22s' },
-                        ].map((puff, index) => (
+                        {JUSTICE_IMPACT_SMOKE.map((puff, index) => (
                             <span key={`smoke-${index}`} className="justice-fx__impact-smoke" style={{ '--a': puff.a, '--d': puff.d, animationDelay: puff.dl }} />
                         ))}
-                        {[
-                            { a: '-160deg', d: '30vw', dl: '0s' },
-                            { a: '-135deg', d: '34vw', dl: '0.03s' },
-                            { a: '-112deg', d: '27vw', dl: '0.01s' },
-                            { a: '-90deg', d: '37vw', dl: '0.05s' },
-                            { a: '-68deg', d: '30vw', dl: '0.02s' },
-                            { a: '-45deg', d: '33vw', dl: '0.04s' },
-                            { a: '-22deg', d: '26vw', dl: '0.06s' },
-                            { a: '18deg', d: '21vw', dl: '0.03s' },
-                            { a: '-100deg', d: '41vw', dl: '0.08s' },
-                            { a: '-72deg', d: '38vw', dl: '0.07s' },
-                        ].map((spark, index) => (
+                        {JUSTICE_IMPACT_SPARKS.map((spark, index) => (
                             <span key={`spark-${index}`} className="justice-fx__spark" style={{ '--a': spark.a, '--d': spark.d, animationDelay: spark.dl }} />
                         ))}
                     </div>
                 </div>
+            )}
+            {isJustice && (
+                <Suspense fallback={null}>
+                    <JusticeJet phase={justicePhase} />
+                </Suspense>
             )}
             {committee.hiddenAscii && (
                 <div className="hidden-ascii-bg" style={{
@@ -582,7 +585,18 @@ const CommitteeDetail = () => {
                             )}
                         </div>
                     )}
-                    <h1 className="committee-detail-hero__title">{committee.name}</h1>
+                    {isJustice ? (
+                        <JusticeReveal
+                            as="h1"
+                            className="committee-detail-hero__title"
+                            text={committee.name}
+                            mode="char"
+                            armed={justiceArmed}
+                            glow
+                        />
+                    ) : (
+                        <h1 className="committee-detail-hero__title">{committee.name}</h1>
+                    )}
                     <p className="committee-detail-hero__subtitle">SMUN 2027</p>
                     {committee.doubleDelegate && (
                         <p className="committee-detail-hero__double-delegate">DOUBLE DELEGATE</p>
@@ -592,9 +606,20 @@ const CommitteeDetail = () => {
 
             <section className="committee-directors" style={{ position: 'relative', zIndex: 1 }}>
                 <div className="container">
-                    <h2 className="section-title">
-                        {committee.directors.length === 1 ? 'Committee Director' : 'Committee Directors'}
-                    </h2>
+                    {isJustice ? (
+                        <JusticeReveal
+                            as="h2"
+                            className="section-title"
+                            text={committee.directors.length === 1 ? 'Committee Director' : 'Committee Directors'}
+                            mode="char"
+                            armed={justiceArmed}
+                            glow
+                        />
+                    ) : (
+                        <h2 className="section-title">
+                            {committee.directors.length === 1 ? 'Committee Director' : 'Committee Directors'}
+                        </h2>
+                    )}
                     <div className="directors-row">
                         {committee.directors.map((director, index) => (
                             <div key={index} className="director-card">
@@ -635,7 +660,18 @@ const CommitteeDetail = () => {
 
                     {committee.agenda && (
                         <div className="committee-agenda">
-                            <h2 className="committee-agenda__title">Agenda</h2>
+                            {isJustice ? (
+                                <JusticeReveal
+                                    as="h2"
+                                    className="committee-agenda__title"
+                                    text="Agenda"
+                                    mode="char"
+                                    armed={justiceArmed}
+                                    glow
+                                />
+                            ) : (
+                                <h2 className="committee-agenda__title">Agenda</h2>
+                            )}
                             <div className="committee-agenda__content">
                                 {Array.isArray(committee.agenda) ? (
                                     <ol className="committee-agenda__list">
@@ -680,11 +716,49 @@ const CommitteeDetail = () => {
                         </span>
                     </div>
 
-                    <h2 className="section-title">About the Committee</h2>
+                    {isJustice ? (
+                        <JusticeReveal
+                            as="h2"
+                            className="section-title"
+                            text="About the Committee"
+                            mode="char"
+                            armed={justiceArmed}
+                            glow
+                        />
+                    ) : (
+                        <h2 className="section-title">About the Committee</h2>
+                    )}
                     <div className="writeup-placeholder">
-                        {committee.writeup.map((paragraph, index) => (
-                            <p key={index}>{paragraph}</p>
-                        ))}
+                        {committee.writeup.map((paragraph, index) => {
+                            if (isJustice && index === 0) {
+                                return (
+                                    <JusticeReveal
+                                        key={index}
+                                        as="blockquote"
+                                        className="justice-quote"
+                                        text={paragraph}
+                                        mode="char"
+                                        armed={justiceArmed}
+                                        glow
+                                        drip
+                                        bright={['JUSTICE', 'AWAKENS', 'SLEEPS']}
+                                    />
+                                );
+                            }
+                            if (isJustice) {
+                                return (
+                                    <JusticeReveal
+                                        key={index}
+                                        as="p"
+                                        className="justice-para"
+                                        text={paragraph}
+                                        mode="word"
+                                        armed={justiceArmed}
+                                    />
+                                );
+                            }
+                            return <p key={index}>{paragraph}</p>;
+                        })}
                     </div>
 
                 </div>
