@@ -106,12 +106,37 @@ export const letters = {
             <>
                 {'I have confessed to my act of vandalism. I now look forward to witnessing your own.'}
                 <span className="letter-brush" aria-hidden="true">
-                    <svg viewBox="0 0 320 44" preserveAspectRatio="none" focusable="false">
-                        <path d="M3 23 C 26 11, 64 5, 108 9 C 152 13, 194 18, 236 11 C 272 5, 303 9, 316 17 C 319 19, 319 23, 315 26 C 294 38, 258 40, 222 34 C 182 28, 144 28, 106 32 C 68 36, 32 35, 5 26 C 1 25, 1 24, 3 23 Z" />
-                        <path d="M46 21 C 96 14, 156 19, 214 15 C 252 12, 288 13, 310 19 C 292 23, 252 22, 210 21 C 152 20, 94 23, 50 25 Z" opacity="0.5" />
-                        <path d="M132 34 C 172 31, 214 31, 254 34 C 248 37, 208 38, 168 37 Z" opacity="0.45" />
-                        <circle cx="300" cy="32" r="1.5" opacity="0.45" />
-                        <circle cx="24" cy="30" r="1.2" opacity="0.4" />
+                    <svg viewBox="0 0 460 30" preserveAspectRatio="none" focusable="false">
+                        <defs>
+                            <linearGradient id="letterBrushInk" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stopColor="#f79b46" stopOpacity="0.92" />
+                                <stop offset="40%" stopColor="#e07428" stopOpacity="1" />
+                                <stop offset="100%" stopColor="#a8480f" stopOpacity="0.85" />
+                            </linearGradient>
+                            <filter id="letterBrushEdge" x="-20%" y="-90%" width="140%" height="280%" colorInterpolationFilters="sRGB">
+                                <feTurbulence type="fractalNoise" baseFrequency="0.013 0.05" numOctaves="4" seed="9" result="warp" />
+                                <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="rough" />
+                                <feTurbulence type="fractalNoise" baseFrequency="0.03 0.7" numOctaves="4" seed="5" result="tex" />
+                                <feColorMatrix in="tex" type="saturate" values="0" result="texg" />
+                                <feComposite in="texg" in2="rough" operator="in" result="texm" />
+                                <feBlend in="texm" in2="rough" mode="soft-light" result="shaded" />
+                                <feTurbulence type="fractalNoise" baseFrequency="0.02 1.3" numOctaves="4" seed="13" result="dry" />
+                                <feColorMatrix in="dry" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.85 0.85 0.85 0 -0.46" result="dryAlpha" />
+                                <feComposite in="shaded" in2="dryAlpha" operator="in" />
+                            </filter>
+                        </defs>
+                        <g filter="url(#letterBrushEdge)">
+                            <path d="M 5 16 C 44 6, 100 3, 176 6 C 252 9, 334 5, 404 10 C 428 11, 448 12, 456 15 C 450 19, 428 22, 402 23 C 332 27, 246 24, 168 25 C 100 26, 44 24, 9 19 C 3 18, 2 17, 5 16 Z" fill="url(#letterBrushInk)" />
+                            <path d="M 34 11.5 C 130 6.5, 260 8, 430 13" fill="none" stroke="rgba(255, 235, 210, 0.42)" strokeWidth="1.4" strokeLinecap="round" />
+                            <path d="M 120 8.5 C 200 7.5, 300 8.5, 392 10.5" fill="none" stroke="rgba(255, 235, 210, 0.26)" strokeWidth="1" strokeLinecap="round" />
+                            <path d="M 28 16.5 C 150 13.5, 280 14.5, 448 16.5" fill="none" stroke="rgba(110, 46, 8, 0.36)" strokeWidth="1" strokeLinecap="round" />
+                            <path d="M 46 20.5 C 160 19.5, 280 18.5, 430 19.5" fill="none" stroke="rgba(110, 46, 8, 0.3)" strokeWidth="1.3" strokeLinecap="round" />
+                            <circle cx="452" cy="9.5" r="1.4" fill="#e07428" opacity="0.7" />
+                            <circle cx="445" cy="21" r="1" fill="#e07428" opacity="0.55" />
+                            <circle cx="302" cy="3.6" r="0.9" fill="#f08838" opacity="0.6" />
+                            <circle cx="58" cy="26" r="1" fill="#e07428" opacity="0.55" />
+                            <circle cx="150" cy="3.2" r="0.7" fill="#e07428" opacity="0.5" />
+                        </g>
                     </svg>
                 </span>
             </>,
