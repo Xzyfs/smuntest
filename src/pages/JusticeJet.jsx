@@ -3,12 +3,13 @@ import * as THREE from 'three';
 
 const PASS1_DURATION = 2.2;
 const PASS2_DURATION = 2.8;
-const MISSILE_LAUNCH = 1.3;
-const MISSILE_FLIGHT = 0.72;
-const JET_SCALE = 0.92;
+const MISSILE_LAUNCH = 1.15;
+const MISSILE_FLIGHT = 0.9;
+const JET_SCALE = 0.45;
 const MISSILE_SCALE = 2.0;
 const BASE_FOV = 52;
-const IMPACT_POINT = new THREE.Vector3(2.4, -11.4, -22);
+const JET_ALTITUDE = 8.4;
+const IMPACT_DEPTH = -10;
 const CAMERA_HOME = new THREE.Vector3(0, 0.6, 3);
 const CAMERA_FOCUS = new THREE.Vector3(0, 0.4, -12);
 
@@ -68,15 +69,15 @@ const createEnvironmentTexture = () => {
 };
 
 const pass1Path = (p, target) => target.set(
-    lerp(-30, 30, p),
-    lerp(4.6, -3.4, p) + 1.2 * Math.sin(Math.PI * p),
-    -30 + 16 * Math.sin(Math.PI * p)
+    lerp(-26, 30, p),
+    JET_ALTITUDE + 0.8 * Math.sin(Math.PI * p),
+    -20 + 2 * Math.sin(Math.PI * p)
 );
 
 const pass2Path = (p, target) => target.set(
-    lerp(30, -32, p),
-    lerp(3.4, -4.6, p) - 2.4 * smoothstep(0.5, 1, p),
-    -30 + 16 * Math.sin(Math.PI * p)
+    lerp(26, -32, p),
+    JET_ALTITUDE - 0.6 * Math.sin(Math.PI * p),
+    -20 + 2 * Math.sin(Math.PI * p)
 );
 
 const pass1Roll = (p) => lerp(1.12, -0.5, smoothstep(0, 0.86, p));
@@ -412,6 +413,27 @@ const JusticeJet = ({ phase }) => {
         const probe = new THREE.Vector3();
         const direction = new THREE.Vector3();
         const missileDirection = new THREE.Vector3();
+        const targetPoint = new THREE.Vector3();
+
+        const resolveTargetPoint = (out) => {
+            const element = typeof document !== 'undefined'
+                ? document.querySelector('.committee-detail-hero__logo-wrapper')
+                : null;
+            let ndcX = 0;
+            let ndcY = 0.4;
+            if (element) {
+                const rect = element.getBoundingClientRect();
+                const width = window.innerWidth || 1;
+                const height = window.innerHeight || 1;
+                ndcX = ((rect.left + rect.width / 2) / width) * 2 - 1;
+                ndcY = 1 - ((rect.top + rect.height / 2) / height) * 2;
+            }
+            camera.updateMatrixWorld();
+            out.set(ndcX, ndcY, 0.5).unproject(camera);
+            out.sub(camera.position).normalize();
+            out.multiplyScalar((IMPACT_DEPTH - camera.position.z) / out.z).add(camera.position);
+            return out;
+        };
 
         let frame = 0;
         let disposed = false;
@@ -470,10 +492,10 @@ const JusticeJet = ({ phase }) => {
             const flight = elapsed - MISSILE_LAUNCH;
             if (name === 'pass2' && flight >= 0 && flight <= MISSILE_FLIGHT) {
                 const k = clamp01(flight / MISSILE_FLIGHT);
-                const eased = 0.22 * k + 0.78 * k * k;
-                missile.position.copy(launchPoint).lerp(IMPACT_POINT, eased);
-                missile.position.y -= 0.9 * Math.sin(Math.PI * k);
-                missileDirection.copy(IMPACT_POINT).sub(launchPoint).normalize();
+                const eased = k * k;
+                resolveTargetPoint(targetPoint);
+                missile.position.lerpVectors(launchPoint, targetPoint, eased);
+                missileDirection.copy(targetPoint).sub(launchPoint).normalize();
                 missile.lookAt(
                     missile.position.x - missileDirection.x,
                     missile.position.y - missileDirection.y,

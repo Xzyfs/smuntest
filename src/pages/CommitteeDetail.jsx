@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { getSecretariatPhotoPath } from '../data/secretariatPhotos';
 import JusticeReveal from './JusticeReveal';
 import './CommitteeDetail.css';
@@ -114,6 +114,23 @@ const CommitteeDetail = () => {
 
     const justiceCrashed = isJustice && justiceThemed;
     const justiceArmed = justicePhase !== 'idle';
+    const rootRef = useRef(null);
+
+    useEffect(() => {
+        if (!isJustice || typeof window === 'undefined') return undefined;
+        const root = rootRef.current;
+        if (!root) return undefined;
+        const measure = () => {
+            const logo = root.querySelector('.committee-detail-hero__logo-wrapper');
+            if (!logo) return;
+            const rect = logo.getBoundingClientRect();
+            root.style.setProperty('--justice-impact-x', `${rect.left + rect.width / 2}px`);
+            root.style.setProperty('--justice-impact-y', `${rect.top + rect.height / 2}px`);
+        };
+        measure();
+        window.addEventListener('resize', measure);
+        return () => window.removeEventListener('resize', measure);
+    }, [isJustice]);
 
     useEffect(() => {
         if (typeof document === 'undefined') return undefined;
@@ -449,7 +466,7 @@ const CommitteeDetail = () => {
     const committee = committees[committeeId];
 
     return (
-        <div className={`committee-detail${isIndia ? ' committee-detail--india' : ''}${isIndia && flickerOn ? ' is-flicker' : ''}${isJustice ? ' committee-detail--justice' : ''}${justiceCrashed ? ' is-crashed' : ''}${isJustice && justicePhase === 'impact' ? ' is-impact' : ''}`} style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
+        <div ref={rootRef} className={`committee-detail${isIndia ? ' committee-detail--india' : ''}${isIndia && flickerOn ? ' is-flicker' : ''}${isJustice ? ' committee-detail--justice' : ''}${justiceCrashed ? ' is-crashed' : ''}${isJustice && justicePhase === 'impact' ? ' is-impact' : ''}`} style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
             {isJustice && (
                 <div className="justice-atmo" aria-hidden="true">
                     {JUSTICE_PARTICLES.map((particle, index) => (

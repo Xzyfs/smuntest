@@ -806,8 +806,8 @@
 
 .justice-fx__impact {
     position: absolute;
-    left: 54vw;
-    top: 92vh;
+    left: var(--justice-impact-x, 50vw);
+    top: var(--justice-impact-y, 32vh);
     width: 0;
     height: 0;
 }
