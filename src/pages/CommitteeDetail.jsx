@@ -1,11 +1,9 @@
 import { useParams, Link } from 'react-router-dom';
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getSecretariatPhotoPath } from '../data/secretariatPhotos';
 import JusticeReveal from './JusticeReveal';
 import './CommitteeDetail.css';
 import './Resources.css';
-
-const JusticeJet = lazy(() => import('./JusticeJet'));
 
 const JUSTICE_PARTICLES = Array.from({ length: 18 }, (_, index) => ({
     left: (index * 61 + 17) % 100,
@@ -68,15 +66,17 @@ const CommitteeDetail = () => {
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-        const timer = setTimeout(() => setJusticePhase('sweep'), 900);
+        const sweepTimer = setTimeout(() => setJusticePhase('sweep'), 900);
+        const settleTimer = setTimeout(() => {
+            setJusticeThemed(true);
+            setJusticePhase('settled');
+        }, 900 + 2600);
 
-        return () => clearTimeout(timer);
+        return () => {
+            clearTimeout(sweepTimer);
+            clearTimeout(settleTimer);
+        };
     }, [isJustice]);
-
-    const handleJetComplete = useCallback(() => {
-        setJusticeThemed(true);
-        setJusticePhase('settled');
-    }, []);
 
     const justiceCrashed = isJustice && justiceThemed;
     const justiceArmed = justicePhase === 'settled';
@@ -439,11 +439,6 @@ const CommitteeDetail = () => {
                 <div className={`justice-fx justice-fx--${justicePhase}`} aria-hidden="true">
                     <div className="justice-fx__wipe" />
                 </div>
-            )}
-            {isJustice && (
-                <Suspense fallback={null}>
-                    <JusticeJet phase={justicePhase} onComplete={handleJetComplete} />
-                </Suspense>
             )}
             {committee.hiddenAscii && (
                 <div className="hidden-ascii-bg" style={{

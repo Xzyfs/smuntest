@@ -790,20 +790,6 @@
     }
 }
 
-.justice-jetmount {
-    position: fixed;
-    inset: 0;
-    z-index: 34;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-.justice-jetmount canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
 .committee-detail--justice {
     transition: background-color 1.35s ease;
 }
@@ -1176,7 +1162,6 @@ body.is-justice-crashed .footer {
 
 @media (prefers-reduced-motion: reduce) {
     .justice-fx,
-    .justice-jetmount,
     .justice-particle {
         display: none;
     }
