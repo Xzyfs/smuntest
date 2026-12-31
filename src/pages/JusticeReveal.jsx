@@ -25,23 +25,6 @@ const buildTokens = (text, mode) => {
     return { tokens, count };
 };
 
-const renderTag = (tag, className, children) => {
-    switch (tag) {
-        case 'h1':
-            return <h1 className={className}>{children}</h1>;
-        case 'h2':
-            return <h2 className={className}>{children}</h2>;
-        case 'h3':
-            return <h3 className={className}>{children}</h3>;
-        case 'p':
-            return <p className={className}>{children}</p>;
-        case 'blockquote':
-            return <blockquote className={className}>{children}</blockquote>;
-        default:
-            return <span className={className}>{children}</span>;
-    }
-};
-
 const JusticeReveal = ({
     text,
     as = 'span',
@@ -54,11 +37,13 @@ const JusticeReveal = ({
     speed = 16,
     startDelay = 160
 }) => {
+    const nodeRef = useRef(null);
     const lastRef = useRef(-1);
     const sweptRef = useRef(false);
     const { tokens, count } = useMemo(() => buildTokens(text, mode), [text, mode]);
     const [revealed, setRevealed] = useState(0);
     const [swept, setSwept] = useState(false);
+    const [inView, setInView] = useState(() => typeof IntersectionObserver === 'undefined');
 
     const brightSet = useMemo(() => {
         if (!bright) return null;
@@ -84,7 +69,26 @@ const JusticeReveal = ({
     }, [drip, count, tokens]);
 
     useEffect(() => {
-        if (prefersReducedMotion || count === 0 || !armed) return undefined;
+        if (prefersReducedMotion || count === 0 || !armed || inView) return undefined;
+        const node = nodeRef.current;
+        if (!node) return undefined;
+        if (typeof IntersectionObserver === 'undefined') return undefined;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    setInView(true);
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+
+        observer.observe(node);
+        return () => observer.disconnect();
+    }, [armed, count, inView]);
+
+    useEffect(() => {
+        if (prefersReducedMotion || count === 0 || !armed || !inView) return undefined;
 
         let frame = 0;
         const startedAt = performance.now();
@@ -108,10 +112,12 @@ const JusticeReveal = ({
         lastRef.current = -1;
         frame = requestAnimationFrame(step);
         return () => cancelAnimationFrame(frame);
-    }, [armed, count, speed, startDelay]);
+    }, [armed, inView, count, speed, startDelay]);
+
+    const Tag = as;
 
     if (prefersReducedMotion || count === 0 || !armed) {
-        return renderTag(as, className, text);
+        return <Tag ref={nodeRef} className={className}>{text}</Tag>;
     }
 
     const done = revealed >= count;
@@ -139,7 +145,7 @@ const JusticeReveal = ({
 
     const elementClassName = `${className} jr jr--${mode}${glow ? ' jr--glow' : ''}${done ? ' is-done' : ''}${glow && swept ? ' is-swept' : ''}`;
 
-    return renderTag(as, elementClassName, children);
+    return <Tag ref={nodeRef} className={elementClassName}>{children}</Tag>;
 };
 
 export default JusticeReveal;
