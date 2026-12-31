@@ -127,16 +127,20 @@ const JusticeJet = ({ phase, onComplete }) => {
         applySize();
         window.addEventListener('resize', applySize);
 
-        const scale = Math.min(height / 105, Math.max(width / 220, 3.4));
+        const scale = Math.max(1, Math.min(width / 820, height / 460));
         const from = -110 * scale - 60;
         const to = width + 140 * scale + 160;
         const startedAt = performance.now();
+
+        const directors = document.querySelector('.committee-directors');
+        const directorsTop = directors ? directors.getBoundingClientRect().top : height * 0.4;
+        const flightY = Math.max(height * 0.1, Math.min(directorsTop - 120, height * 0.45));
 
         const frame = (now) => {
             const elapsed = (now - startedAt) / 1000;
             const progress = Math.min(elapsed / SWEEP_DURATION, 1);
             const x = from + (to - from) * progress;
-            const y = height * 0.5 + Math.sin(progress * Math.PI) * -12;
+            const y = flightY + Math.sin(progress * Math.PI) * -10;
 
             ctx.clearRect(0, 0, width, height);
 
