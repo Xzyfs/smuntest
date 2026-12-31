@@ -127,7 +127,7 @@ const JusticeJet = ({ phase, onComplete }) => {
         applySize();
         window.addEventListener('resize', applySize);
 
-        const scale = Math.max(1, Math.min(width / 820, height / 460));
+        const scale = Math.max(0.55, Math.min(width / 1500, height / 820));
         const from = -110 * scale - 60;
         const to = width + 140 * scale + 160;
         const startedAt = performance.now();
