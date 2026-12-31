@@ -4,35 +4,6 @@ const prefersReducedMotion = typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const registry = new Set();
-let ticking = false;
-
-const flush = () => {
-    ticking = false;
-    registry.forEach((run) => run());
-};
-
-const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(flush);
-};
-
-const subscribe = (run) => {
-    if (registry.size === 0 && typeof window !== 'undefined') {
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll);
-    }
-    registry.add(run);
-    return () => {
-        registry.delete(run);
-        if (registry.size === 0 && typeof window !== 'undefined') {
-            window.removeEventListener('scroll', onScroll);
-            window.removeEventListener('resize', onScroll);
-        }
-    };
-};
-
 const buildTokens = (text, mode) => {
     const parts = String(text).split(/(\s+)/);
     const tokens = [];
@@ -54,38 +25,39 @@ const buildTokens = (text, mode) => {
     return { tokens, count };
 };
 
-const renderTag = (tag, className, nodeRef, children) => {
+const renderTag = (tag, className, children) => {
     switch (tag) {
         case 'h1':
-            return <h1 className={className} ref={nodeRef}>{children}</h1>;
+            return <h1 className={className}>{children}</h1>;
         case 'h2':
-            return <h2 className={className} ref={nodeRef}>{children}</h2>;
+            return <h2 className={className}>{children}</h2>;
         case 'h3':
-            return <h3 className={className} ref={nodeRef}>{children}</h3>;
+            return <h3 className={className}>{children}</h3>;
         case 'p':
-            return <p className={className} ref={nodeRef}>{children}</p>;
+            return <p className={className}>{children}</p>;
         case 'blockquote':
-            return <blockquote className={className} ref={nodeRef}>{children}</blockquote>;
+            return <blockquote className={className}>{children}</blockquote>;
         default:
-            return <span className={className} ref={nodeRef}>{children}</span>;
+            return <span className={className}>{children}</span>;
     }
 };
 
 const JusticeReveal = ({
     text,
     as = 'span',
-    mode = 'word',
+    mode = 'char',
     className = '',
     armed = true,
     glow = false,
     drip = false,
-    bright = null
+    bright = null,
+    speed = 16,
+    startDelay = 160
 }) => {
-    const [node, setNode] = useState(null);
     const lastRef = useRef(-1);
     const sweptRef = useRef(false);
     const { tokens, count } = useMemo(() => buildTokens(text, mode), [text, mode]);
-    const [revealed, setRevealed] = useState(prefersReducedMotion || count === 0 ? count : 0);
+    const [revealed, setRevealed] = useState(0);
     const [swept, setSwept] = useState(false);
 
     const brightSet = useMemo(() => {
@@ -112,41 +84,38 @@ const JusticeReveal = ({
     }, [drip, count, tokens]);
 
     useEffect(() => {
-        if (prefersReducedMotion || count === 0) return undefined;
-        const element = node;
-        if (!element) return undefined;
+        if (prefersReducedMotion || count === 0 || !armed) return undefined;
 
-        const run = () => {
-            const rect = element.getBoundingClientRect();
-            const viewport = window.innerHeight || 1;
-            const start = viewport * (mode === 'char' ? 0.94 : 0.92);
-            const end = viewport * (mode === 'char' ? 0.5 : 0.62);
-            const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-            const next = armed ? Math.round(progress * count) : 0;
+        let frame = 0;
+        const startedAt = performance.now();
+        const step = (now) => {
+            const elapsed = now - startedAt - startDelay;
+            const next = Math.min(count, Math.max(0, Math.floor(elapsed / speed)));
             if (next !== lastRef.current) {
                 lastRef.current = next;
                 setRevealed(next);
             }
-            if (next >= count && !sweptRef.current) {
+            if (next < count) {
+                frame = requestAnimationFrame(step);
+                return;
+            }
+            if (!sweptRef.current) {
                 sweptRef.current = true;
                 setSwept(true);
             }
         };
 
         lastRef.current = -1;
-        const frame = requestAnimationFrame(run);
-        const unsubscribe = subscribe(run);
-        return () => {
-            cancelAnimationFrame(frame);
-            unsubscribe();
-        };
-    }, [armed, count, mode, node]);
+        frame = requestAnimationFrame(step);
+        return () => cancelAnimationFrame(frame);
+    }, [armed, count, speed, startDelay]);
 
-    if (prefersReducedMotion || count === 0) {
-        return renderTag(as, className, setNode, text);
+    if (prefersReducedMotion || count === 0 || !armed) {
+        return renderTag(as, className, text);
     }
 
     const done = revealed >= count;
+    const caretIndex = revealed > 0 && revealed < count ? revealed - 1 : -1;
 
     const children = tokens.map((token, tokenIndex) => {
         if (token.space) return ' ';
@@ -158,7 +127,7 @@ const JusticeReveal = ({
                     return (
                         <span
                             key={char.index}
-                            className={`jr__t${char.index < revealed ? ' is-on' : ''}${isBright ? ' is-bright' : ''}${isDrip ? ' is-drip' : ''}`}
+                            className={`jr__t${char.index < revealed ? ' is-on' : ''}${char.index === caretIndex ? ' is-typing' : ''}${isBright ? ' is-bright' : ''}${isDrip ? ' is-drip' : ''}`}
                         >
                             {char.text}
                         </span>
@@ -170,7 +139,7 @@ const JusticeReveal = ({
 
     const elementClassName = `${className} jr jr--${mode}${glow ? ' jr--glow' : ''}${done ? ' is-done' : ''}${glow && swept ? ' is-swept' : ''}`;
 
-    return renderTag(as, elementClassName, setNode, children);
+    return renderTag(as, elementClassName, children);
 };
 
 export default JusticeReveal;

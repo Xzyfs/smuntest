@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { getSecretariatPhotoPath } from '../data/secretariatPhotos';
 import JusticeReveal from './JusticeReveal';
 import './CommitteeDetail.css';
@@ -15,28 +15,6 @@ const JUSTICE_PARTICLES = Array.from({ length: 18 }, (_, index) => ({
     drift: ((index % 5) - 2) * 26,
     scale: 0.55 + (index % 4) * 0.2
 }));
-
-const JUSTICE_IMPACT_SMOKE = [
-    { a: '-120deg', d: '9vw', dl: '0.04s' },
-    { a: '-78deg', d: '13vw', dl: '0.1s' },
-    { a: '-44deg', d: '10vw', dl: '0.02s' },
-    { a: '-150deg', d: '7vw', dl: '0.14s' },
-    { a: '-102deg', d: '15vw', dl: '0.18s' },
-    { a: '-60deg', d: '12vw', dl: '0.22s' }
-];
-
-const JUSTICE_IMPACT_SPARKS = [
-    { a: '-160deg', d: '30vw', dl: '0s' },
-    { a: '-135deg', d: '34vw', dl: '0.03s' },
-    { a: '-112deg', d: '27vw', dl: '0.01s' },
-    { a: '-90deg', d: '37vw', dl: '0.05s' },
-    { a: '-68deg', d: '30vw', dl: '0.02s' },
-    { a: '-45deg', d: '33vw', dl: '0.04s' },
-    { a: '-22deg', d: '26vw', dl: '0.06s' },
-    { a: '18deg', d: '21vw', dl: '0.03s' },
-    { a: '-100deg', d: '41vw', dl: '0.08s' },
-    { a: '-72deg', d: '38vw', dl: '0.07s' }
-];
 
 const CommitteeDetail = () => {
     const { committeeId } = useParams();
@@ -90,47 +68,19 @@ const CommitteeDetail = () => {
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-        const timers = [];
-        let cancelled = false;
+        const timer = setTimeout(() => setJusticePhase('sweep'), 900);
 
-        const schedule = [
-            [1000, () => setJusticePhase('pass1')],
-            [1750, () => setJusticeThemed(true)],
-            [3300, () => setJusticePhase('reveal')],
-            [4400, () => setJusticePhase('pass2')],
-            [6450, () => setJusticePhase('impact')],
-            [8600, () => setJusticePhase('settled')],
-        ];
-
-        schedule.forEach(([delay, run]) => {
-            timers.push(setTimeout(() => { if (!cancelled) run(); }, delay));
-        });
-
-        return () => {
-            cancelled = true;
-            timers.forEach(clearTimeout);
-        };
+        return () => clearTimeout(timer);
     }, [isJustice]);
+
+    const handleJetComplete = useCallback(() => {
+        setJusticeThemed(true);
+        setJusticePhase('settled');
+    }, []);
 
     const justiceCrashed = isJustice && justiceThemed;
-    const justiceArmed = justicePhase !== 'idle';
+    const justiceArmed = justicePhase === 'settled';
     const rootRef = useRef(null);
-
-    useEffect(() => {
-        if (!isJustice || typeof window === 'undefined') return undefined;
-        const root = rootRef.current;
-        if (!root) return undefined;
-        const measure = () => {
-            const logo = root.querySelector('.committee-detail-hero__logo-wrapper');
-            if (!logo) return;
-            const rect = logo.getBoundingClientRect();
-            root.style.setProperty('--justice-impact-x', `${rect.left + rect.width / 2}px`);
-            root.style.setProperty('--justice-impact-y', `${rect.top + rect.height / 2}px`);
-        };
-        measure();
-        window.addEventListener('resize', measure);
-        return () => window.removeEventListener('resize', measure);
-    }, [isJustice]);
 
     useEffect(() => {
         if (typeof document === 'undefined') return undefined;
@@ -466,7 +416,7 @@ const CommitteeDetail = () => {
     const committee = committees[committeeId];
 
     return (
-        <div ref={rootRef} className={`committee-detail${isIndia ? ' committee-detail--india' : ''}${isIndia && flickerOn ? ' is-flicker' : ''}${isJustice ? ' committee-detail--justice' : ''}${justiceCrashed ? ' is-crashed' : ''}${isJustice && justicePhase === 'impact' ? ' is-impact' : ''}`} style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
+        <div ref={rootRef} className={`committee-detail${isIndia ? ' committee-detail--india' : ''}${isIndia && flickerOn ? ' is-flicker' : ''}${isJustice ? ' committee-detail--justice' : ''}${justiceCrashed ? ' is-crashed' : ''}`} style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
             {isJustice && (
                 <div className="justice-atmo" aria-hidden="true">
                     {JUSTICE_PARTICLES.map((particle, index) => (
@@ -488,22 +438,11 @@ const CommitteeDetail = () => {
             {isJustice && (
                 <div className={`justice-fx justice-fx--${justicePhase}`} aria-hidden="true">
                     <div className="justice-fx__wipe" />
-                    <div className="justice-fx__impact">
-                        <span className="justice-fx__impact-glow" />
-                        <span className="justice-fx__impact-ring" />
-                        <span className="justice-fx__impact-core" />
-                        {JUSTICE_IMPACT_SMOKE.map((puff, index) => (
-                            <span key={`smoke-${index}`} className="justice-fx__impact-smoke" style={{ '--a': puff.a, '--d': puff.d, animationDelay: puff.dl }} />
-                        ))}
-                        {JUSTICE_IMPACT_SPARKS.map((spark, index) => (
-                            <span key={`spark-${index}`} className="justice-fx__spark" style={{ '--a': spark.a, '--d': spark.d, animationDelay: spark.dl }} />
-                        ))}
-                    </div>
                 </div>
             )}
             {isJustice && (
                 <Suspense fallback={null}>
-                    <JusticeJet phase={justicePhase} />
+                    <JusticeJet phase={justicePhase} onComplete={handleJetComplete} />
                 </Suspense>
             )}
             {committee.hiddenAscii && (
@@ -609,6 +548,7 @@ const CommitteeDetail = () => {
                             text={committee.name}
                             mode="char"
                             armed={justiceArmed}
+                            speed={26}
                             glow
                         />
                     ) : (
@@ -630,6 +570,7 @@ const CommitteeDetail = () => {
                             text={committee.directors.length === 1 ? 'Committee Director' : 'Committee Directors'}
                             mode="char"
                             armed={justiceArmed}
+                            speed={20}
                             glow
                         />
                     ) : (
@@ -684,6 +625,7 @@ const CommitteeDetail = () => {
                                     text="Agenda"
                                     mode="char"
                                     armed={justiceArmed}
+                                    speed={20}
                                     glow
                                 />
                             ) : (
@@ -740,6 +682,7 @@ const CommitteeDetail = () => {
                             text="About the Committee"
                             mode="char"
                             armed={justiceArmed}
+                            speed={20}
                             glow
                         />
                     ) : (
@@ -756,6 +699,7 @@ const CommitteeDetail = () => {
                                         text={paragraph}
                                         mode="char"
                                         armed={justiceArmed}
+                                        speed={38}
                                         glow
                                         drip
                                         bright={['JUSTICE', 'AWAKENS', 'SLEEPS']}
@@ -769,8 +713,9 @@ const CommitteeDetail = () => {
                                         as="p"
                                         className="justice-para"
                                         text={paragraph}
-                                        mode="word"
+                                        mode="char"
                                         armed={justiceArmed}
+                                        speed={7}
                                     />
                                 );
                             }
