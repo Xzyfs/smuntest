@@ -98,7 +98,7 @@ export const letters = {
                 Some questions, however, refuse to fade. By what right does a man lay claim to a crown? By what right does a nation presume to command the seas? And who shall answer when a machine takes a human life? From the rival houses of York and Lancaster to the battlefields of a world yet to come, you shall contend with questions that have troubled mankind for centuries, and others it has scarcely begun to contemplate.
             </>,
             <>
-                I hope that, in the course of your deliberations, you encounter arguments that inconvenience your convictions, questions for which your research has left you illprepared, and people whose judgement you come to admire despite having spent the better part of three days disagreeing with them.
+                I hope you encounter arguments that inconvenience your convictions, questions for which your research has left you ill-prepared, and people whose judgement you come to admire despite three days of disagreeing with them. Emerson wrote that “a foolish consistency is the hobgoblin of little minds”, and it finds few more comfortable residences than a committee room. We spend so much time learning to defend a position that we seldom ask when one might be worth reconsidering. There is little merit in entering a room with an opinion and leaving with only a better vocabulary to defend it. I hope you find the pleasure of being proved wrong, and leave Sanskriti with more questions than you arrived with.
             </>,
             <>
                 And so, welcome to Sanskriti Model United Nations 2027. Strike out a clause. Question a precedent. Befriend the stranger who ruined your draft.

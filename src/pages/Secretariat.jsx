@@ -11,8 +11,8 @@ const Secretariat = () => {
     const secretariat = [
         { role: 'Secretary General', name: 'Auraj Razdan', row: 1 },
         { role: 'Deputy Secretary-General', name: 'Kanav Rakheja', row: 2 },
-        { role: 'Director General of Conferences', name: 'Eira Jha', row: 3 },
-        { role: 'Director General of Conferences', name: 'Aarav Mishra', row: 3 },
+        { role: 'Director General of Conference', name: 'Eira Jha', row: 3 },
+        { role: 'Director General of Conference', name: 'Aarav Mishra', row: 3 },
         { role: 'Director General of Committees', name: 'Madhav Gopal Kamath', row: 4 },
         { role: 'Director General of Committees', name: 'Aashi Chaure', row: 4 },
         { role: 'Director General of Outreach', name: 'Adidev Singh', row: 5 },
@@ -157,7 +157,7 @@ const Secretariat = () => {
                                                     )}
                                                 </div>
                                                 <div className="member-card__content">
-                                                    <h3 className={`member-card__name${member.name === 'Madhav Gopal Kamath' ? ' member-card__name--long' : ''}`}>{member.name}</h3>
+                                                    <h3 className="member-card__name">{member.name}</h3>
                                                     {isUpperSec && (
                                                         <span className="member-card__role">{member.role}</span>
                                                     )}
