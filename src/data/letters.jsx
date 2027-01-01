@@ -56,7 +56,7 @@ export const letters = {
         slug: 'dsg',
         navLabel: 'Deputy Secretary-General',
         shortLabel: 'Deputy Secretary-General',
-        heading: "Deputy Secretary-General's Letter: SMUN 2027",
+        heading: 'Letter from the Deputy Secretary General',
         author: 'Kanav Rakheja',
         designationFull: 'Deputy Secretary-General · Sanskriti Model United Nations 2027',
         photo: '/secretariat/letters/dsg.jpg',
